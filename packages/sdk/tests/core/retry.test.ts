@@ -58,6 +58,7 @@ describe('retry', () => {
   ])('notes that the work may have run after %s', (_, error) => {
     expect(consequence(error, 'billed')).toMatch(/may have been charged/);
     expect(consequence(error, 'once')).toMatch(/may already be done/);
+    expect(consequence(error, 'billed', undefined, 'runsCreate')).toMatch(/a run may have started.*client\.runs\.list\(\)/);
   });
 
   it('tells a keyed call the key that lets a repeat be charged once', () => {

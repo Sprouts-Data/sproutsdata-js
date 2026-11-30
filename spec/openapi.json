@@ -205,7 +205,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -3723,7 +3723,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -4476,7 +4476,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -5425,7 +5425,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -6410,7 +6410,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -6946,7 +6946,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -7646,7 +7646,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -10406,6 +10406,51 @@
         "title": "RunListItem",
         "type": "object"
       },
+      "RunProgress": {
+        "description": "How far a run has got, as of this read. The event stream sends the same object as its\n`progress` frames.",
+        "properties": {
+          "eta_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "About how many seconds are left. `null` when there is no honest estimate: too few recent runs of this effort, or a run already past its estimate.",
+            "title": "Eta Seconds"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Time spent over time spent plus time left: 0 to 99 while the run goes, 100 once it has ended. It never goes down. `null` while there is no estimate.",
+            "title": "Percent"
+          },
+          "rows": {
+            "default": 0,
+            "description": "The rows `/results` serves now: checked against the question and kept, in the answer's final order. Equal to `/results`' `total`.",
+            "title": "Rows",
+            "type": "integer"
+          },
+          "stage": {
+            "description": "`planning` (reading the question and building the search), `validating` (checking each candidate row against the question), `filling` (the extra columns), `finishing`, or `done` once the run has ended.",
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage"
+        ],
+        "title": "RunProgress",
+        "type": "object"
+      },
       "RunRequest": {
         "additionalProperties": false,
         "properties": {
@@ -10542,6 +10587,17 @@
           "meta": {
             "$ref": "#/components/schemas/ResponseMeta"
           },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunProgress"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How far the run has got: its stage, the percent done, the seconds left and the rows `/results` serves now. Poll every 10 seconds (the run writes a new one at most that often), or follow the event stream."
+          },
           "run_id": {
             "title": "Run Id",
             "type": "string"
@@ -10615,6 +10671,7 @@
             "type": "array"
           },
           "has_more": {
+            "description": "Whether more rows can be read now. While the run goes, `false` means no more are kept yet, not that the answer is complete.",
             "title": "Has More",
             "type": "boolean"
           },
@@ -10630,7 +10687,14 @@
                 "type": "null"
               }
             ],
+            "description": "Pass as `cursor` for the next page. While the run goes it is always set, even when `has_more` is `false`: a later read with it returns only the rows kept since, and it keeps paging after the run ends.",
             "title": "Next Cursor"
+          },
+          "partial": {
+            "default": false,
+            "description": "`true` while the run is still going: the rows checked and kept so far, in the answer's final order. They stay, the run adds to them, and `total` only grows; their extra columns fill in at the end. `false` once the run has ended.",
+            "title": "Partial",
+            "type": "boolean"
           },
           "resolved_search": {
             "title": "Resolved Search",
@@ -12569,7 +12633,7 @@
           },
           "lock_filters": {
             "default": false,
-            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. Takes `mode: fast` or `auto` (both run it the same way, billed as `fast`).",
+            "description": "True: `query` is never read into filters. It is searched as a description, by meaning (by its words where a category has no meaning search), and `filters` (with the domain lists) is the whole filter set, so text inside a query cannot add, change or remove a filter. On a company or people search, `mode: auto` first writes the words as a description of the companies (\"software\" becomes \"We are software.\"), billed as `auto`; `mode: fast` searches them as typed, billed as `fast`.",
             "title": "Lock Filters",
             "type": "boolean"
           },
@@ -13291,28 +13355,8 @@
         ]
       },
       "post": {
-        "description": "Start a run and get its handle at once (202). Only `query` is needed; `criteria` and\n`enrichments` add to what the question asks. Follow it with `GET /runs/{run_id}`; page its\nanswer with `/results` once it has completed.",
+        "description": "Start a run and get its handle at once (202). Only `query` is needed; `criteria` and\n`enrichments` add to what the question asks. Follow it with `GET /runs/{run_id}` every 10\nseconds (its `progress` says the stage, the percent done and the time left) or with\nits event stream, and page its rows with `/results`, while it goes or once it has ended.\nSent with `Accept: text/event-stream`, the answer is the run's event stream itself, its\nfirst frame `run.created` naming the run. Each start is a new run: its `run_id` is how\nyou reach it again.",
         "operationId": "agent_run_create",
-        "parameters": [
-          {
-            "description": "Required. One value per intent: 1 to 120 letters, digits or `._:-`; send it again when retrying and the first run comes back.",
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Required. One value per intent: 1 to 120 letters, digits or `._:-`; send it again when retrying and the first run comes back.",
-              "title": "Idempotency-Key"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -13324,6 +13368,16 @@
           "required": true
         },
         "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Sent with `Accept: text/event-stream`: the run as server-sent events from its start. The first frame, `run.created`, names the run; the rest are the run's events as `GET /runs/{run_id}/events` sends them, each with its `id`. A reader that loses the stream resumes there with `Last-Event-ID`."
+          },
           "202": {
             "content": {
               "application/json": {
@@ -13333,17 +13387,6 @@
               }
             },
             "description": "Successful Response"
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              },
-              "application/problem+json": {}
-            },
-            "description": "A required header is missing or unusable (`request.invalid`)."
           },
           "401": {
             "content": {
@@ -13728,7 +13771,7 @@
     },
     "/v1/agents/runs/{run_id}/results": {
       "get": {
-        "description": "The run's rows, with a signed cursor. Empty until the run has completed.",
+        "description": "The run's rows, with a signed cursor. While the run goes (`partial: true`), the rows\nchecked against the question and kept so far, in the answer's final order; their extra\ncolumns fill in at the end. A cancelled run whose rows were read is charged its tier.",
         "operationId": "agent_run_results",
         "parameters": [
           {

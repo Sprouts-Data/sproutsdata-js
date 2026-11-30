@@ -18,7 +18,7 @@ interface Route {
   class: string;
   response: string;
   idempotency: string;
-  paging?: { style: string; items: string; cursor_in?: string; binds_limit?: boolean };
+  paging?: { style: string; items: string; cursor_in?: string; binds_limit?: boolean; open_ended?: boolean };
 }
 
 const camel = (name: string): string => name.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
@@ -32,6 +32,7 @@ function pagingOf(op: (typeof OPERATIONS)[keyof typeof OPERATIONS]): Route['pagi
     items: paging.items,
     ...('cursorIn' in paging ? { cursor_in: paging.cursorIn } : {}),
     ...('bindsLimit' in paging ? { binds_limit: paging.bindsLimit } : {}),
+    ...('openEnded' in paging ? { open_ended: paging.openEnded } : {}),
   };
 }
 

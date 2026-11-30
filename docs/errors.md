@@ -167,8 +167,8 @@ belongs to one class:
 | Class | Operations | Repeating it |
 |---|---|---|
 | `safe` | every read but `lists.items`, `runs.cancel`, `enrichment.cancel`, `credits.quote`, `feedback.votes.cast`, `lists.rename`, `lists.removeItems`, `exports.download` | costs nothing and changes nothing the first call did not |
-| `billed` | `lists.addItems`, `lists.items`, `lists.export`, `searchExport` | may charge again: they charge for the records they show **before** unlocking them, and read no key |
-| `keyed` | `search`, `similar`, `entities.*`, `relationships.find` / `reach` / `institutions` / `ask`, `orgChart.retrieve` / `departments` / `locations` / `people`, `runs.create`, `enrichment.create`, `enrichment.lookup`, `feedback.create` | is recognised by its `Idempotency-Key`: a billed call is charged once |
+| `billed` | `lists.addItems`, `lists.items`, `lists.export`, `searchExport`, `runs.create` | may charge again, and reads no key: the record calls charge for the records they show **before** unlocking them, and every `runs.create` starts a new run |
+| `keyed` | `search`, `similar`, `entities.*`, `relationships.find` / `reach` / `institutions` / `ask`, `orgChart.retrieve` / `departments` / `locations` / `people`, `enrichment.create`, `enrichment.lookup`, `feedback.create` | is recognised by its `Idempotency-Key`: a billed call is charged once |
 | `once` | `lists.create`, `lists.delete` | makes a second list (409), or answers 404 for the list the first call deleted |
 
 | Failure | `safe` | `billed` | `keyed` | `once` |
@@ -247,8 +247,8 @@ console.log(JSON.stringify(patient));
 
 ## Idempotency keys
 
-Every `keyed` operation sends an `Idempotency-Key`: `runs.create` and
-`enrichment.create`, where the server requires one, and `enrichment.lookup`,
+Every `keyed` operation sends an `Idempotency-Key`: `enrichment.create`, where
+the server requires one, and `enrichment.lookup`,
 `feedback.create` and the billed calls (search, look-alikes, entity lookups,
 relationships, org charts). The SDK sends the `idempotencyKey` you pass in the
 call's options (1 to 120 letters, digits or `._:-`, as the API takes it; anything

@@ -21,7 +21,6 @@ const handle = await client.runs.create(
     enrichments: ['ml_team_evidence'], // up to 20 columns to fill
     exclusion: ['<record-id-you-already-hold>'], // up to 1,000
   },
-  { idempotencyKey: 'dach-ml-fintechs-2026-11-01' }, // optional
 );
 console.log(handle.run_id, handle.status);
 ```
@@ -36,15 +35,18 @@ limited time after it finishes; read after that, `results` throws `ResultsExpire
 (a `NotFoundError`).
 
 `create` answers at once with the run's id; the work goes on server-side. The
-run is billed when it settles (`credits_charged` on the result). A run
-cancelled before it finishes is not billed.
+run holds its tier while it goes and is billed when it settles
+(`credits_charged` on the result). A run cancelled before any of its rows were
+read is not billed; once rows were read while it ran (see
+[The rows](#the-rows)), a cancel is charged its tier, as if the run had
+completed. A failed run is not billed.
 
-**Every create carries an `Idempotency-Key`.** The server requires one on this
-route. The SDK sends the `idempotencyKey` you pass (1 to 120 letters, digits or `._:-`), or
-generates one, and resends it on its own retries, which is what makes retrying
-a timed-out create safe. Pass your own key when a retry may come from somewhere
-else, such as another process or a job queued again after a crash. Use a new
-key for a new question.
+**Every create starts a new run.** The API reads no `Idempotency-Key` on this
+route, so `idempotencyKey` is refused here, and the SDK never repeats a create
+that may have reached the API: a timeout after sending, a 500, or the API's own
+504 (`upstream.timeout`). It retries only what provably started nothing (a
+connection that never opened, a 503, a 429). The error it throws otherwise says
+a run may have started: find it with `runs.list` before starting again.
 
 A key without the scopes throws `PermissionDeniedError`.
 
@@ -90,7 +92,9 @@ async function follow(runId: string, lastEventId?: string): Promise<void> {
 await follow('<run-id>');
 ```
 
-A person run's `rows.preliminary` events carry no preview.
+`progress` events carry what `retrieve`'s `progress` holds (below). A run
+started before progress existed replays `rows.preliminary` events instead; a
+person run's carry no preview.
 
 ## Read the outcome
 
@@ -101,8 +105,21 @@ console.log(run.summary, run.coverage?.universe_exhausted, run.insights);
 ```
 
 `retrieve` reads a run as it stands: `status` (`pending`, `running`,
-`completed`, `failed` or `cancelled`), `summary`, `effort_ran` (the effort it
-ran at; for `auto`, the one chosen), `coverage` and the cost. It is free.
+`completed`, `failed` or `cancelled`), `progress`, `summary`, `effort_ran` (the
+effort it ran at; for `auto`, the one chosen), `coverage` and the cost. It is
+free.
+
+`progress` says how far a run has got: its `stage` (`planning`, `validating`,
+`filling`, `finishing`, then `done`), the `percent` done (it never goes down),
+about how many seconds are left (`eta_seconds`) and how many `rows` `results`
+serves now. `percent` and `eta_seconds` are `null` while there is no honest
+estimate. The run writes a new one at most every 10 seconds, so polling more
+often gains nothing.
+
+```ts
+const going = await client.runs.retrieve('<run-id>');
+if (going.progress) console.log(going.progress.stage, going.progress.percent, going.progress.eta_seconds, going.progress.rows);
+```
 
 `wait` polls `retrieve` until the run settles (`completed`, `failed` or
 `cancelled`) and returns it. A failed or cancelled run is returned, not thrown.
@@ -129,7 +146,7 @@ if (c !== null) {
 
 ## The rows
 
-A settled run's rows are free to read, with its `columns` filled in on each:
+A run's rows are free to read, with its `columns` filled in on each:
 
 ```ts
 const page = await client.runs.results('<run-id>', { limit: 100 });
@@ -140,6 +157,25 @@ for await (const row of client.runs.iterResults('<run-id>', { maxResults: 500 })
 }
 ```
 
+`results` also serves a run's rows while it goes: the rows already checked
+against the question and kept, in the answer's final order, with `partial`
+true. A row served stays and `total` only grows; the extra columns fill in at
+the end, so read again from the start once the run has completed. While the run
+goes, `has_more` false means no more rows are kept yet, and `next_cursor` is
+where to read on from later: that read returns only the rows kept since.
+`iterResults` stops at the rows kept so far.
+
+```ts
+const soFar = await client.runs.results('<run-id>');
+if (soFar.partial && soFar.next_cursor) {
+  const later = await client.runs.results('<run-id>', { cursor: soFar.next_cursor });
+  console.log(later.results.length);
+}
+```
+
+Reading rows while a run goes makes a later cancel charged its tier, as if the
+run had completed: only a cancel before any rows were read is free.
+
 `insights` (with `insight_sources`) on the run are not rows; keep them in their
 own block.
 
@@ -149,7 +185,9 @@ own block.
 `runs.iterList` walks them all. Both are free. A server that cannot list runs
 yet throws `FeatureNotAvailableError` (501).
 
-`runs.cancel(runId)` stops a run. A run that had already finished stays
-finished, and charged.
+`runs.cancel(runId)` stops a run. It is free while none of the run's rows were
+read; once rows were read while it ran, it is charged its tier, as if the run
+had completed (`credits_charged` on the answer). A run that had already
+finished stays finished, and charged.
 
 An unknown run id throws `NotFoundError` (`agents.run_not_found`).

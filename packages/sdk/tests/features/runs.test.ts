@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { ClientValidationError, FeatureNotAvailableError, WaitTimeoutError } from '../../src/core/errors.js';
+import { ClientValidationError, FeatureNotAvailableError, UpstreamTimeoutError, WaitTimeoutError } from '../../src/core/errors.js';
 import { Runs } from '../../src/resources/runs.js';
 import { EFFORT_NAMES } from '../../src/requests/effort.js';
 import type { RunCreateParams, RunResult } from '../../src/types/index.js';
@@ -44,25 +44,32 @@ describe('runs', () => {
     expect(cancelled.run_id).toBe('run-perf');
   });
 
-  it('U3: create always sends an idempotency key and reuses it on retry', async () => {
+  it('U3: create sends no key and is retried only where no run started', async () => {
     const unavailable = { type: 'about:blank', title: 'Unavailable', status: 503, code: 'service.unavailable', detail: 'busy', request_id: 'r' };
     const r = rig([respond('runs_create', 503, unavailable, { 'retry-after': '1' }), recorded('runs_create', 'company')]);
     const handle = await new Runs(r.transport).create({ query: 'fintech companies hiring engineers', category: 'company' });
-    const keys = r.sent.map((s) => s.headers.get('idempotency-key'));
+    // A 503 is refused before any run begins, so the repeat starts the only one.
     expect(handle.run_id).toBe('run-perf');
-    expect(keys[0]).toBeTruthy();
-    expect(keys[1]).toBe(keys[0]);
+    expect(r.sent.map((s) => s.headers.get('idempotency-key'))).toEqual([null, null]);
     assertValidRequest('runs_create', r.body());
   });
 
-  it('U3: a caller key is sent as is, and one the API would refuse is refused', async () => {
+  it("U3: create is not repeated after the API's timeout and says a run may have started", async () => {
+    const timeout = { type: 'about:blank', title: 'Upstream timed out', status: 504, code: 'upstream.timeout', request_id: 'r' };
+    const r = rig([respond('runs_create', 504, timeout), recorded('runs_create', 'company')]);
+    const failure = await new Runs(r.transport).create({ query: 'x' }).catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(UpstreamTimeoutError);
+    expect((failure as UpstreamTimeoutError).message).toMatch(/a run may have started.*runs\.list\(\)/);
+    expect((failure as UpstreamTimeoutError).idempotencyKey).toBeUndefined();
+    expect(r.sent).toHaveLength(1);
+  });
+
+  it('U3: create takes no idempotency key, and an empty query is refused', async () => {
     const r = rig([recorded('runs_create', 'company')]);
     const runs = new Runs(r.transport);
-    await runs.create({ query: 'x' }, { idempotencyKey: 'nightly-2026-11-11' });
-    expect(r.sent[0]?.headers.get('idempotency-key')).toBe('nightly-2026-11-11');
-    await expect(runs.create({ query: 'x' }, { idempotencyKey: 'k'.repeat(121) })).rejects.toBeInstanceOf(ClientValidationError);
+    await expect(runs.create({ query: 'x' }, { idempotencyKey: 'nightly' })).rejects.toBeInstanceOf(ClientValidationError);
     await expect(runs.create({ query: '' })).rejects.toThrow('query: must be at least 1 characters');
-    expect(r.sent).toHaveLength(1);
+    expect(r.sent).toHaveLength(0);
   });
 
   it.each(Object.entries(EFFORT_NAMES))('U3: an earlier effort name is sent as its new one: %s', async (earlier, current) => {
@@ -131,7 +138,14 @@ describe('runs', () => {
     expect(r.sent[0]?.headers.get('last-event-id')).toBe('0');
   });
 
-  it("U5: a person run's preliminary rows carry no preview", async () => {
+  it('U5: progress frames carry what retrieve says', async () => {
+    const frames = 'id: 7\nevent: progress\ndata: {"stage": "filling", "percent": 80, "eta_seconds": 12, "rows": 40}\n\n';
+    const r = rig([{ status: 200, raw_body: frames, content_type: 'text/event-stream' }]);
+    const [event] = await collect(new Runs(r.transport).events('run-perf'));
+    expect([event?.event, event?.data]).toEqual(['progress', { stage: 'filling', percent: 80, eta_seconds: 12, rows: 40 }]);
+  });
+
+  it("U5: an earlier person run's preliminary rows carry no preview", async () => {
     const frames = 'id: 1\nevent: rows.preliminary\ndata: {"count": 3, "record_type": "person"}\n\n';
     const r = rig([{ status: 200, raw_body: frames, content_type: 'text/event-stream' }]);
     const [event] = await collect(new Runs(r.transport).events('run-perf'));
@@ -149,5 +163,25 @@ describe('runs', () => {
     expect([page.resolved_search, page.suggestion]).toEqual([null, null]);
     expect(rows).toHaveLength(first.results.length + 1);
     expect(r.query(2)['cursor']).toBe(first.next_cursor);
+  });
+
+  it('U6: rows read while a run goes end at the rows kept so far', async () => {
+    // A running run hands back a cursor even on its last page so far: has_more false means
+    // nothing more is kept yet, so the walk stops there instead of asking again.
+    const soFar = { ...recordedBody<{ results: unknown[] }>('runs_results', 'first_page'), partial: true, has_more: false, next_cursor: 'cursor-later' };
+    const r = rig([respond('runs_results', 200, soFar), respond('runs_results', 200, soFar)]);
+    const runs = new Runs(r.transport);
+    const page = await runs.results('run-perf');
+    const rows = await collect(runs.iterResults('run-perf'));
+    expect([page.partial, page.has_more, page.next_cursor]).toEqual([true, false, 'cursor-later']);
+    expect(rows).toHaveLength(soFar.results.length);
+    expect(r.sent).toHaveLength(2);
+  });
+
+  it('U2: a run says how far it has got', async () => {
+    const progress = { stage: 'validating', percent: 40, eta_seconds: null, rows: 23 };
+    const r = rig([respond('runs_retrieve', 200, { ...state('running'), progress })]);
+    const run = await new Runs(r.transport).retrieve('run-perf');
+    expect(run.progress).toEqual(progress);
   });
 });

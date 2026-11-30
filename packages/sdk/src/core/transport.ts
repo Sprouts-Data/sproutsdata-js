@@ -244,7 +244,7 @@ function refusedRedirect(err: unknown): boolean {
 function withConsequence(err: unknown, operation: Operation, idempotencyKey: string | undefined): unknown {
   if (!(err instanceof SproutsDataError)) return err;
   err.idempotencyKey = idempotencyKey;
-  const note = consequence(err, operation.routeClass, idempotencyKey);
+  const note = consequence(err, operation.routeClass, idempotencyKey, operation.name);
   if (note !== undefined && !err.message.endsWith(note)) err.message = `${err.message} ${note}`;
   return err;
 }

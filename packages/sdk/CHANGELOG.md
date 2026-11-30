@@ -97,6 +97,24 @@ every changed call with its replacement.
 
 The API changed these after the rest of this release was written; the SDK follows it.
 
+- **An agent run start is never repeated, and takes no key**: the API now starts a new run
+  on every `POST /v1/agents/runs` and reads no `Idempotency-Key` there, so a repeated start
+  would be a second run holding a second tier. `runs.create` is a `billed` operation:
+  `idempotencyKey` is refused on it, it is retried after a 503, a 429 or a connection that
+  never opened, and thrown after a timeout once sent, a 500 or the API's own 504, with a
+  message that a run may have started and to find it with `runs.list`.
+- **Runs report progress and serve rows while they go**: `RunResult.progress`
+  (`RunProgress`: `stage`, `percent`, `eta_seconds`, `rows`) and `progress` events replace
+  `rows.preliminary`, which only runs started before the change replay. `results` serves the
+  rows checked so far while a run goes, with `RunResultsEnvelope.partial` true; `iterResults`
+  stops at the rows kept so far (`has_more` false) instead of following the cursor a running
+  run always hands back.
+- **A cancel after rows were read while the run went is charged its tier**, as if the run
+  had completed. A cancel before that, and a failed run, are still free.
+- **`lock_filters`** in `auto` on a company or people search writes the words as a
+  description first and is billed as an AI search; in `fast` they are searched as typed and
+  billed as `fast` (field descriptions only).
+
 - **A search without `mode` runs in `auto`**, the API's new default: a model turns
   everything the words ask into filters, billed as an AI search (`search_auto` in
   `credits.quote()`). `fast` now reads the words only for what they are about

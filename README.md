@@ -106,9 +106,11 @@ server would refuse is refused locally with a `ClientValidationError`, before
 anything is sent.
 
 Up to `maxRetries` (default 2) retries, by what a repeat costs: a billed call
-(search, look-alikes, lookups, relationships, org charts), `runs.create`, the
-enrichment calls and `feedback.create` are retried under their `Idempotency-Key`,
-so a repeat is charged once and starts nothing twice. `lists.create` and
+(search, look-alikes, lookups, relationships, org charts), the enrichment calls
+and `feedback.create` are retried under their `Idempotency-Key`, so a repeat is
+charged once and starts nothing twice. `runs.create` reads no key and every
+start is a new run, so one that may have reached the server is raised, never
+repeated, with a note that a run may have started. `lists.create` and
 `lists.delete` that may have reached the server are raised with
 `reachedServer: true` rather than repeated.
 Redirects are never followed. See [Errors and retries](docs/errors.md).

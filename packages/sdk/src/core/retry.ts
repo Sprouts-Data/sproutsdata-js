@@ -57,10 +57,24 @@ export function backoffMs(attempt: number, retryAfter: number | undefined, rando
  * says so (`mayHaveRun`: a request that may have reached the API without its answer, a 500, or
  * the API's own timeout). A `billed` or `once` call was not repeated, because a repeat could
  * charge or act twice; a `keyed` call was repeated with its key until its retries ran out, and
- * the same key is what lets a repeat the caller sends be recognised too.
+ * the same key is what lets a repeat the caller sends be recognised too. `operation` (the
+ * operation's SDK name) tells an agent run start, which starts a run rather than charging for
+ * records, from the other `billed` operations.
  */
-export function consequence(error: SproutsDataError, routeClass: RouteClass, idempotencyKey?: string): string | undefined {
+export function consequence(
+  error: SproutsDataError,
+  routeClass: RouteClass,
+  idempotencyKey?: string,
+  operation?: string,
+): string | undefined {
   if (outcomeFor(error)?.mayHaveRun !== true) return undefined;
+  if (routeClass === 'billed' && operation === 'runsCreate') {
+    return (
+      'Its work may have run, so a run may have started and be holding its tier. It was not repeated, ' +
+      'because every start is a new run; check client.runs.list() for it (and cancel it if you do not want ' +
+      'it) before starting again.'
+    );
+  }
   if (routeClass === 'billed') {
     return (
       'Its work may have run, and this call charges for the records it shows before it unlocks them, so it may ' +

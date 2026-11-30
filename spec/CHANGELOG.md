@@ -10,6 +10,24 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-11-30 — agent runs: a start is a new run, progress, rows while a run goes
+
+- **openapi.json**: `POST /v1/agents/runs` reads no `Idempotency-Key`: every start is a new
+  run. `RunResult.progress` (`RunProgress`: `stage`, `percent`, `eta_seconds`, `rows`) says
+  how far a run has got; the event stream sends the same object as `progress` events, which
+  replace `rows.preliminary` (a run started before the change still replays it).
+  `RunResultsEnvelope.partial`: `/results` serves the rows checked so far while a run goes,
+  and reading them makes a later cancel charged the run's tier. The `lock_filters`
+  description says how a locked search in `auto` is run and billed.
+- **routes.json** (version 5): `runs_create` is `billed` with idempotency `none` (it was
+  `keyed`, `required`), so a start whose work may have run is raised, never repeated, and
+  the `billed` class covers work charged as it runs. `runs_results` paging is `open_ended`:
+  a walk goes on only while `has_more` is true, since a running run always hands back a
+  cursor to read on from later.
+- **conformance/**: three cases for a run start (a `503` retried without a key; a read
+  timeout and the API's own `504` raised with a note that a run may have started); the
+  concurrency case no longer says the route is keyed.
+
 ## 2026-11-28 — work that may have run is not repeated where a repeat could pay twice
 
 - **retry-policy.json** (version 5): every row says whether the work may have run although

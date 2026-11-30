@@ -676,7 +676,7 @@ for await (const row of client.relationships.iterReach({
 
 | 0.0.1 | Now |
 |---|---|
-| `runs.create(params, { idempotencyKey })` | Unchanged; the options are the ordinary `RequestOptions` |
+| `runs.create(params, { idempotencyKey })` | `runs.create(params)`: the API reads no key on a run start, so `idempotencyKey` is refused there; a start that may have reached the API is raised, never repeated |
 | `runs.list({ limit })` | `runs.list({ limit, cursor })`; `runs.iterList({ maxResults })` walks every page |
 | `runs.resultsPages(runId, params, options)` | `runs.iterResults(runId, { ...params, maxResults }, options)` |
 | `runs.events(runId, { lastEventId })` yielding `{ seq, type, data, raw }` | `runs.events(runId, { lastEventId })` yielding `{ id, event, data, raw }` |

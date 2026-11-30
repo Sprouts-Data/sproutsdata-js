@@ -112,7 +112,8 @@ export function start(paging: Paging, sent: PageInput, maxResults: number | unde
  * The page after `page` (fetched with `pager`), or `undefined` when the walk is over. A
  * cursor walk goes on while the answer holds a `next_cursor`, whatever the page's size (a
  * short page is normal: Do-Not-Contact rules remove rows after the page is cut); a
- * page-numbered walk goes on while `has_more` says so.
+ * page-numbered walk goes on while `has_more` says so, and so does an open-ended one, whose
+ * cursor is there even on the last page so far.
  */
 export function follow(pager: Pager, page: unknown, maxResults: number | undefined): Pager | undefined {
   if (!isRecord(page)) return undefined;
@@ -124,9 +125,17 @@ export function follow(pager: Pager, page: unknown, maxResults: number | undefin
     const number = page['page'];
     return page['has_more'] === true && typeof number === 'number' ? new Pager(pager.paging, pager.nextPageNumber(number), seen) : undefined;
   }
-  const cursor = page['next_cursor'];
-  if (typeof cursor !== 'string' || cursor === '') return undefined;
+  const cursor = nextCursor(pager.paging, page);
+  if (cursor === undefined) return undefined;
   return new Pager(pager.paging, pager.nextInput(cursor, rows, nextLimit(pager.pageSize, seen, maxResults)), seen);
+}
+
+/** The cursor a cursor walk reads on with, or `undefined` when it ends here. */
+function nextCursor(paging: Paging, page: Readonly<Record<string, unknown>>): string | undefined {
+  // An open-ended page carries a cursor even when nothing more is kept yet.
+  if (paging.openEnded === true && page['has_more'] !== true) return undefined;
+  const cursor = page['next_cursor'];
+  return typeof cursor === 'string' && cursor !== '' ? cursor : undefined;
 }
 
 /** The `limit` for the next page: no more rows than are still wanted (`undefined`: keep the size). */

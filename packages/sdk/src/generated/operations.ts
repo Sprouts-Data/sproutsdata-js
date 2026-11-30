@@ -17,6 +17,8 @@ export interface Paging {
   readonly cursorIn?: 'body' | 'query';
   /** The cursor is bound to `limit` too: the page size must not change between pages. */
   readonly bindsLimit?: true;
+  /** The rows may still be growing: every page carries a cursor to read on from later, so a walk goes on only while `has_more` is true (an agent run's results while it runs). */
+  readonly openEnded?: true;
 }
 
 /** What the transport knows about one operation. */
@@ -80,10 +82,10 @@ export interface Operations {
   readonly relationshipsInstitutions: { readonly method: 'POST'; readonly path: '/v1/relationships/institutions'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional' };
   readonly relationshipsReach: { readonly method: 'POST'; readonly path: '/v1/relationships/reach'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body'; readonly bindsLimit: true } };
   readonly runsCancel: { readonly method: 'POST'; readonly path: '/v1/agents/runs/{run_id}/cancel'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
-  readonly runsCreate: { readonly method: 'POST'; readonly path: '/v1/agents/runs'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'required' };
+  readonly runsCreate: { readonly method: 'POST'; readonly path: '/v1/agents/runs'; readonly routeClass: 'billed'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly runsEvents: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}/events'; readonly routeClass: 'safe'; readonly response: 'sse'; readonly idempotency: 'none' };
   readonly runsList: { readonly method: 'GET'; readonly path: '/v1/agents/runs'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query' } };
-  readonly runsResults: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}/results'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query' } };
+  readonly runsResults: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}/results'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'query'; readonly openEnded: true } };
   readonly runsRetrieve: { readonly method: 'GET'; readonly path: '/v1/agents/runs/{run_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
   readonly search: { readonly method: 'POST'; readonly path: '/v1/search'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
   readonly searchExport: { readonly method: 'POST'; readonly path: '/v1/search/export'; readonly routeClass: 'billed'; readonly response: 'csv_or_job'; readonly idempotency: 'none' };
@@ -142,10 +144,10 @@ export const OPERATIONS: Operations = {
   relationshipsInstitutions: { method: 'POST', path: '/v1/relationships/institutions', routeClass: 'keyed', response: 'json', idempotency: 'optional' },
   relationshipsReach: { method: 'POST', path: '/v1/relationships/reach', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body', bindsLimit: true } },
   runsCancel: { method: 'POST', path: '/v1/agents/runs/{run_id}/cancel', routeClass: 'safe', response: 'json', idempotency: 'none' },
-  runsCreate: { method: 'POST', path: '/v1/agents/runs', routeClass: 'keyed', response: 'json', idempotency: 'required' },
+  runsCreate: { method: 'POST', path: '/v1/agents/runs', routeClass: 'billed', response: 'json', idempotency: 'none' },
   runsEvents: { method: 'GET', path: '/v1/agents/runs/{run_id}/events', routeClass: 'safe', response: 'sse', idempotency: 'none' },
   runsList: { method: 'GET', path: '/v1/agents/runs', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query' } },
-  runsResults: { method: 'GET', path: '/v1/agents/runs/{run_id}/results', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query' } },
+  runsResults: { method: 'GET', path: '/v1/agents/runs/{run_id}/results', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'results', cursorIn: 'query', openEnded: true } },
   runsRetrieve: { method: 'GET', path: '/v1/agents/runs/{run_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
   search: { method: 'POST', path: '/v1/search', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
   searchExport: { method: 'POST', path: '/v1/search/export', routeClass: 'billed', response: 'csv_or_job', idempotency: 'none' },
@@ -455,7 +457,7 @@ export interface OperationMap {
     path: Readonly<Record<string, never>>;
     query: Readonly<Record<string, never>>;
     body: W.RunRequest;
-    responses: { 202: W.RunHandle };
+    responses: { 200: 'text/event-stream'; 202: W.RunHandle };
   };
   runsEvents: {
     path: { readonly run_id: string; };

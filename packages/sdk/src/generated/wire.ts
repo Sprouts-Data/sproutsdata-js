@@ -106,8 +106,10 @@ export interface AcademicReportSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -1453,8 +1455,10 @@ export interface EntitySearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -1749,8 +1753,10 @@ export interface FundingSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2037,8 +2043,10 @@ export interface JobOpeningSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2245,8 +2253,10 @@ export interface MarketReportSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2463,8 +2473,10 @@ export interface NewsSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2893,8 +2905,10 @@ export interface PatentSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -3531,6 +3545,34 @@ export interface RunListItem {
   readonly stop_reason: string | null;
 }
 
+/**
+ * How far a run has got, as of this read. The event stream sends the same
+ * object as its `progress` frames.
+ */
+export interface RunProgress {
+  /**
+   * About how many seconds are left. `null` when there is no honest estimate:
+   * too few recent runs of this effort, or a run already past its estimate.
+   */
+  readonly eta_seconds: number | null;
+  /**
+   * Time spent over time spent plus time left: 0 to 99 while the run goes, 100
+   * once it has ended. It never goes down. `null` while there is no estimate.
+   */
+  readonly percent: number | null;
+  /**
+   * The rows `/results` serves now: checked against the question and kept, in
+   * the answer's final order. Equal to `/results`' `total`.
+   */
+  readonly rows: number;
+  /**
+   * `planning` (reading the question and building the search), `validating`
+   * (checking each candidate row against the question), `filling` (the extra
+   * columns), `finishing`, or `done` once the run has ended.
+   */
+  readonly stage: string;
+}
+
 export interface RunRequest {
   /**
    * Optional. Companies or people. The run reads this from the question and
@@ -3597,6 +3639,12 @@ export interface RunResult {
    */
   readonly insights: readonly Readonly<Record<string, unknown>>[];
   readonly meta: ResponseMeta;
+  /**
+   * How far the run has got: its stage, the percent done, the seconds left and
+   * the rows `/results` serves now. Poll every 10 seconds (the run writes a new
+   * one at most that often), or follow the event stream.
+   */
+  readonly progress: RunProgress | null;
   readonly run_id: string;
   readonly status: RunStatus;
   readonly stop_reason: string | null;
@@ -3618,9 +3666,25 @@ export interface RunResultsEnvelope {
   readonly columns: readonly Readonly<Record<string, unknown>>[] | null;
   readonly coverage: SearchCoverage | null;
   readonly degradation: readonly unknown[];
+  /**
+   * Whether more rows can be read now. While the run goes, `false` means no
+   * more are kept yet, not that the answer is complete.
+   */
   readonly has_more: boolean;
   readonly meta: ResponseMeta;
+  /**
+   * Pass as `cursor` for the next page. While the run goes it is always set,
+   * even when `has_more` is `false`: a later read with it returns only the rows
+   * kept since, and it keeps paging after the run ends.
+   */
   readonly next_cursor: string | null;
+  /**
+   * `true` while the run is still going: the rows checked and kept so far, in
+   * the answer's final order. They stay, the run adds to them, and `total` only
+   * grows; their extra columns fill in at the end. `false` once the run has
+   * ended.
+   */
+  readonly partial: boolean;
   readonly resolved_search: null;
   readonly results: readonly Readonly<Record<string, unknown>>[];
   readonly suggestion: null;
@@ -4399,8 +4463,10 @@ export interface TrendSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
