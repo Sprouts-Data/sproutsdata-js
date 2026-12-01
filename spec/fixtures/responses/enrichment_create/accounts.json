@@ -1,0 +1,43 @@
+{
+  "body": {
+    "entity": "accounts",
+    "job_id": "afb70c73-2a30-45f0-994b-975a7818d3cc",
+    "meta": {
+      "as_of": "2026-11-26T20:16:22.585260Z",
+      "credential": "api_key",
+      "credits_balance": 963.43,
+      "credits_charged": null,
+      "environment": "live",
+      "request_id": "a843644d001b4e729b320d77771e4c6e"
+    },
+    "reused": false,
+    "status": "queued",
+    "suppressed_rows": [],
+    "total_rows": 1
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1997",
+    "ratelimit-reset": "38",
+    "x-request-id": "a843644d001b4e729b320d77771e4c6e"
+  },
+  "operation": "enrichment_create",
+  "request": {
+    "body": {
+      "entity": "accounts",
+      "fields": [
+        "DOMAIN"
+      ],
+      "items": [
+        {
+          "company_name": "Example 4"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/v1/enrichment/jobs",
+    "query": {}
+  },
+  "status": 202
+}

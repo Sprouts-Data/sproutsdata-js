@@ -1,0 +1,63 @@
+{
+  "body": {
+    "counts": {
+      "done_rows": 1,
+      "field_counts": {
+        "DOMAIN": {
+          "found": 1
+        }
+      },
+      "rows": {
+        "cancelled": 0,
+        "error": 0,
+        "found": 1,
+        "not_found": 0,
+        "partial": 0,
+        "pending": 0,
+        "skipped": 0
+      },
+      "total_rows": 1
+    },
+    "created_at": "2026-11-26T20:16:22.575718Z",
+    "credits_charged": 1.0,
+    "credits_used": 1.0,
+    "entity": "accounts",
+    "error": null,
+    "eta_seconds": null,
+    "fields": [
+      "DOMAIN"
+    ],
+    "finished_at": "2026-11-26T20:16:22.593658Z",
+    "job_id": "afb70c73-2a30-45f0-994b-975a7818d3cc",
+    "meta": {
+      "as_of": "2026-11-26T20:16:22.611786Z",
+      "credential": "api_key",
+      "credits_balance": 963.43,
+      "credits_charged": 1.0,
+      "environment": "live",
+      "request_id": "7ffed7f7cf934b8aa4691244d9e15486"
+    },
+    "name": null,
+    "rows_per_second": 1.0,
+    "status": "cancelled",
+    "stop_reason": null,
+    "suppressed_rows": [],
+    "total_rows": 1,
+    "values_found": 1
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1999",
+    "ratelimit-reset": "38",
+    "x-request-id": "7ffed7f7cf934b8aa4691244d9e15486"
+  },
+  "operation": "enrichment_cancel",
+  "request": {
+    "body": null,
+    "method": "POST",
+    "path": "/v1/enrichment/jobs/afb70c73-2a30-45f0-994b-975a7818d3cc/cancel",
+    "query": {}
+  },
+  "status": 200
+}

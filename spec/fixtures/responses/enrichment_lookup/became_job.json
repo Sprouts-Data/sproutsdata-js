@@ -1,0 +1,69 @@
+{
+  "body": {
+    "complete": false,
+    "credits_used": 0.0,
+    "job_id": "b77b6d37-8426-4482-91ef-ecd3ffcf2ca1",
+    "meta": {
+      "as_of": "2026-11-26T20:16:22.670049Z",
+      "credential": "api_key",
+      "credits_balance": 963.43,
+      "credits_charged": null,
+      "environment": "live",
+      "request_id": "8525908154894fd2b1d9112d55048a21"
+    },
+    "reason": "deadline",
+    "results": [
+      {
+        "credits": 0.0,
+        "fields": {
+          "EMAIL": {
+            "reason": null,
+            "status": "pending",
+            "value": null,
+            "verified": false
+          }
+        },
+        "idx": 0,
+        "incomplete": [
+          "EMAIL"
+        ],
+        "input": {
+          "company_domain": "example-5.de",
+          "external_id": "SLOW_5",
+          "full_name": "Grace Example"
+        },
+        "outcome": "not_found",
+        "values_found": 0
+      }
+    ],
+    "status": "running",
+    "suppressed_rows": [],
+    "values_found": 0
+  },
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2000",
+    "ratelimit-remaining": "1998",
+    "ratelimit-reset": "38",
+    "x-request-id": "8525908154894fd2b1d9112d55048a21"
+  },
+  "operation": "enrichment_lookup",
+  "request": {
+    "body": {
+      "fields": [
+        "EMAIL"
+      ],
+      "items": [
+        {
+          "company_domain": "example-5.de",
+          "external_id": "SLOW_5",
+          "full_name": "Grace Example"
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/v1/enrichment/lookups",
+    "query": {}
+  },
+  "status": 200
+}
