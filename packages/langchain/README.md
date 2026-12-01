@@ -246,6 +246,6 @@ The SDK code is released under the [MIT License](LICENSE).
 
 The licence covers this code only. Use of the Sprouts Data API, and of the data
 it returns, is governed by the Sprouts
-[Terms and Conditions](https://sprouts.ai/terms-and-conditions) and
-[Privacy Policy](https://sprouts.ai/privacy-policy), or by your agreement with
+[Terms and Conditions](https://sproutsdata.ai/terms) and
+[Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.
