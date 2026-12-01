@@ -22,7 +22,9 @@ const DOCUMENT_BY: Readonly<Record<string, LookupRef['by']>> = {
 };
 
 /**
- * How to look a search row up in `client.entities`, or `undefined` when it cannot be. A company
+ * How to look a search row up in `client.entities`, or `undefined` when it cannot be. The API's
+ * own `lookup_ref` is used when the row carries it (so a row narrowed by `fields` stays lookable);
+ * a row without one is read the same way the API would. A company
  * by its domain, else its LinkedIn page; a person by their LinkedIn URL; a document by its `d1_...`
  * id, which the lookups accept as an id. A company or person row with neither has nothing a lookup
  * takes: a company's `id` is its sealed reference, which the org chart takes as `company_ref` but
@@ -30,6 +32,20 @@ const DOCUMENT_BY: Readonly<Record<string, LookupRef['by']>> = {
  * `linkedin_url` (`fields`) to keep a row lookable.
  */
 export function lookupRef(hit: W.SearchHit): LookupRef | undefined {
+  return servedRef(hit) ?? readRef(hit);
+}
+
+/** The API's own `lookup_ref`; documents keep their own `by` rule (ids only on patents, trends, papers). */
+function servedRef(hit: W.SearchHit): LookupRef | undefined {
+  // Typed as always there, but an answer from before the field existed has none: `!` covers both.
+  const served = hit.lookup_ref;
+  if (!served) return undefined;
+  if (hit.category in DOCUMENT_BY) return { category: hit.category, by: DOCUMENT_BY[hit.category], value: served.id };
+  return served.by === 'domain' || served.by === 'li_url' ? { category: hit.category, by: served.by, value: served.id } : undefined;
+}
+
+/** A row without `lookup_ref`, read the way the API would. */
+function readRef(hit: W.SearchHit): LookupRef | undefined {
   const domain = hit['domain'];
   if (hit.category === 'company' && typeof domain === 'string' && domain !== '') return { category: hit.category, by: 'domain', value: domain };
   if (hit.category === 'company' || hit.category === 'person') {

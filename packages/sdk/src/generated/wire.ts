@@ -3928,7 +3928,29 @@ export interface SearchHit {
    * and on other searches.
    */
   readonly unmet: readonly UnmetFilter[] | null;
+  /**
+   * How to look this row up again; null when the row carries no identifier.
+   */
+  readonly lookup_ref: SearchHitLookupRef | null;
   readonly [key: string]: unknown;
+}
+
+/**
+ * ``POST {route}`` with ``{"ids": [id], "by": by}`` opens the row again.
+ */
+export interface SearchHitLookupRef {
+  /**
+   * How `id` is read: `id`, `domain` or `li_url`.
+   */
+  readonly by: string;
+  /**
+   * The value to look up.
+   */
+  readonly id: string;
+  /**
+   * The lookup route, e.g. `/v1/entities/news`.
+   */
+  readonly route: string;
 }
 
 /**

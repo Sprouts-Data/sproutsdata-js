@@ -21430,11 +21430,60 @@
               }
             ]
           }
+        },
+        {
+          "description": "How to look this row up again; null when the row carries no identifier.",
+          "name": "lookup_ref",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "SearchHitLookupRef"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
         }
       ],
       "kind": "object",
       "origin": "api",
       "schema": "SearchHit"
+    },
+    "SearchHitLookupRef": {
+      "additional": false,
+      "description": "``POST {route}`` with ``{\"ids\": [id], \"by\": by}`` opens the row again.",
+      "direction": "output",
+      "fields": [
+        {
+          "description": "How `id` is read: `id`, `domain` or `li_url`.",
+          "name": "by",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "description": "The value to look up.",
+          "name": "id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "description": "The lookup route, e.g. `/v1/entities/news`.",
+          "name": "route",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "LookupRef"
     },
     "SearchMode": {
       "description": "How ``query`` is read, and how the search is billed.\n\n- ``fast``: send what you want as words in ``query`` and every hard constraint in\n  ``filters``. One quick reading takes from the words only what they are about (for\n  companies and people: keywords, a description matched by meaning, and the people's titles\n  or skills; for documents: the topic) and sets no other filter. Billed as a basic search.\n- ``auto`` (the default): an AI reading turns everything the words ask into filters (the\n  filters sent win), and the description left over is matched by meaning. Billed as an AI\n  search.",

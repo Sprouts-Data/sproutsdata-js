@@ -11294,6 +11294,17 @@
             ],
             "description": "On a partial row: each filter it does not meet exactly; it meets every other filter in `resolved_search.filters`. Null on a row meeting them all and on other searches.",
             "title": "Unmet"
+          },
+          "lookup_ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How to look this row up again; null when the row carries no identifier."
           }
         },
         "required": [
@@ -13272,6 +13283,33 @@
           "enumerated"
         ],
         "title": "Coverage",
+        "type": "object"
+      },
+      "LookupRef": {
+        "description": "``POST {route}`` with ``{\"ids\": [id], \"by\": by}`` opens the row again.",
+        "properties": {
+          "by": {
+            "description": "How `id` is read: `id`, `domain` or `li_url`.",
+            "title": "By",
+            "type": "string"
+          },
+          "id": {
+            "description": "The value to look up.",
+            "title": "Id",
+            "type": "string"
+          },
+          "route": {
+            "description": "The lookup route, e.g. `/v1/entities/news`.",
+            "title": "Route",
+            "type": "string"
+          }
+        },
+        "required": [
+          "route",
+          "by",
+          "id"
+        ],
+        "title": "LookupRef",
         "type": "object"
       }
     }

@@ -10,6 +10,18 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-01 — a search hit says how to look itself up; two new refusals
+
+- **openapi.json**: `SearchHit.lookup_ref` (`LookupRef`: `route`, `by`, `id`) is the lookup
+  that opens the row again: a company by its domain (else its LinkedIn page), a person by
+  LinkedIn URL, a document by its `id` on its own route. Null when the row carries none.
+  It is worked out before `fields` are applied, so a narrowed row stays lookable.
+- **error-codes.json** (version 6): `auth.browser_key` (403): an API key sent from a browser,
+  now refused saying so (it was the generic `401 auth.unauthorized`).
+  `similar.anchor_not_found` (422): no anchor of a look-alike search is in the index; anchors
+  are only looked up there, never fetched.
+- **schema-names.json** (version 3): `LookupRef` is generated as `SearchHitLookupRef`.
+
 ## 2026-12-01 — one shape for records, `by` and list answers; routing has its own codes
 
 - **openapi.json**: saved lists name a record `{category, id}` (was `entity_category` /

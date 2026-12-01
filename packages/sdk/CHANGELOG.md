@@ -174,6 +174,12 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
+- **`lookupRef()` reads the API's own `lookup_ref`** when a row carries it, so a row whose
+  `fields` left out its domain is still lookable (`SearchHit.lookup_ref`, typed
+  `SearchHitLookupRef`: `route`, `by`, `id`).
+- **Two new refusals**: `auth.browser_key` (403, `PermissionDeniedError`) for a key sent
+  from a browser, and `similar.anchor_not_found` (422, `InvalidRequestError`) when no
+  look-alike anchor is in the index.
 - `onResponse` on the client and per call; `scripts/smoke-live.mjs` checks a
   deployment with the check names the Python SDK shares.
 - Requires Node.js 22.12.0 or later.

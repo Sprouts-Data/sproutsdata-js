@@ -18,7 +18,7 @@ function page(rows: number, cursor: string | null): Record<string, unknown> {
 }
 
 /** A search row with only what a test names: no score, and none of the partial-match fields. */
-const row = (fields: Pick<SearchHit, 'id' | 'category'> & Record<string, unknown>): SearchHit => ({ score: null, matched_filters: null, match_score: null, unmet: null, ...fields });
+const row = (fields: Pick<SearchHit, 'id' | 'category'> & Record<string, unknown>): SearchHit => ({ score: null, matched_filters: null, match_score: null, unmet: null, lookup_ref: null, ...fields });
 
 async function refused(params: unknown, match: RegExp | string): Promise<void> {
   const r = rig([]);
@@ -223,6 +223,14 @@ describe('search', () => {
     expect(lookupRef(row({ id: '0f7a39dd2e81c6b4', category: 'company', linkedin_url: 'https://www.linkedin.com/company/x' }))).toEqual({ category: 'company', by: 'li_url', value: 'https://www.linkedin.com/company/x' });
     expect(lookupRef(row({ id: '0f7a39dd2e81c6b4', category: 'company' }))).toBeUndefined();
     expect(lookupRef(row({ id: '0123456789abcdef', category: 'trend' }))).toBeUndefined();
+  });
+
+  it("S10: lookupRef prefers the API's own lookup_ref", () => {
+    // A row whose `fields` left out its domain is still lookable: the API said how.
+    const narrowed = row({ id: '0f7a39dd2e81c6b4', category: 'company', lookup_ref: { route: '/v1/entities/companies', by: 'domain', id: 'acme.com' } });
+    const news = row({ id: 'd1_abc', category: 'news_article', lookup_ref: { route: '/v1/entities/news', by: 'id', id: 'd1_abc' } });
+    expect(lookupRef(narrowed)).toEqual({ category: 'company', by: 'domain', value: 'acme.com' });
+    expect(lookupRef(news)).toEqual({ category: 'news_article', by: 'id', value: 'd1_abc' });
   });
 });
 
