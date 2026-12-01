@@ -14,10 +14,10 @@ import type { ItemRef } from '../../src/types/index.js';
 import { arm, client, setting, STACK } from './stack.js';
 
 const companies = (from: number, count: number): ItemRef[] =>
-  Array.from({ length: count }, (_, i) => ({ entity_category: 'company', entity_id: `example-${String(from + i)}.de` }));
+  Array.from({ length: count }, (_, i) => ({ category: 'company', id: `example-${String(from + i)}.de` }));
 
 async function newList(key: string): Promise<string> {
-  const created = await client({ key }).lists.create({ name: `e2e pay once js ${crypto.randomUUID().slice(0, 8)}`, entity_category: 'company' });
+  const created = await client({ key }).lists.create({ name: `e2e pay once js ${crypto.randomUUID().slice(0, 8)}`, category: 'company' });
   return created.id;
 }
 
@@ -34,7 +34,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const exported = await sdk.lists.export(listId, { limit: 3 });
     expect([added.added, added.credits_charged]).toEqual([3, 3 * price]);
     expect([again.already_present, again.credits_charged]).toEqual([1, 0]);
-    expect([page.field_tier, page.credits_charged]).toEqual(['unlocked', 0]);
+    expect([page.field_tier, page.meta.credits_charged]).toEqual(['unlocked', 0]);
     // Unlocked when they were added: the export shows them whole, and charges nothing.
     expect(exported).toMatchObject({ kind: 'file', creditsCharged: 0, fieldTier: 'unlocked', rows: 3 });
     await sdk.lists.delete(listId);
@@ -48,7 +48,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const page = await sdk.lists.items(listId);
     const exported = await sdk.lists.export(listId);
     expect(added.credits_charged).toBe(0);
-    expect([page.field_tier, page.credits_charged]).toEqual(['free', 0]);
+    expect([page.field_tier, page.meta.credits_charged]).toEqual(['free', 0]);
     expect(exported).toMatchObject({ kind: 'file', creditsCharged: 0, fieldTier: 'free' });
     await sdk.lists.delete(listId);
   });
@@ -69,7 +69,7 @@ describe.skipIf(STACK === undefined)('whole records are paid for once, live', ()
     const page = await sdk.lists.items(listId);
     const ledger = await sdk.credits.transactions({ limit: 1 });
     const again = await sdk.lists.addItems(listId, { items: records });
-    expect(new Set(page.items.map((item) => item.entity_id))).toEqual(new Set(records.map((r) => r.entity_id)));
+    expect(new Set(page.results.map((item) => item.id))).toEqual(new Set(records.map((r) => r.id)));
     expect([ledger.results[0]?.kind, ledger.results[0]?.credits]).toEqual(['charge', -2 * price]);
     expect([again.already_present, again.credits_charged]).toEqual([2, 0]);
     await sdk.lists.delete(listId);

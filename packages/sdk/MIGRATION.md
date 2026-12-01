@@ -245,7 +245,7 @@ in `degradation` instead.
 
 **Behaviour change.** In 0.0.1, `entities.companies` and `entities.persons` read `ids` as
 record ids unless `by` was set. Now `by` defaults to `auto`, which classifies each value as a
-domain, a LinkedIn URL or a name. Pass `by: null` to send record ids.
+domain, a LinkedIn URL or a name. Pass `by: 'id'` to send record ids (`by: null` is the same).
 
 <!-- snippet: skip -->
 ```ts
@@ -256,15 +256,16 @@ await client.entities.companies({ ids: ['<record-id>'] });
 ```ts
 // Now
 await client.entities.companies({ ids: ['adyen.com', 'linkedin.com/company/stripe'] }); // by: 'auto'
-await client.entities.companies({ ids: ['<record-id>'], by: null }); // record ids
+await client.entities.companies({ ids: ['<record-id>'], by: 'id' }); // record ids
 ```
 
-### Named documents default to the name
+### Named documents default to `auto`
 
 **Behaviour change.** In 0.0.1 the SDK sent `by: 'id'` to `news`, `marketReports`, `fundings`
 and `jobOpenings` unless you passed `by: 'name'`. Now it sends no `by` unless you pass one, so
-the server's default applies: a headline, a report title, the raising company's name or a job
-role. To look these up by id, pass `by: 'id'`.
+the server's default applies: `auto`, which reads the values as ids when every one is a
+`d1_...` id from search, and as names (a headline, a report title, the raising company's name
+or a job role) otherwise. Pass `by: 'id'` or `by: 'name'` to say which.
 
 <!-- snippet: skip -->
 ```ts
@@ -440,12 +441,16 @@ What else changed:
 The list calls now take objects, names are unique, and item batches are capped. Lists need
 their own scopes (`dsp.lists.read` to read, `dsp.lists.write` to change; keys made without
 choosing scopes have both), and a workspace that has bought credits pays the lookup price once
-for each record it sees whole: `addItems` and `items` say what they charged in
-`credits_charged`.
+for each record it sees whole: `addItems` says what it charged in `credits_charged`, `items`
+in `meta.credits_charged`. A record is named `{ category, id }`, as search and lookups name
+it, and `lists.list()` and `lists.items()` answer the standard envelope: the lists or the
+items in `results`, with `total`, `has_more`, `next_cursor` and `meta`.
 
 | 0.0.1 | Now |
 |---|---|
-| `lists.create(name)` | `lists.create({ name, entity_category? })` |
+| `lists.create(name)` | `lists.create({ name, category? })` |
+| `lists.list().lists`, `lists.items().items` | `.results` |
+| items `{ entity_category, entity_id }` | `{ category, id }` |
 | `lists.rename(listId, name)` | `lists.rename(listId, { name })` |
 | `lists.addItems(listId, items)` | `lists.addItems(listId, { items })` |
 | `lists.removeItems(listId, items)` | `lists.removeItems(listId, { items })` |
@@ -464,8 +469,8 @@ await client.lists.addItems(list.id, [{ entity_category: 'company', entity_id: '
 import { ListNameTakenError } from 'sproutsdata';
 
 try {
-  const list = await client.lists.create({ name: 'Target accounts', entity_category: 'company' });
-  const added = await client.lists.addItems(list.id, { items: [{ entity_category: 'company', entity_id: 'adyen.com' }] });
+  const list = await client.lists.create({ name: 'Target accounts', category: 'company' });
+  const added = await client.lists.addItems(list.id, { items: [{ category: 'company', id: 'adyen.com' }] });
   console.log(added.added, added.already_present, added.not_found);
 } catch (err) {
   if (err instanceof ListNameTakenError) console.warn('The workspace already has a list with that name.');
@@ -477,7 +482,7 @@ try {
   name in use throws `ListNameTakenError`, a `ConflictError` (409 `lists.name_taken`).
 - `addItems` and `removeItems` take up to 1,000 items per call, checked by the SDK before
   sending (0.0.1 left the limit to the server).
-- `entity_category` on create fixes the one kind of record the list holds. Adding another
+- `category` on create fixes the one kind of record the list holds. Adding another
   kind throws `InvalidRequestError` (`lists.category_mismatch`).
 - `addItems` also counts `not_found` (values that named no record).
 - A list's `created_by` and an item's `added_by` are strings such as `"user:1"`.

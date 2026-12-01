@@ -30,6 +30,7 @@ export type ErrorCode =
   | "lists.item_cap_reached"
   | "lists.name_taken"
   | "lists.not_found"
+  | "method.not_allowed"
   | "not_implemented"
   | "org_chart.company_ambiguous"
   | "pagination.cursor_expired"
@@ -43,6 +44,7 @@ export type ErrorCode =
   | "request.invalid"
   | "request.too_large"
   | "request.unsupported"
+  | "route.not_found"
   | "service.overloaded"
   | "service.unavailable"
   | "upstream.timeout"
@@ -233,6 +235,11 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "lists.not_found": { status: 404, concept: "not_found" },
   /**
+   * The path exists, but not with this method. The `Allow` header lists the
+   * methods it takes.
+   */
+  "method.not_allowed": { status: 405, concept: "invalid_request" },
+  /**
    * The server cannot do this yet (today: listing agent runs, until the engine
    * serves its run list). The request is not the problem; retrying will not
    * help.
@@ -294,8 +301,8 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * The request is invalid. Validation failures carry the field-level detail in
    * the top-level `errors` array (`loc`, `msg`, `type`); `detail` names the
    * fields. The server forbids unknown body fields. Also the code of a 400 (a
-   * missing or unusable Idempotency-Key on an agent run start) and of a routing
-   * refusal (404 unknown path, 405 wrong method), with that status.
+   * missing or unusable Idempotency-Key on an agent run start), with that
+   * status.
    */
   "request.invalid": { status: 422, concept: "invalid_request" },
   /**
@@ -310,6 +317,11 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * rewording.
    */
   "request.unsupported": { status: 422, concept: "invalid_request" },
+  /**
+   * No route at this path: a typo, or a path the API does not serve. Paths
+   * start with `/v1/`.
+   */
+  "route.not_found": { status: 404, concept: "not_found" },
   /**
    * This server is at its in-flight limit. Transient; Retry-After: 1.
    */

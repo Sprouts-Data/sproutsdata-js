@@ -19,14 +19,14 @@ const client = new SproutsData();
 const name = `Example targets ${randomUUID().slice(0, 6)}`;
 
 try {
-  const saved = await client.lists.create({ name, entity_category: 'company' });
+  const saved = await client.lists.create({ name, category: 'company' });
   try {
-    const items: ItemRef[] = [0, 1, 2, 3, 4].map((i) => ({ entity_category: 'company', entity_id: `example-${String(i)}.de` }));
+    const items: ItemRef[] = [0, 1, 2, 3, 4].map((i) => ({ category: 'company', id: `example-${String(i)}.de` }));
     const added = await client.lists.addItems(saved.id, { items });
     console.log(`added ${String(added.added)}, already there ${String(added.already_present)}, not found ${String(added.not_found)}`);
 
     for await (const item of client.lists.iterItems(saved.id, { maxResults: 5 })) {
-      console.log(`  ${item.entity_id} available=${String(item.available)}`);
+      console.log(`  ${item.id} available=${String(item.available)}`);
     }
 
     const result = await client.lists.export(saved.id);

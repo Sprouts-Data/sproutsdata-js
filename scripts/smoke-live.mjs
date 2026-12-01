@@ -99,10 +99,10 @@ const IMPLEMENTED = {
   'history.metrics': async (c) => `${(await c.history.metrics()).total_requests} requests`,
   'feedback.tags': async (c) => `${Object.keys(await c.feedback.tags()).length} fields`,
   'lists.round_trip': async (c) => {
-    const saved = await c.lists.create({ name: `smoke ${randomUUID().slice(0, 8)}`, entity_category: 'company' });
+    const saved = await c.lists.create({ name: `smoke ${randomUUID().slice(0, 8)}`, category: 'company' });
     try {
-      await c.lists.addItems(saved.id, { items: [{ entity_category: 'company', entity_id: 'stripe.com' }] });
-      return `${(await c.lists.items(saved.id)).items.length} item`;
+      await c.lists.addItems(saved.id, { items: [{ category: 'company', id: 'stripe.com' }] });
+      return `${(await c.lists.items(saved.id)).results.length} item`;
     } finally {
       await c.lists.delete(saved.id);
     }

@@ -2,9 +2,9 @@
   "body": {
     "removed": 1,
     "saved_list": {
+      "category": "company",
       "created_at": "2026-11-26T20:16:22.679948Z",
       "created_by": "user:2",
-      "entity_category": "company",
       "id": "8b226a26-943b-42f9-87ce-c242ececb798",
       "item_count": 49,
       "name": "E2E prospects 850eb46f (renamed)",
@@ -23,8 +23,8 @@
     "body": {
       "items": [
         {
-          "entity_category": "company",
-          "entity_id": "example-0.de"
+          "category": "company",
+          "id": "example-0.de"
         }
       ]
     },

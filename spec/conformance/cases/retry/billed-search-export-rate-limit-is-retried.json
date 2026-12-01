@@ -7,8 +7,8 @@
     "body": {
       "items": [
         {
-          "entity_category": "company",
-          "entity_id": "acme.com"
+          "category": "company",
+          "id": "acme.com"
         }
       ]
     }

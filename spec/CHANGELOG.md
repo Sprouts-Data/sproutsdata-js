@@ -10,6 +10,25 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-01 — one shape for records, `by` and list answers; routing has its own codes
+
+- **openapi.json**: saved lists name a record `{category, id}` (was `entity_category` /
+  `entity_id`) in `ItemRef`, `ListCreate`, `SavedListView` and `SavedItemView`.
+  `ListsResponse` and `ListItemsResponse` are the standard envelope (`results`, `total`,
+  `has_more`, `next_cursor`, `meta`); a page of items keeps `saved_list` beside its rows and
+  says what it cost in `meta.credits_charged` (was a top-level `credits_charged`). `by`
+  takes one vocabulary on every lookup-style body and defaults to `auto`: `CompanyBy` and
+  `PersonBy` gain `id` (record ids, which an omitted `by` used to mean); `DocumentBy` gains
+  `auto` (ids when every value is a `d1_...` id, names otherwise) and is the named
+  documents' default (was `name`); `DocumentIdBy` (`auto`, `id`) is new on the id-only
+  documents; `AnchorBy` gains `auto`, the anchor's default (was `domain`);
+  `RelationshipInstitution.by` takes `id` in place of `inst_key`. A `404` may be
+  `route.not_found`.
+- **error-codes.json** (version 5): `route.not_found` (404, `not_found`) and
+  `method.not_allowed` (405, `invalid_request`), the routing refusals that were
+  `request.invalid`.
+- **fixtures/**, **conformance/**: the list recordings and cases take the new shapes.
+
 ## 2026-12-01 — the key's environment variable is `SPROUTS_API_KEY`
 
 - **defaults.json** (version 7): `env.api_key` is `SPROUTS_API_KEY` and `env.base_url`

@@ -114,7 +114,7 @@ wait for:
 
 ```ts
 const lists = await client.lists.list();
-const first = lists.lists[0];
+const first = lists.results[0];
 if (first !== undefined) {
   const result = await client.lists.export(first.id);
   const csv = result.kind === 'file' ? result.csv : await client.exports.download((await client.exports.wait(result.job.job_id)).job_id);

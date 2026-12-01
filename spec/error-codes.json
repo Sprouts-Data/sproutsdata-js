@@ -1,6 +1,6 @@
 {
-  "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*), and the Tools API's (tools.*: /tools/v1, outside the published /v1/* paths), are left out. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400, 404 or 405): map by code, and by status only when the code is unknown.",
-  "version": 4,
+  "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*), and the Tools API's (tools.*: /tools/v1, outside the published /v1/* paths), are left out. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
+  "version": 5,
   "problem_media_type": "application/problem+json",
   "docs_base": "https://dashboard.sproutsdata.ai/errors/",
   "type_uri_rule": "docs_base + code with '.' and '_' replaced by '-'",
@@ -251,6 +251,13 @@
       "meaning": "No such saved list in this workspace. Missing, deleted and another workspace's list are deliberately the same answer."
     },
     {
+      "code": "method.not_allowed",
+      "status": 405,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "The path exists, but not with this method. The `Allow` header lists the methods it takes."
+    },
+    {
       "code": "not_implemented",
       "status": 501,
       "concept": "feature_not_available",
@@ -330,7 +337,7 @@
       "status": 422,
       "concept": "invalid_request",
       "retry": false,
-      "meaning": "The request is invalid. Validation failures carry the field-level detail in the top-level `errors` array (`loc`, `msg`, `type`); `detail` names the fields. The server forbids unknown body fields. Also the code of a 400 (a missing or unusable Idempotency-Key on an agent run start) and of a routing refusal (404 unknown path, 405 wrong method), with that status."
+      "meaning": "The request is invalid. Validation failures carry the field-level detail in the top-level `errors` array (`loc`, `msg`, `type`); `detail` names the fields. The server forbids unknown body fields. Also the code of a 400 (a missing or unusable Idempotency-Key on an agent run start), with that status."
     },
     {
       "code": "request.too_large",
@@ -345,6 +352,13 @@
       "concept": "invalid_request",
       "retry": false,
       "meaning": "A relationships question the network cannot answer as asked. `extra.kind` says which refusal and `extra.try_instead`, when present, suggests a rewording."
+    },
+    {
+      "code": "route.not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No route at this path: a typo, or a path the API does not serve. Paths start with `/v1/`."
     },
     {
       "code": "service.overloaded",

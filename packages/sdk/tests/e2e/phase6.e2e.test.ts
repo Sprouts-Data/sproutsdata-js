@@ -9,7 +9,7 @@ import { client, raw, STACK } from './stack.js';
 
 const PERSON = { li_url: 'https://www.linkedin.com/in/e2e-person' };
 const STRIPE = { value: 'stripe.com', by: 'domain' } as const;
-const COMPANIES: ItemRef[] = Array.from({ length: 50 }, (_, i) => ({ entity_category: 'company', entity_id: `example-${String(i)}.de` }));
+const COMPANIES: ItemRef[] = Array.from({ length: 50 }, (_, i) => ({ category: 'company', id: `example-${String(i)}.de` }));
 
 /** The data rows of a CSV file: quoted fields may hold line breaks, so a line is not a row. */
 function rows(csv: string): number {
@@ -76,7 +76,7 @@ describe.skipIf(STACK === undefined)('phase 6, live', () => {
   it('a list from creation to its exports and deletion', async () => {
     const sdk = client();
     const name = `e2e phase 6 js ${crypto.randomUUID().slice(0, 8)}`;
-    const created = await sdk.lists.create({ name, entity_category: 'company' });
+    const created = await sdk.lists.create({ name, category: 'company' });
     await expect(sdk.lists.create({ name })).rejects.toBeInstanceOf(ListNameTakenError);
     const added = await sdk.lists.addItems(created.id, { items: COMPANIES });
     const items = await collect(sdk.lists.iterItems(created.id, { limit: 20 }));

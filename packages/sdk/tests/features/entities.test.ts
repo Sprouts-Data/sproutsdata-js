@@ -45,9 +45,9 @@ describe('entities', () => {
     await entities.persons({ ids: ['https://www.linkedin.com/in/x'] });
     await entities.fundings({ ids: ['Stripe'] });
     await entities.companies({ ids: ['record-id'], by: null });
-    expect(r.sent.map((s) => (s.body as { by?: string }).by)).toEqual(['auto', 'auto', undefined, undefined]);
+    expect(r.sent.map((s) => (s.body as { by?: string }).by)).toEqual(['auto', 'auto', undefined, 'id']); // `null` still means record ids
     await expect(entities.persons({ ids: ['x'], by: 'domain' as 'li_url' })).rejects.toThrow('by: must be one of');
-    await expect(entities.patents({ ids: ['d1_x'], by: 'id' } as never)).rejects.toThrow('by: not a field this request takes');
+    await expect(entities.patents({ ids: ['d1_x'], by: 'name' } as never)).rejects.toThrow('by: must be one of');
   });
 
   it('N2: every document kind is looked up on its own route', async () => {

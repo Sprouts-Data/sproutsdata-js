@@ -25,6 +25,18 @@ every changed call with its replacement.
 
 ### Changed
 
+- **One shape across the API**: a saved list names a record `{ category, id }`, as search
+  and lookups do (was `entity_category` / `entity_id`): `lists.create({ category })`, the
+  items of `addItems`, `removeItems` and `searchExport`, and a list's and an item's fields.
+  `lists.list()` and `lists.items()` answer the standard envelope (`results`, `total`,
+  `has_more`, `next_cursor`, `meta`); a page of items says what it cost in
+  `meta.credits_charged`. `by` takes one vocabulary (`auto`, `id`, `domain`, `li_url`,
+  `name`), `auto` by default everywhere: record ids are `by: 'id'` (`by: null` still sends
+  `id`), named documents without `by` read `d1_...` ids as ids and the rest as names, a
+  look-alike anchor without `by` is read by its shape, and an institution's `id` goes back
+  with `by: 'id'` (was `inst_key`).
+- **Errors**: an unknown path is `route.not_found` (`NotFoundError`) and a wrong method
+  `method.not_allowed` (`InvalidRequestError`); both were `request.invalid`.
 - **Environment variables**: the key is read from `SPROUTS_API_KEY` and the base
   URL from `SPROUTS_BASE_URL`, as the docs name them. `SPROUTSDATA_API_KEY` and
   `SPROUTSDATA_BASE_URL` are still read, with a deprecation warning, until 1.0;

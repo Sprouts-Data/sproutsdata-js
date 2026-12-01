@@ -1,14 +1,23 @@
 {
   "body": {
-    "credits_charged": 0.0,
     "field_tier": "unlocked",
-    "items": [
+    "has_more": true,
+    "meta": {
+      "as_of": "2026-11-26T20:16:22.750000Z",
+      "credential": "api_key",
+      "credits_balance": null,
+      "credits_charged": 0.0,
+      "environment": "live",
+      "request_id": "ba9be55064b1452495262fc5c952cbef"
+    },
+    "next_cursor": "cursor-96b00410609162c46f5fa282",
+    "results": [
       {
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-49.de",
+        "category": "company",
+        "id": "example-49.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 0",
           "city": "Stuttgart",
@@ -86,8 +95,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-48.de",
+        "category": "company",
+        "id": "example-48.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 1",
           "city": "Stuttgart",
@@ -165,8 +174,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-47.de",
+        "category": "company",
+        "id": "example-47.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 2",
           "city": "Stuttgart",
@@ -244,8 +253,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-46.de",
+        "category": "company",
+        "id": "example-46.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 3",
           "city": "Stuttgart",
@@ -323,8 +332,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-45.de",
+        "category": "company",
+        "id": "example-45.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 4",
           "city": "Stuttgart",
@@ -402,8 +411,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-44.de",
+        "category": "company",
+        "id": "example-44.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 5",
           "city": "Stuttgart",
@@ -481,8 +490,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-43.de",
+        "category": "company",
+        "id": "example-43.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 6",
           "city": "Stuttgart",
@@ -560,8 +569,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-42.de",
+        "category": "company",
+        "id": "example-42.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 7",
           "city": "Stuttgart",
@@ -639,8 +648,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-41.de",
+        "category": "company",
+        "id": "example-41.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 8",
           "city": "Stuttgart",
@@ -718,8 +727,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-40.de",
+        "category": "company",
+        "id": "example-40.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 9",
           "city": "Stuttgart",
@@ -797,8 +806,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-39.de",
+        "category": "company",
+        "id": "example-39.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 10",
           "city": "Stuttgart",
@@ -876,8 +885,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-38.de",
+        "category": "company",
+        "id": "example-38.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 11",
           "city": "Stuttgart",
@@ -955,8 +964,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-37.de",
+        "category": "company",
+        "id": "example-37.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 12",
           "city": "Stuttgart",
@@ -1034,8 +1043,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-36.de",
+        "category": "company",
+        "id": "example-36.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 13",
           "city": "Stuttgart",
@@ -1113,8 +1122,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-35.de",
+        "category": "company",
+        "id": "example-35.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 14",
           "city": "Stuttgart",
@@ -1192,8 +1201,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-34.de",
+        "category": "company",
+        "id": "example-34.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 15",
           "city": "Stuttgart",
@@ -1271,8 +1280,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-33.de",
+        "category": "company",
+        "id": "example-33.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 16",
           "city": "Stuttgart",
@@ -1350,8 +1359,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-32.de",
+        "category": "company",
+        "id": "example-32.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 17",
           "city": "Stuttgart",
@@ -1429,8 +1438,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-31.de",
+        "category": "company",
+        "id": "example-31.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 18",
           "city": "Stuttgart",
@@ -1508,8 +1517,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-30.de",
+        "category": "company",
+        "id": "example-30.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 19",
           "city": "Stuttgart",
@@ -1587,8 +1596,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-29.de",
+        "category": "company",
+        "id": "example-29.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 20",
           "city": "Stuttgart",
@@ -1666,8 +1675,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-28.de",
+        "category": "company",
+        "id": "example-28.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 21",
           "city": "Stuttgart",
@@ -1745,8 +1754,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-27.de",
+        "category": "company",
+        "id": "example-27.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 22",
           "city": "Stuttgart",
@@ -1824,8 +1833,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-26.de",
+        "category": "company",
+        "id": "example-26.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 23",
           "city": "Stuttgart",
@@ -1903,8 +1912,8 @@
         "added_at": "2026-11-26T20:16:22.739499Z",
         "added_by": "user:2",
         "available": true,
-        "entity_category": "company",
-        "entity_id": "example-25.de",
+        "category": "company",
+        "id": "example-25.de",
         "record": {
           "account_name": "Example Industrial Automation GmbH 24",
           "city": "Stuttgart",
@@ -1979,16 +1988,16 @@
         "unavailable_reason": null
       }
     ],
-    "next_cursor": "cursor-96b00410609162c46f5fa282",
     "saved_list": {
+      "category": "company",
       "created_at": "2026-11-26T20:16:22.679948Z",
       "created_by": "user:2",
-      "entity_category": "company",
       "id": "8b226a26-943b-42f9-87ce-c242ececb798",
       "item_count": 50,
       "name": "E2E prospects 850eb46f (renamed)",
       "updated_at": "2026-11-26T20:16:22.763043Z"
-    }
+    },
+    "total": 50
   },
   "headers": {
     "content-type": "application/json",

@@ -13,7 +13,7 @@ import type { ExportJobView, ItemRef } from '../../src/types/index.js';
 import { assertValidRequest, recorded, recordedBody, respond } from '../support/answers.js';
 import { collect, rig } from '../support/rig.js';
 
-const ITEM: ItemRef = { entity_category: 'company', entity_id: 'example-1.de' };
+const ITEM: ItemRef = { category: 'company', id: 'example-1.de' };
 const JOB = recordedBody<ExportJobView>('exports_retrieve', 'done');
 const job = (status: string, changes: Record<string, unknown> = {}): Record<string, unknown> => ({ ...JOB, status, ...changes });
 const problem = (status: number, code: string): Record<string, unknown> => ({ type: 'about:blank', title: code, status, code, detail: code, request_id: 'r' });
@@ -22,18 +22,18 @@ describe('lists', () => {
   it('L1: created_by and added_by are strings', async () => {
     const r = rig([recorded('lists_create', 'companies'), recorded('lists_items', 'first_page')]);
     const lists = new Lists(r.transport);
-    const created = await lists.create({ name: 'Prospects', entity_category: 'company' });
+    const created = await lists.create({ name: 'Prospects', category: 'company' });
     const items = await lists.items('l1');
     expect(typeof created.created_by).toBe('string');
-    expect(items.items[0]?.added_by).toMatch(/^user:/);
+    expect(items.results[0]?.added_by).toMatch(/^user:/);
   });
 
-  it('L2: entity_category on create, not_found on add', async () => {
+  it('L2: category on create, not_found on add', async () => {
     const r = rig([recorded('lists_create', 'companies'), recorded('lists_add_items', 'added')]);
     const lists = new Lists(r.transport);
-    await lists.create({ name: 'Prospects', entity_category: 'company' });
+    await lists.create({ name: 'Prospects', category: 'company' });
     const added = await lists.addItems('l1', { items: [ITEM] });
-    expect(r.body(0)).toEqual({ name: 'Prospects', entity_category: 'company' });
+    expect(r.body(0)).toEqual({ name: 'Prospects', category: 'company' });
     expect(added.not_found).toBeGreaterThanOrEqual(0);
     assertValidRequest('lists_create', r.body(0));
     assertValidRequest('lists_add_items', r.body(1));
@@ -51,7 +51,7 @@ describe('lists', () => {
 
   it('L4: a category mismatch is an invalid request', async () => {
     const r = rig([respond('lists_add_items', 422, problem(422, 'lists.category_mismatch'))]);
-    const error = await new Lists(r.transport).addItems('l1', { items: [{ entity_category: 'person', entity_id: 'x' }] }).catch((err: unknown) => err);
+    const error = await new Lists(r.transport).addItems('l1', { items: [{ category: 'person', id: 'x' }] }).catch((err: unknown) => err);
     expect(error).toBeInstanceOf(InvalidRequestError);
   });
 
@@ -73,18 +73,18 @@ describe('lists', () => {
   });
 
   it('L7: items page by cursor, and items are named', async () => {
-    const first = { ...recordedBody<{ items: unknown[] }>('lists_items', 'first_page'), next_cursor: 'c1' };
-    const r = rig([respond('lists_items', 200, first), respond('lists_items', 200, { ...first, next_cursor: null }), recorded('lists_remove_items', 'removed'), recorded('lists_rename', 'renamed'), recorded('lists_list', 'all'), recorded('lists_delete', 'deleted')]);
+    const first = { ...recordedBody<{ results: unknown[] }>('lists_items', 'first_page'), next_cursor: 'c1', has_more: true };
+    const r = rig([respond('lists_items', 200, first), respond('lists_items', 200, { ...first, next_cursor: null, has_more: false }), recorded('lists_remove_items', 'removed'), recorded('lists_rename', 'renamed'), recorded('lists_list', 'all'), recorded('lists_delete', 'deleted')]);
     const lists = new Lists(r.transport);
     const rows = await collect(lists.iterItems('l1', { limit: 25 }));
     await lists.removeItems('l1', { items: [ITEM] });
     const renamed = await lists.rename('l1', { name: 'Renamed' });
     const all = await lists.list();
     await lists.delete('l1');
-    expect(rows).toHaveLength(2 * first.items.length);
+    expect(rows).toHaveLength(2 * first.results.length);
     expect(r.query(1)).toEqual({ limit: '25', cursor: 'c1' });
     expect(renamed.name).toBeTruthy();
-    expect(all.lists).toBeDefined();
+    expect(all.results).toBeDefined();
     expect(r.sent.slice(2).map((s) => s.method)).toEqual(['DELETE', 'PATCH', 'GET', 'DELETE']);
   });
 });

@@ -2016,8 +2016,8 @@
       "direction": "input",
       "fields": [
         {
-          "default": "domain",
-          "description": "How `value` names the company.",
+          "default": "auto",
+          "description": "How `value` names the company: `domain`, `li_url` or `name`, or `auto` (the default) to read it from its shape.",
           "name": "by",
           "required": false,
           "type": {
@@ -2090,6 +2090,7 @@
       "origin": "api",
       "schema": "AnchorBy",
       "values": [
+        "auto",
         "domain",
         "li_url",
         "name"
@@ -2842,6 +2843,7 @@
       "schema": "CompanyBy",
       "values": [
         "auto",
+        "id",
         "domain",
         "li_url",
         "name"
@@ -3000,18 +3002,12 @@
       "direction": "input",
       "fields": [
         {
-          "description": "Omit for internal record ids; `domain`, `li_url` or `name`, or `auto` to classify each.",
+          "default": "auto",
+          "description": "`auto` (the default) classifies each value; `id` for internal record ids, or `domain`, `li_url` or `name`.",
           "name": "by",
           "required": false,
           "type": {
-            "union": [
-              {
-                "ref": "CompanyBy"
-              },
-              {
-                "prim": "null"
-              }
-            ]
+            "ref": "CompanyBy"
           }
         },
         {
@@ -6425,6 +6421,7 @@
       "origin": "api",
       "schema": "DocumentBy",
       "values": [
+        "auto",
         "id",
         "name"
       ]
@@ -6503,11 +6500,30 @@
       "origin": "api",
       "schema": "DocumentFilterValues"
     },
+    "DocumentIdBy": {
+      "description": "Patents, trends and research papers: an id is the only identifier, so ``auto`` is ``id``.",
+      "direction": "input",
+      "kind": "enum",
+      "origin": "api",
+      "schema": "DocumentIdBy",
+      "values": [
+        "auto",
+        "id"
+      ]
+    },
     "DocumentLookup": {
       "additional": false,
       "description": "Patents, trends and research papers: their id is the identifier.",
       "direction": "input",
       "fields": [
+        {
+          "default": "auto",
+          "name": "by",
+          "required": false,
+          "type": {
+            "ref": "DocumentIdBy"
+          }
+        },
         {
           "constraints": {
             "maxItems": 200,
@@ -10894,7 +10910,7 @@
       "direction": "input",
       "fields": [
         {
-          "name": "entity_category",
+          "name": "category",
           "required": true,
           "type": {
             "ref": "ResultCategoryInput"
@@ -10906,7 +10922,7 @@
             "minLength": 1
           },
           "description": "A company's `company_ref`, domain or LinkedIn page; a person's LinkedIn profile URL; a document's `id` from search (or its internal record id).",
-          "name": "entity_id",
+          "name": "id",
           "required": true,
           "type": {
             "prim": "string"
@@ -11853,7 +11869,7 @@
       "fields": [
         {
           "description": "The one kind of record the list holds; omitted, the first records set it.",
-          "name": "entity_category",
+          "name": "category",
           "required": false,
           "type": {
             "union": [
@@ -11922,17 +11938,9 @@
     },
     "ListItemsResponse": {
       "additional": false,
+      "description": "One page of a list's records, newest first: the standard envelope, with the list itself\nbeside it (``saved_list``). ``meta.credits_charged`` is what the page cost: the lookup price\nfor each record shown whole that the workspace had not unlocked in the last 90 days.",
       "direction": "output",
       "fields": [
-        {
-          "default": 0.0,
-          "description": "Credits this call charged: the lookup price for each record shown whole that the workspace had not unlocked in the last 90 days.",
-          "name": "credits_charged",
-          "required": false,
-          "type": {
-            "prim": "number"
-          }
-        },
         {
           "name": "field_tier",
           "required": true,
@@ -11948,17 +11956,23 @@
           }
         },
         {
-          "name": "items",
+          "name": "has_more",
           "required": true,
           "type": {
-            "array": {
-              "ref": "SavedItemView"
-            }
+            "prim": "boolean"
           }
         },
         {
-          "name": "next_cursor",
+          "name": "meta",
           "required": true,
+          "type": {
+            "ref": "ResponseMeta"
+          }
+        },
+        {
+          "description": "Opaque. `has_more` is true exactly when it is set.",
+          "name": "next_cursor",
+          "required": false,
           "type": {
             "union": [
               {
@@ -11971,10 +11985,30 @@
           }
         },
         {
+          "name": "results",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "SavedItemView"
+            }
+          }
+        },
+        {
           "name": "saved_list",
           "required": true,
           "type": {
             "ref": "SavedListView"
+          }
+        },
+        {
+          "constraints": {
+            "minimum": 0.0
+          },
+          "description": "Records in the list.",
+          "name": "total",
+          "required": true,
+          "type": {
+            "prim": "integer"
           }
         }
       ],
@@ -12004,6 +12038,7 @@
     },
     "ListsResponse": {
       "additional": false,
+      "description": "Every list in the workspace, in one page: the standard envelope.",
       "direction": "output",
       "fields": [
         {
@@ -12021,7 +12056,36 @@
           }
         },
         {
-          "name": "lists",
+          "default": false,
+          "name": "has_more",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "meta",
+          "required": true,
+          "type": {
+            "ref": "ResponseMeta"
+          }
+        },
+        {
+          "name": "next_cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "results",
           "required": true,
           "type": {
             "array": {
@@ -12050,6 +12114,17 @@
                 "prim": "null"
               }
             ]
+          }
+        },
+        {
+          "constraints": {
+            "minimum": 0.0
+          },
+          "description": "Lists in the workspace.",
+          "name": "total",
+          "required": true,
+          "type": {
+            "prim": "integer"
           }
         }
       ],
@@ -12901,11 +12976,11 @@
     },
     "NamedDocumentLookup": {
       "additional": false,
-      "description": "News, market reports, funding rounds and job openings: by id, or (the default) by name\n(a headline, a report title, the raising company, a job's role).",
+      "description": "News, market reports, funding rounds and job openings: by id, or by name (a headline, a\nreport title, the raising company, a job's role). ``auto`` (the default) reads the values as\nids when every one is a document id from search, and as names otherwise.",
       "direction": "input",
       "fields": [
         {
-          "default": "name",
+          "default": "auto",
           "name": "by",
           "required": false,
           "type": {
@@ -16199,6 +16274,7 @@
       "schema": "PersonBy",
       "values": [
         "auto",
+        "id",
         "li_url",
         "name"
       ]
@@ -16208,18 +16284,12 @@
       "direction": "input",
       "fields": [
         {
-          "description": "Omit for internal record ids; `li_url` or `name`, or `auto`.",
+          "default": "auto",
+          "description": "`auto` (the default) classifies each value; `id` for internal record ids, or `li_url` or `name`.",
           "name": "by",
           "required": false,
           "type": {
-            "union": [
-              {
-                "ref": "PersonBy"
-              },
-              {
-                "prim": "null"
-              }
-            ]
+            "ref": "PersonBy"
           }
         },
         {
@@ -18804,6 +18874,7 @@
       "fields": [
         {
           "default": "auto",
+          "description": "How `value` names the institution: `id` for an institution's `id` from an answer, `li_url` or `name`, or `auto` to read it from its shape.",
           "name": "by",
           "required": false,
           "type": {
@@ -18812,13 +18883,13 @@
                 "literal": "auto"
               },
               {
+                "literal": "id"
+              },
+              {
                 "literal": "name"
               },
               {
                 "literal": "li_url"
-              },
-              {
-                "literal": "inst_key"
               }
             ]
           }
@@ -18863,6 +18934,7 @@
       "fields": [
         {
           "default": "auto",
+          "description": "How `value` names the institution: `id` for an institution's `id` from an answer, `li_url` or `name`, or `auto` to read it from its shape.",
           "name": "by",
           "required": false,
           "type": {
@@ -18871,13 +18943,13 @@
                 "literal": "auto"
               },
               {
+                "literal": "id"
+              },
+              {
                 "literal": "name"
               },
               {
                 "literal": "li_url"
-              },
-              {
-                "literal": "inst_key"
               }
             ]
           }
@@ -20734,14 +20806,14 @@
           }
         },
         {
-          "name": "entity_category",
+          "name": "category",
           "required": true,
           "type": {
             "prim": "string"
           }
         },
         {
-          "name": "entity_id",
+          "name": "id",
           "required": true,
           "type": {
             "prim": "string"
@@ -20790,15 +20862,7 @@
       "direction": "output",
       "fields": [
         {
-          "name": "created_at",
-          "required": true,
-          "type": {
-            "format": "date-time",
-            "prim": "string"
-          }
-        },
-        {
-          "name": "created_by",
+          "name": "category",
           "required": true,
           "type": {
             "union": [
@@ -20812,7 +20876,15 @@
           }
         },
         {
-          "name": "entity_category",
+          "name": "created_at",
+          "required": true,
+          "type": {
+            "format": "date-time",
+            "prim": "string"
+          }
+        },
+        {
+          "name": "created_by",
           "required": true,
           "type": {
             "union": [
