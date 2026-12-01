@@ -93,10 +93,11 @@ export interface AcademicReportSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: AcademicReportFilters | null;
@@ -105,8 +106,10 @@ export interface AcademicReportSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -127,7 +130,12 @@ export interface AddItemsResponse {
   readonly added: number;
   readonly already_present: number;
   /**
-   * Named nothing prism could find.
+   * Credits this call charged: the lookup price for each record shown whole
+   * that the workspace had not unlocked in the last 90 days.
+   */
+  readonly credits_charged: number;
+  /**
+   * Named nothing the search service could find.
    */
   readonly not_found: number;
   readonly saved_list: SavedListView;
@@ -210,8 +218,8 @@ export interface AskReading {
 }
 
 /**
- * A relationship question in words; prism decides which kind of answer it
- * needs.
+ * A relationship question in words; the search service decides which kind of
+ * answer it needs.
  */
 export interface AskRequest {
   /**
@@ -237,7 +245,7 @@ export interface Attribution {
 }
 
 /**
- * A question, with the category left to prism.
+ * A question, with the category left to the search service.
  */
 export interface AutoSearchRequest {
   /**
@@ -249,14 +257,21 @@ export interface AutoSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly limit?: number;
   readonly mode?: SearchModeInput;
+  /**
+   * When the question is answered with companies or people: also return the
+   * rows that match part of the search after every row that matches all of it
+   * (the category search's `partial_matches`). Ignored by the other categories.
+   */
+  readonly partial_matches?: boolean;
   readonly query: string;
 }
 
@@ -315,8 +330,8 @@ export type CompanyBy =
   | "name";
 
 /**
- * One company in the ``company`` picker. Identified by its domain; prism's own
- * id for it never leaves this service.
+ * One company in the ``company`` picker. Identified by its domain; its internal
+ * record id never leaves this service.
  */
 export interface CompanyItem {
   readonly domain: string | null;
@@ -360,8 +375,8 @@ export interface CompanyKeywordsFilter {
  */
 export interface CompanyLookup {
   /**
-   * Omit for prism ids; `domain`, `li_url` or `name`, or `auto` to classify
-   * each.
+   * Omit for internal record ids; `domain`, `li_url` or `name`, or `auto` to
+   * classify each.
    */
   readonly by?: CompanyBy | null;
   readonly ids: readonly string[];
@@ -553,7 +568,7 @@ export interface CoverageSegment {
 }
 
 /**
- * One corpus, named as prism's search path names it.
+ * One corpus, named as the search service's search path names it.
  */
 export type CoverageSegmentName =
   | "companies"
@@ -569,7 +584,7 @@ export type CoverageSegmentName =
   | (string & {});
 
 /**
- * One corpus, named as prism's search path names it.
+ * One corpus, named as the search service's search path names it.
  */
 export type CoverageSegmentNameInput =
   | "companies"
@@ -837,13 +852,14 @@ export interface DepartmentsResponse {
 
 /**
  * Every filter accepted for `category: company` and `category: person`. Names
- * match prism's filter vocabulary exactly — this is a contract mirror, not a
- * re-design, so a name that reads oddly (`gov_nongov`) stays as it is rather
- * than being prettied up into something prism would reject. Which side a filter
- * applies to is not encoded here: prism routes a person-side filter through
- * `has_child` when the search targets companies (and vice versa), so
- * `seniority` is meaningful on a company search. The one honest statement this
- * model can make is which filters *exist*.
+ * match the search service's filter vocabulary exactly — this is a contract
+ * mirror, not a re-design, so a name that reads oddly (`gov_nongov`) stays as
+ * it is rather than being prettied up into something the search service would
+ * reject. Which side a filter applies to is not encoded here: the search
+ * service routes a person-side filter through `has_child` when the search
+ * targets companies (and vice versa), so `seniority` is meaningful on a company
+ * search. The one honest statement this model can make is which filters
+ * *exist*.
  */
 export interface DiscoverFilters {
   readonly b2b_b2c?: TermsFilter | null;
@@ -1008,11 +1024,11 @@ export interface EmploymentHistoryFilter {
 }
 
 /**
- * One independently-scoped past job. Mirrors
- * `prism.schema.search.discover.EmploymentHistoryGroup` (filters v3, replaces
- * the old `prior_company` field plus `title`/`tenure`'s `previous_*` sugar) —
- * matched against its own `p_comp` array entry server-side, so naming two
- * groups requires two different entries, not one shared row.
+ * One independently-scoped past job. Mirrors the search service's
+ * `EmploymentHistoryGroup` (filters v3, replaces the old `prior_company` field
+ * plus `title`/`tenure`'s `previous_*` sugar) — matched against its own
+ * `p_comp` array entry server-side, so naming two groups requires two different
+ * entries, not one shared row.
  */
 export interface EmploymentHistoryGroup {
   readonly company?: EntityFilter | null;
@@ -1157,7 +1173,10 @@ export interface EnrichmentJobRequest {
    */
   readonly name?: string | null;
   /**
-   * Look up values that are already known.
+   * Look up values that are already known. Off (the default), a value already
+   * found for the same LinkedIn profile or Sprouts record comes back at no
+   * charge. Rows sent with only a name and company are looked up, and charged,
+   * each time: send `linkedin_url` or `person_id` to get repeats free.
    */
   readonly re_enrich?: boolean;
   /**
@@ -1244,7 +1263,10 @@ export interface EnrichmentLookupRequest {
   readonly fields: readonly ("EMAIL" | "PHONE" | "DOMAIN" | "LINKEDIN_URL")[];
   readonly items: readonly EnrichmentItem[];
   /**
-   * Look up values that are already known.
+   * Look up values that are already known. Off (the default), a value already
+   * found for the same LinkedIn profile or Sprouts record comes back at no
+   * charge. Rows sent with only a name and company are looked up, and charged,
+   * each time: send `linkedin_url` or `person_id` to get repeats free.
    */
   readonly re_enrich?: boolean;
   /**
@@ -1391,7 +1413,7 @@ export interface EntityRef {
 }
 
 /**
- * Companies and people, through prism's discover route.
+ * Companies and people, through the search service's discover route.
  */
 export interface EntitySearchRequest {
   /**
@@ -1409,10 +1431,11 @@ export interface EntitySearchRequest {
    */
   readonly exclude_domains?: readonly string[];
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: DiscoverFilters | null;
@@ -1432,11 +1455,22 @@ export interface EntitySearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
+  /**
+   * After the rows that match every filter, also return the rows that match
+   * part of the search, ranked by how much of it they meet. Each such row has
+   * `match_score` below 1 and lists in `unmet` the filters it does not meet
+   * exactly; `total` counts both, `total_exact` only the rows meeting every
+   * filter. Only a search by filters alone has such rows. Every row returned is
+   * charged. Send `false` for exact matches only.
+   */
+  readonly partial_matches?: boolean;
   readonly query?: string | null;
   /**
    * How to order the results, strongest key first. Omit for the engine's order.
@@ -1706,10 +1740,11 @@ export interface FundingSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: FundingFilters | null;
@@ -1718,8 +1753,10 @@ export interface FundingSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -1797,8 +1834,8 @@ export interface GlobalPresence {
  * countries satisfies. A company matches with at least `gte` (default 1) people
  * in ANY place named, or in EVERY place with `match_all` ("offices in Germany
  * and France"). With `min_countries` instead, it matches companies present in
- * at least that many countries. Prism refuses a place it does not know with
- * `request.invalid`.
+ * at least that many countries. The search service refuses a place it does not
+ * know with `request.invalid`.
  */
 export interface GlobalPresenceFilter {
   /**
@@ -1888,7 +1925,7 @@ export interface ItemRef {
   readonly entity_category: ResultCategoryInput;
   /**
    * A company's `company_ref`, domain or LinkedIn page; a person's LinkedIn
-   * profile URL; a document's `id` from search (or prism's own id).
+   * profile URL; a document's `id` from search (or its internal record id).
    */
   readonly entity_id: string;
 }
@@ -1989,10 +2026,11 @@ export interface JobOpeningSearchRequest {
    */
   readonly exclude_domains?: readonly string[];
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: JobOpeningFilters | null;
@@ -2005,8 +2043,10 @@ export interface JobOpeningSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2073,6 +2113,11 @@ export interface ListExportRequest {
 }
 
 export interface ListItemsResponse {
+  /**
+   * Credits this call charged: the lookup price for each record shown whole
+   * that the workspace had not unlocked in the last 90 days.
+   */
+  readonly credits_charged: number;
   readonly field_tier: "free" | "unlocked" | (string & {});
   readonly items: readonly SavedItemView[];
   readonly next_cursor: string | null;
@@ -2098,8 +2143,8 @@ export interface ListsResponse {
 
 /**
  * OR within a level, AND across levels; an excluded place removes everyone
- * holding it. Places are matched as prism stores them, lower case (``united
- * states``, ``san francisco``).
+ * holding it. Places are matched as the search service stores them, lower case
+ * (``united states``, ``san francisco``).
  */
 export interface LocationFilter {
   readonly exclude?: Places;
@@ -2195,10 +2240,11 @@ export interface MarketReportSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: MarketReportFilters | null;
@@ -2207,8 +2253,10 @@ export interface MarketReportSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2412,10 +2460,11 @@ export interface NewsSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: NewsFilters | null;
@@ -2424,8 +2473,10 @@ export interface NewsSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2547,11 +2598,11 @@ export interface OrgChartCoverage {
 export interface OrgChartFilters {
   readonly departments?: readonly string[];
   /**
-   * As prism stores them: `Full Time`.
+   * As the search service stores them: `Full Time`.
    */
   readonly employment_types?: readonly string[];
   /**
-   * As prism stores them: `Co Founder`.
+   * As the search service stores them: `Co Founder`.
    */
   readonly governance_levels?: readonly string[];
   readonly has_direct_access_to_c_suite?: boolean | null;
@@ -2841,10 +2892,11 @@ export interface PatentSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: PatentFilters | null;
@@ -2853,8 +2905,10 @@ export interface PatentSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -2903,7 +2957,7 @@ export type PersonBy =
 
 export interface PersonLookup {
   /**
-   * Omit for prism ids; `li_url` or `name`, or `auto`.
+   * Omit for internal record ids; `li_url` or `name`, or `auto`.
    */
   readonly by?: PersonBy | null;
   readonly ids: readonly string[];
@@ -2934,7 +2988,7 @@ export interface PersonRecord {
   readonly certifications: readonly string[];
   readonly city?: string | null;
   /**
-   * The employer's id, as on search hits (dsp-backend copies `company_id`).
+   * The employer's id, as on search hits (the API copies `company_id`).
    */
   readonly cmp_id?: string | null;
   readonly company?: CompanyRecord | null;
@@ -3491,6 +3545,34 @@ export interface RunListItem {
   readonly stop_reason: string | null;
 }
 
+/**
+ * How far a run has got, as of this read. The event stream sends the same
+ * object as its `progress` frames.
+ */
+export interface RunProgress {
+  /**
+   * About how many seconds are left. `null` when there is no honest estimate:
+   * too few recent runs of this effort, or a run already past its estimate.
+   */
+  readonly eta_seconds: number | null;
+  /**
+   * Time spent over time spent plus time left: 0 to 99 while the run goes, 100
+   * once it has ended. It never goes down. `null` while there is no estimate.
+   */
+  readonly percent: number | null;
+  /**
+   * The rows `/results` serves now: checked against the question and kept, in
+   * the answer's final order. Equal to `/results`' `total`.
+   */
+  readonly rows: number;
+  /**
+   * `planning` (reading the question and building the search), `validating`
+   * (checking each candidate row against the question), `filling` (the extra
+   * columns), `finishing`, or `done` once the run has ended.
+   */
+  readonly stage: string;
+}
+
 export interface RunRequest {
   /**
    * Optional. Companies or people. The run reads this from the question and
@@ -3530,7 +3612,7 @@ export interface RunRequest {
 }
 
 /**
- * A run's state and outcome, as prism last recorded it.
+ * A run's state and outcome, as the search service last recorded it.
  */
 export interface RunResult {
   readonly coverage: SearchCoverage | null;
@@ -3557,6 +3639,12 @@ export interface RunResult {
    */
   readonly insights: readonly Readonly<Record<string, unknown>>[];
   readonly meta: ResponseMeta;
+  /**
+   * How far the run has got: its stage, the percent done, the seconds left and
+   * the rows `/results` serves now. Poll every 10 seconds (the run writes a new
+   * one at most that often), or follow the event stream.
+   */
+  readonly progress: RunProgress | null;
   readonly run_id: string;
   readonly status: RunStatus;
   readonly stop_reason: string | null;
@@ -3578,9 +3666,25 @@ export interface RunResultsEnvelope {
   readonly columns: readonly Readonly<Record<string, unknown>>[] | null;
   readonly coverage: SearchCoverage | null;
   readonly degradation: readonly unknown[];
+  /**
+   * Whether more rows can be read now. While the run goes, `false` means no
+   * more are kept yet, not that the answer is complete.
+   */
   readonly has_more: boolean;
   readonly meta: ResponseMeta;
+  /**
+   * Pass as `cursor` for the next page. While the run goes it is always set,
+   * even when `has_more` is `false`: a later read with it returns only the rows
+   * kept since, and it keeps paging after the run ends.
+   */
   readonly next_cursor: string | null;
+  /**
+   * `true` while the run is still going: the rows checked and kept so far, in
+   * the answer's final order. They stay, the run adds to them, and `total` only
+   * grows; their extra columns fill in at the end. `false` once the run has
+   * ended.
+   */
+  readonly partial: boolean;
   readonly resolved_search: null;
   readonly results: readonly Readonly<Record<string, unknown>>[];
   readonly suggestion: null;
@@ -3593,8 +3697,9 @@ export interface RunResultsEnvelope {
 }
 
 /**
- * A run's state in this API's words. Prism's ``succeeded`` is ``completed``
- * here; a state prism adds later reads as ``pending`` until this list names it.
+ * A run's state in this API's words. The search service's ``succeeded`` is
+ * ``completed`` here; a state the search service adds later reads as
+ * ``pending`` until this list names it.
  */
 export type RunStatus =
   | "pending"
@@ -3655,8 +3760,7 @@ export type SearchBody =
   | AutoSearchRequest;
 
 /**
- * What to search. Each is a route of prism's (see
- * ``features/search/categories.py``).
+ * What to search. Each is a route of the search service's.
  */
 export type SearchCategory =
   | "company"
@@ -3737,6 +3841,12 @@ export interface SearchEnvelope {
   readonly results: readonly SearchHit[];
   readonly suggestion: SearchSuggestion | null;
   readonly total: number;
+  /**
+   * Company and person searches: the rows meeting every filter. Equal to
+   * `total` unless `partial_matches` adds rows meeting part of the search (then
+   * `total` counts both). Null on other searches.
+   */
+  readonly total_exact: number | null;
   readonly total_is_estimate: boolean;
 }
 
@@ -3747,22 +3857,45 @@ export interface SearchExportRequest {
 
 /**
  * One row: its public id, its kind and score, then the record's own fields,
- * flattened. The record fields are prism's and grow as the index grows, so they
- * are passed through rather than enumerated here: a field we did not list must
- * not disappear from the answer.
+ * flattened. The record fields are the search service's and grow as the index
+ * grows, so they are passed through rather than enumerated here: a field we did
+ * not list must not disappear from the answer.
  */
 export interface SearchHit {
   readonly category: ResultCategory;
   readonly id: string;
+  /**
+   * A company or person search with `partial_matches`: how much of the search
+   * this row meets, 0 to 1. 1 meets every filter; below 1 is a partial row,
+   * listed after every row meeting them all. Null on other searches.
+   */
+  readonly match_score: number | null;
+  /**
+   * Company and person searches: the filters in `resolved_search.filters` this
+   * row meets in full (a `keyword_query` search names it `keyword_query`). A
+   * `keywords` filter set to `rank_first` is listed only on the rows holding
+   * its keywords. Null on other searches.
+   */
+  readonly matched_filters: readonly string[] | null;
   readonly score: number | null;
+  /**
+   * On a partial row: each filter it does not meet exactly; it meets every
+   * other filter in `resolved_search.filters`. Null on a row meeting them all
+   * and on other searches.
+   */
+  readonly unmet: readonly UnmetFilter[] | null;
   readonly [key: string]: unknown;
 }
 
 /**
- * How a search with words is billed. Both modes read ``query`` the same way: an
- * AI reading turns what the words ask into filters (the filters sent win), and
- * the description left over is matched by meaning. - ``fast``: billed as a
- * basic search. - ``auto``: billed as an AI search.
+ * How ``query`` is read, and how the search is billed. - ``fast``: send what
+ * you want as words in ``query`` and every hard constraint in ``filters``. One
+ * quick reading takes from the words only what they are about (for companies
+ * and people: keywords, a description matched by meaning, and the people's
+ * titles or skills; for documents: the topic) and sets no other filter. Billed
+ * as a basic search. - ``auto`` (the default): an AI reading turns everything
+ * the words ask into filters (the filters sent win), and the description left
+ * over is matched by meaning. Billed as an AI search.
  */
 export type SearchMode =
   | "fast"
@@ -3770,10 +3903,14 @@ export type SearchMode =
   | (string & {});
 
 /**
- * How a search with words is billed. Both modes read ``query`` the same way: an
- * AI reading turns what the words ask into filters (the filters sent win), and
- * the description left over is matched by meaning. - ``fast``: billed as a
- * basic search. - ``auto``: billed as an AI search.
+ * How ``query`` is read, and how the search is billed. - ``fast``: send what
+ * you want as words in ``query`` and every hard constraint in ``filters``. One
+ * quick reading takes from the words only what they are about (for companies
+ * and people: keywords, a description matched by meaning, and the people's
+ * titles or skills; for documents: the topic) and sets no other filter. Billed
+ * as a basic search. - ``auto`` (the default): an AI reading turns everything
+ * the words ask into filters (the filters sent win), and the description left
+ * over is matched by meaning. Billed as an AI search.
  */
 export type SearchModeInput =
   | "fast"
@@ -3852,10 +3989,11 @@ export interface SimilarRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: DiscoverFilters | null;
@@ -4312,10 +4450,11 @@ export interface TrendSearchRequest {
    */
   readonly cursor?: string | null;
   /**
-   * Return only these fields of each row, plus `id`, `category` and `score`.
-   * Omit for every field. A name a row does not carry is left out, never added
-   * as null. It changes neither which rows come back nor what they cost, and a
-   * later page may ask for other fields with the same cursor.
+   * Return only these fields of each row, plus `id`, `category`, `score`,
+   * `matched_filters`, `match_score` and `unmet`. Omit for every field. A name
+   * a row does not carry is left out, never added as null. It changes neither
+   * which rows come back nor what they cost, and a later page may ask for other
+   * fields with the same cursor.
    */
   readonly fields?: readonly string[] | null;
   readonly filters?: TrendFilters | null;
@@ -4324,8 +4463,10 @@ export interface TrendSearchRequest {
    * True: `query` is never read into filters. It is searched as a description,
    * by meaning (by its words where a category has no meaning search), and
    * `filters` (with the domain lists) is the whole filter set, so text inside a
-   * query cannot add, change or remove a filter. Takes `mode: fast` or `auto`
-   * (both run it the same way, billed as `fast`).
+   * query cannot add, change or remove a filter. On a company or people search,
+   * `mode: auto` first writes the words as a description of the companies
+   * ("software" becomes "We are software."), billed as `auto`; `mode: fast`
+   * searches them as typed, billed as `fast`.
    */
   readonly lock_filters?: boolean;
   readonly mode?: SearchModeInput;
@@ -4377,6 +4518,28 @@ export interface TrendSummary {
 export type TrendTopicType =
   | "regular_topic"
   | "topic_cluster";
+
+/**
+ * A filter a partial row does not meet exactly.
+ */
+export interface UnmetFilter {
+  /**
+   * The filter, named as in `resolved_search.filters`.
+   */
+  readonly filter: string;
+  /**
+   * When `close`, the close values the row holds; when `partly_met`, the values
+   * asked that it holds.
+   */
+  readonly matched: readonly string[] | null;
+  /**
+   * `close`: a value next to one asked (a seniority one step up or down);
+   * `near`: a number or year just outside the range asked; `no_data`: the
+   * record holds no value for it; `partly_met`: some of the values asked
+   * together; `missed`: none of it.
+   */
+  readonly state: "close" | "near" | "no_data" | "partly_met" | "missed" | (string & {});
+}
 
 export interface ViaInstitution {
   readonly ended: string | null;

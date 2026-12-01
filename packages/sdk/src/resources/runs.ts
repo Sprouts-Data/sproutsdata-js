@@ -14,10 +14,15 @@ const PACE = DEFAULTS.runWait;
 /** Start a run, follow it, read its answer. */
 export class Runs extends Resource {
   /**
-   * Start a run. Answers at once with its id; the work goes on server-side. The run is billed
-   * when it settles (`credits_charged` on the result); a run cancelled before it finishes is
-   * not. An Idempotency-Key is required: the SDK generates one unless `options.idempotencyKey`
-   * gives it (1 to 255 characters), and resends it on its own retries.
+   * Start a run. Answers at once with its id; the work goes on server-side. The run holds its
+   * tier while it goes and is billed when it settles (`credits_charged` on the result). A cancel
+   * before any of its rows were read is not charged; once rows were read while it ran
+   * (`results` with `partial` true), a cancel is charged its tier, as if it had completed.
+   *
+   * Every call starts a new run: the API reads no Idempotency-Key here (`options.idempotencyKey`
+   * is refused), so a start is never repeated after it may have reached the API (a timeout, a
+   * 500, the API's own 504). The error then says a run may have started: find it with `list`
+   * before starting again.
    *
    * @throws {PermissionDeniedError} The key lacks the `dsp.agents.*` scopes (a key made with
    *   the default scopes has none).
@@ -41,12 +46,21 @@ export class Runs extends Resource {
     return this.rows('runsList', { query: pageQuery('runs.list', query) }, (page) => page.results, options, maxResults);
   }
 
-  /** A run as it stands: `status` (`pending`, `running`, `completed`, `failed`, `cancelled`), `summary`, `effort_ran` and cost. Free. */
+  /**
+   * A run as it stands: `status` (`pending`, `running`, `completed`, `failed`, `cancelled`),
+   * `progress`, `summary`, `effort_ran` and cost. Free. `progress` says how far it has got
+   * (`stage`, `percent`, `eta_seconds`, and the `rows` that `results` serves now); the run writes
+   * a new one at most every 10 seconds.
+   */
   async retrieve(runId: string, options?: RequestOptions): Promise<W.RunResult> {
     return this.json('runsRetrieve', { path: { run_id: runId } }, options);
   }
 
-  /** Stop a run. A run that had already finished stays finished (and charged). */
+  /**
+   * Stop a run. A run that had already finished stays finished (and charged). Free while none of
+   * its rows were read; once rows were read while it ran, it is charged its tier, as if it had
+   * completed (`credits_charged` on the answer).
+   */
   async cancel(runId: string, options?: RequestOptions): Promise<W.RunResult> {
     return this.json('runsCancel', { path: { run_id: runId } }, options);
   }
@@ -75,18 +89,31 @@ export class Runs extends Resource {
    * A run's events as they happen, until the stream ends. The stream carries no closing frame,
    * so read the outcome with `retrieve` (or `wait`) afterwards. A stream that breaks throws
    * `APIConnectionError` with `lastEventId`: pass it back as `options.lastEventId` to resume
-   * after the last event read. A person run's `rows.preliminary` events carry no preview.
+   * after the last event read. `progress` events carry what `retrieve`'s `progress` holds. A
+   * run started before progress existed replays `rows.preliminary` events instead; a person
+   * run's carry no preview.
    */
   events(runId: string, options?: RequestOptions): AsyncGenerator<ServerSentEvent, void, undefined> {
     return this.stream('runsEvents', { path: { run_id: runId } }, options);
   }
 
-  /** One page of a settled run's rows, with its `columns` filled in on each. Free. */
+  /**
+   * One page of a run's rows, with its `columns` filled in on each. Free in itself (a run is
+   * billed when it settles). While the run goes, the page holds the rows checked and kept so far,
+   * in the answer's final order, with `partial` true; their extra columns fill in at the end, so
+   * read again from the start once the run has completed. `has_more` false then means no more
+   * rows are kept yet, and `next_cursor` is where to read on from later: that read returns only
+   * the rows kept since. Reading rows while the run goes makes a later cancel charged its tier.
+   */
   async results(runId: string, params: PageParams = {}, options?: RequestOptions): Promise<W.RunResultsEnvelope> {
     return this.json('runsResults', { path: { run_id: runId }, query: pageQuery('runs.results', params) }, options);
   }
 
-  /** Every row of a settled run, page after page. Free. */
+  /**
+   * Every row of a run, page after page. Free. On a run still going, the walk ends at the rows
+   * kept so far (`has_more` false), and reading them makes a later cancel charged; read a
+   * settled run for the whole answer.
+   */
   iterResults(runId: string, params: Omit<PageParams, 'cursor'> & PageOptions = {}, options?: RequestOptions): AsyncGenerator<Readonly<Record<string, unknown>>, void, undefined> {
     const { maxResults, ...query } = params;
     const first = { path: { run_id: runId }, query: pageQuery('runs.results', query) };
