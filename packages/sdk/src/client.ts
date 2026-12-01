@@ -58,7 +58,7 @@ export class SproutsData {
 
   /**
    * Make a client. Nothing is sent until the first call. `apiKey` defaults to
-   * `SPROUTSDATA_API_KEY` and `baseUrl` to `SPROUTSDATA_BASE_URL`, else
+   * `SPROUTS_API_KEY` and `baseUrl` to `SPROUTS_BASE_URL`, else
    * `https://api.sproutsdata.ai`. A key is a server-side secret: the client refuses to run in a
    * browser, and the server refuses a key that comes with an `Origin`.
    *

@@ -1,8 +1,8 @@
 {
   "source": "sproutsdata-py/spec",
-  "source_commit": "ebb1db9b25e5e202a74ab4083e705968b7276585",
+  "source_commit": "dce7d877ba1f0ace50bbb90753cdfd8c1e9d324a",
   "files": {
-    "CHANGELOG.md": "479952c0a67f0e32ad278a94721938887ebdddc25599e39810bdf587d6abbcab",
+    "CHANGELOG.md": "015fb7f5313c33e8d9d4023f0c90cd6a749f663120f85d2e5bcee80643a4b9b8",
     "conformance/README.md": "ea37eb4d56cf38b7c954b1ece34d28d643d1f67e494fe7bd1ddec0ac1811c092",
     "conformance/cases/envelope/api-key-header.json": "fbac53a796f451f6ca5aba3f2ed6fbbae85e1c9e5f2441293a8c1ac2fc524b8f",
     "conformance/cases/envelope/export-202-is-a-job.json": "78c8730857c698285445c8c97321c8e311ffac59e60b535f7cd03a052c24c12d",
@@ -76,7 +76,7 @@
     "conformance/cases/retry/safe-read-timeout-is-retried.json": "1a3b98ff52e4be47886c36320ef692c9ab2e95f5ab8041f11cb7c6aee21060c9",
     "conformance/cases/retry/service-unavailable-then-success.json": "7d422a190582b593d1adc8df191b49f2ded741e1b10c7d7ee11c8a4c8c3db46d",
     "conformance/cases/retry/upstream-timeout-is-retried.json": "4a3296aedb4006ef79cfd3f5cc38e8fc0db04e06540e534cd9a0c0042f0d804e",
-    "defaults.json": "cc054d280bf31f4e503a3a095f1f34077fcd94f6e60597d91d33d78bab369d74",
+    "defaults.json": "a46d00332c9b78a02b6be780e0bfa13065f657acc827531c8ffbb99cc4f11e55",
     "error-codes.json": "dfc060a4713a9db9f99c7c7a1b23595022415690a2b0eba47f3eaba4165664d7",
     "fixtures/responses/coverage/all.json": "5e53e0c1a67ed651eca41f7f36956b0e0c357529cbbae508c630347b2bfbb4d7",
     "fixtures/responses/credits_quote/agent_run.json": "c31d4cb7c33ee9ff19722856333734b026e01863737a3b73aef3a2226e9f0d67",

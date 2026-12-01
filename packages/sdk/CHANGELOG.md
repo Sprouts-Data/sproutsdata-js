@@ -25,6 +25,10 @@ every changed call with its replacement.
 
 ### Changed
 
+- **Environment variables**: the key is read from `SPROUTS_API_KEY` and the base
+  URL from `SPROUTS_BASE_URL`, as the docs name them. `SPROUTSDATA_API_KEY` and
+  `SPROUTSDATA_BASE_URL` are still read, with a deprecation warning, until 1.0;
+  `DSP_API_KEY` and `DSP_BASE_URL` are no longer read.
 - **Search** covers every category (or `auto`, which lets the question choose)
   and the `auto` and `fast` modes (see below for what each reads); document
   categories take their own

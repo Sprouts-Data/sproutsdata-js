@@ -60,10 +60,17 @@ const client = new SproutsData({ apiKey, dangerouslyAllowBrowser: true });
 // Now: on your server only.
 import { SproutsData } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
+const client = new SproutsData(); // reads SPROUTS_API_KEY
 ```
 
 `defaultHeaders` still refuses `Origin` and `Referer`, for the same reason.
+
+### Environment variables
+
+The key is read from `SPROUTS_API_KEY` and the base URL from `SPROUTS_BASE_URL`, the names the
+docs and the dashboard's code samples use. `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL`,
+which 0.0.1 read, still work when the new names are unset, with a deprecation warning, until
+1.0. `DSP_API_KEY` and `DSP_BASE_URL` are no longer read: rename them.
 
 ### No `integration` option
 

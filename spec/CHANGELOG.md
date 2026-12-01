@@ -10,6 +10,14 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-01 — the key's environment variable is `SPROUTS_API_KEY`
+
+- **defaults.json** (version 7): `env.api_key` is `SPROUTS_API_KEY` and `env.base_url`
+  `SPROUTS_BASE_URL`, the names the docs, the dashboard's code samples and the MCP server
+  already use. Both SDKs read `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL` as the
+  deprecated names, with a warning, until 1.0; the JS SDK no longer reads `DSP_API_KEY` or
+  `DSP_BASE_URL`.
+
 ## 2026-11-30 — agent runs: a start is a new run, progress, rows while a run goes
 
 - **openapi.json**: `POST /v1/agents/runs` reads no `Idempotency-Key`: every start is a new
