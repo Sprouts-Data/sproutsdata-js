@@ -49,7 +49,7 @@
     "body": {
       "category": "person",
       "query": "directors",
-      "mode": "fast",
+      "mode": "auto",
       "limit": 10,
       "filters": {
         "seniority": {

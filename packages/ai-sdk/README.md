@@ -84,8 +84,8 @@ console.log(Object.keys(tools));
 Every option is checked when the tools are made: a missing key, a refused base
 URL, settings beside a client or an invalid option throw there.
 
-The search tool's mode is `fast` or `auto`, as on the MCP server; `deep` is not
-a tool argument.
+The search tool's mode is `auto` (the default) or `fast`, as on the MCP server; `deep`
+is not a tool argument.
 
 The full description of each tool, its arguments and its result is in the
 SDK's [Tools for models](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/tools.md).

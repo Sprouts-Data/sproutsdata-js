@@ -61,6 +61,8 @@ export interface ShapingSpec {
   readonly search_id_pattern: string;
   readonly document_categories: readonly string[];
   readonly resolved_filters_skipped: readonly string[];
+  /** The filters a `fast` search takes from the words themselves (its keywords). */
+  readonly filters_from_words: readonly string[];
   /** The error concepts (`spec/error-codes.json`) a tool error calls retryable. */
   readonly retryable_concepts: readonly string[];
   /** The error concepts whose work may have run: their message says a repeat can be charged. */
@@ -158,6 +160,11 @@ export interface InterpretedAs {
    * data rather than a narrow ask. Only when there are some, so other answers read as before.
    */
   readonly sparse_filters?: readonly SparseFilterNote[];
+  /**
+   * What each company name sent as a look-alike anchor became, with `exact` and the other
+   * companies holding the name. Only when there are some.
+   */
+  readonly anchor_matches?: readonly unknown[];
 }
 
 /** One thin filter, as `resolved_search.sparse_filters` reports it. */

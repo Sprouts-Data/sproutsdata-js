@@ -99,7 +99,7 @@
       "next_cursor": null,
       "resolved_search": {
         "parser_version": "none",
-        "mode": "fast",
+        "mode": "auto",
         "category": "person",
         "query": "marketing leaders",
         "filters": {
@@ -158,7 +158,7 @@
     "body": {
       "category": "person",
       "query": "marketing leaders",
-      "mode": "fast",
+      "mode": "auto",
       "limit": 10,
       "filters": {
         "seniority": {

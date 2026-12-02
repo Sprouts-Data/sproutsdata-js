@@ -25,6 +25,17 @@ every changed call with its replacement.
 
 ### Changed
 
+- **The search tool defaults to `auto`** (was `fast`): a model that writes a place, size
+  or industry in `query` now gets them applied as filters. Its `mode` text says so, and
+  that `fast` applies only the filters sent. A document search's description says the
+  company and person `filters` do not apply to it, instead of "refused".
+- **`parser_not_run` fires in `fast`**: the caveat now counts the keywords a `fast` search
+  takes from the words as not applying them, so a model that picks `fast` and leaves a
+  place, size or industry in `query` is told it was not applied. It never fired before.
+- **Look-alike anchors**: the API now reports what each company name sent as an anchor
+  became, and the tool result's `interpreted_as` carries those
+  `anchor_matches` when there are some. The `anchors_unreported` caveat names only the
+  anchors sent by domain or LinkedIn URL, whose resolution the API still does not report.
 - **One shape across the API**: a saved list names a record `{ category, id }`, as search
   and lookups do (was `entity_category` / `entity_id`): `lists.create({ category })`, the
   items of `addItems`, `removeItems` and `searchExport`, and a list's and an item's fields.
@@ -140,8 +151,9 @@ The API changed these after the rest of this release was written; the SDK follow
   `credits.quote()`). `fast` now reads the words only for what they are about
   (keywords, a description matched by meaning, people's titles or skills; a
   document's topic) and sets no other filter, so hard constraints belong in
-  `filters`. The SDK sends no mode unless you pass one, so it follows the API; the
-  search tool and the LangChain retriever still send `fast` unless told otherwise.
+  `filters`. The SDK sends no mode unless you pass one, so it follows the API, and
+  the search tool now defaults to `auto` too; the LangChain retriever still sends
+  `fast` with a category unless told otherwise.
   **Price:** with the API's built-in prices, `auto` costs 0.595 credits for a page of up
   to 10 rows against 0.5 in `fast` (19% more), and 0.085 a row beyond that against 0.08
   (6% more): a full page of 25 rows is 1.87 credits against 1.7. Pass `mode: 'fast'` to

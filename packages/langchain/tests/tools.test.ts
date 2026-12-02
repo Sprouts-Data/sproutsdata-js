@@ -118,7 +118,7 @@ describe('invoke', () => {
     expect(sentBody(fetchMock)).toEqual({
       category: 'company',
       query: 'payments companies in Germany',
-      mode: 'fast',
+      mode: 'auto',
       limit: 10,
     });
   });
@@ -156,7 +156,7 @@ describe('invoke', () => {
   });
 
   it('returns a broken tool rule as data, with raw arguments too', async () => {
-    const content = await search(fetchQueue()).invoke({ query: 'x', category: 'auto' });
+    const content = await search(fetchQueue()).invoke({ query: 'x', category: 'auto', mode: 'fast' });
     expect(errorIn(content).code).toBe('invalid_arguments');
   });
 

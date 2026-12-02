@@ -158,7 +158,8 @@ export function planSimilar(settings: Settings, args: SimilarArguments, explicit
   const params: unknown = { ...rest, limit, ...(merged !== undefined && Object.keys(merged).length > 0 ? { filters: merged } : {}) };
   if (!isSimilarParams(params)) throw new Error('a checked look-alike builds look-alike parameters');
   const { anchors } = args;
-  if (anchors.length > 1) notes.push(text('caveats', 'anchors_unreported', { count: anchors.length }));
+  const unreported = anchors.filter((a) => a.by !== 'name').map((a) => a.value);
+  if (anchors.length > 1 && unreported.length > 0) notes.push(text('caveats', 'anchors_unreported', { names: join(unreported) }));
   const byName = anchors.filter((a) => a.by === 'name').map((a) => a.value);
   if (byName.length > 0) notes.push(text('caveats', 'anchors_by_name', { names: join(byName) }));
   const unweighted = anchors.filter((a) => a.weight === 0).map((a) => a.value);

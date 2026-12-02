@@ -101,7 +101,7 @@ describe('generateText with the ai mock model', () => {
     expect(sentBody(fetchMock)).toEqual({
       category: 'company',
       query: 'payments companies in Germany',
-      mode: 'fast',
+      mode: 'auto',
       limit: 10,
     });
     const output = answer.toolResults[0]!.output as Record<string, unknown>;

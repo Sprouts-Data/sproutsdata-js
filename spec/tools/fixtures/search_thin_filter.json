@@ -55,7 +55,7 @@
         },
         "filters_source": "caller",
         "keyword_query": null,
-        "mode": "fast",
+        "mode": "auto",
         "overrides": [],
         "parser_version": "none",
         "query": "robotics",
@@ -100,7 +100,7 @@
         }
       },
       "limit": 1,
-      "mode": "fast",
+      "mode": "auto",
       "query": "robotics"
     }
   },
