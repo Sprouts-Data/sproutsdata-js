@@ -26,7 +26,7 @@ import { raiseSproutsDataErrors, sproutsDataTools } from '@sproutsdata.ai/ai-sdk
 
 const { text } = await generateText({
   model: 'anthropic/claude-sonnet-5-5',
-  tools: sproutsDataTools(), // reads SPROUTSDATA_API_KEY (and SPROUTSDATA_BASE_URL, if set)
+  tools: sproutsDataTools(), // reads SPROUTS_API_KEY (and SPROUTS_BASE_URL, if set)
   stopWhen: [stepCountIs(5), raiseSproutsDataErrors],
   prompt: 'Find VPs of Marketing at fintech companies in Germany.',
 });
@@ -54,7 +54,7 @@ import { SproutsData } from 'sproutsdata';
 import { sproutsDataTools } from '@sproutsdata.ai/ai-sdk';
 
 const withClient = sproutsDataTools({ client: new SproutsData({ timeoutMs: 30_000 }) });
-const withSettings = sproutsDataTools({ apiKey: process.env.SPROUTSDATA_API_KEY, maxRetries: 3 });
+const withSettings = sproutsDataTools({ apiKey: process.env.SPROUTS_API_KEY, maxRetries: 3 });
 console.log(Object.keys(withClient), Object.keys(withSettings));
 ```
 
@@ -169,6 +169,6 @@ The SDK code is released under the [MIT License](LICENSE).
 
 The licence covers this code only. Use of the Sprouts Data API, and of the data
 it returns, is governed by the Sprouts
-[Terms and Conditions](https://sprouts.ai/terms-and-conditions) and
-[Privacy Policy](https://sprouts.ai/privacy-policy), or by your agreement with
+[Terms and Conditions](https://sproutsdata.ai/terms) and
+[Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

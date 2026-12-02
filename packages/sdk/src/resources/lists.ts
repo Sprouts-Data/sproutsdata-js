@@ -23,7 +23,7 @@ export class Lists extends Resource {
   }
 
   /**
-   * Make a list. Its name is unique in the workspace (1 to 120 characters); `entity_category`
+   * Make a list. Its name is unique in the workspace (1 to 120 characters); `category`
    * fixes the one kind of record it holds. Never retried: a create that timed out may have made
    * the list, so check `list()` first.
    *
@@ -56,11 +56,11 @@ export class Lists extends Resource {
   /** Every item of a list, page after page. */
   iterItems(listId: string, params: Omit<PageParams, 'cursor'> & PageOptions = {}, options?: RequestOptions): AsyncGenerator<W.SavedItemView, void, undefined> {
     const { maxResults, ...query } = params;
-    return this.rows('listsItems', { path: { list_id: listId }, query: itemsQuery(query) }, (page) => page.items, options, maxResults);
+    return this.rows('listsItems', { path: { list_id: listId }, query: itemsQuery(query) }, (page) => page.results, options, maxResults);
   }
 
   /**
-   * Add up to 1,000 records, each `{ entity_category, entity_id }`. The answer counts what was
+   * Add up to 1,000 records, each `{ category, id }`. The answer counts what was
    * `added`, `already_present`, `suppressed` (Do-Not-Contact) and `not_found`, and says what it
    * cost (`credits_charged`): the lookup price for each record shown whole that the workspace
    * had not unlocked, all or nothing.
@@ -73,7 +73,7 @@ export class Lists extends Resource {
     return this.json('listsAddItems', { path: { list_id: listId }, body: itemsBody('lists.addItems', params.items) }, options);
   }
 
-  /** Remove up to 1,000 records, each `{ entity_category, entity_id }`. */
+  /** Remove up to 1,000 records, each `{ category, id }`. */
   async removeItems(listId: string, params: W.ItemsRequest, options?: RequestOptions): Promise<W.RemoveItemsResponse> {
     return this.json('listsRemoveItems', { path: { list_id: listId }, body: itemsBody('lists.removeItems', params.items) }, options);
   }

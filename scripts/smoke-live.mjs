@@ -3,8 +3,8 @@
 // scripts/smoke.py. The checks are named in spec/smoke/checks.json (vendored from sproutsdata-py),
 // and the script refuses to run if its checks and that file differ, so both report one list.
 //
-//   export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
-//   export SPROUTSDATA_BASE_URL=<origin>     # optional; production otherwise
+//   export SPROUTS_API_KEY=sk_dsp_live_<your-key>
+//   export SPROUTS_BASE_URL=<origin>     # optional; production otherwise
 //   npm run build && node scripts/smoke-live.mjs
 //
 // Several checks are billed, and every key is charged (test keys were retired), so the run ends by
@@ -99,10 +99,10 @@ const IMPLEMENTED = {
   'history.metrics': async (c) => `${(await c.history.metrics()).total_requests} requests`,
   'feedback.tags': async (c) => `${Object.keys(await c.feedback.tags()).length} fields`,
   'lists.round_trip': async (c) => {
-    const saved = await c.lists.create({ name: `smoke ${randomUUID().slice(0, 8)}`, entity_category: 'company' });
+    const saved = await c.lists.create({ name: `smoke ${randomUUID().slice(0, 8)}`, category: 'company' });
     try {
-      await c.lists.addItems(saved.id, { items: [{ entity_category: 'company', entity_id: 'stripe.com' }] });
-      return `${(await c.lists.items(saved.id)).items.length} item`;
+      await c.lists.addItems(saved.id, { items: [{ category: 'company', id: 'stripe.com' }] });
+      return `${(await c.lists.items(saved.id)).results.length} item`;
     } finally {
       await c.lists.delete(saved.id);
     }

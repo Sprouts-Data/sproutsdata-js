@@ -16,7 +16,7 @@ in the [migration guide](MIGRATION.md).
 
 ```sh
 npm install sproutsdata
-export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
+export SPROUTS_API_KEY=sk_dsp_live_<your-key>
 ```
 
 Keys are created in the Sprouts Data dashboard. Every key is a live key: each
@@ -30,7 +30,7 @@ Search, then fetch the full record behind the first row:
 ```ts
 import { SproutsData, entityHit, lookupRef, recordsOf } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
+const client = new SproutsData(); // reads SPROUTS_API_KEY
 
 const page = await client.search({ query: 'fintech companies in Germany', mode: 'auto', limit: 10 });
 console.log(`${page.total}${page.total_is_estimate ? '+' : ''} matches, ${page.meta.credits_charged ?? 0} credits`);
@@ -114,7 +114,7 @@ wait for:
 
 ```ts
 const lists = await client.lists.list();
-const first = lists.lists[0];
+const first = lists.results[0];
 if (first !== undefined) {
   const result = await client.lists.export(first.id);
   const csv = result.kind === 'file' ? result.csv : await client.exports.download((await client.exports.wait(result.job.job_id)).job_id);
@@ -207,8 +207,8 @@ requests a minute per endpoint.
 
 | Option | Environment variable | Default |
 |---|---|---|
-| `apiKey` | `SPROUTSDATA_API_KEY` | none: required |
-| `baseUrl` | `SPROUTSDATA_BASE_URL` | `https://api.sproutsdata.ai` |
+| `apiKey` | `SPROUTS_API_KEY` | none: required |
+| `baseUrl` | `SPROUTS_BASE_URL` | `https://api.sproutsdata.ai` |
 | `timeoutMs` | | `60000` |
 | `maxRetries` | | `2` |
 | `defaultHeaders`, `fetch`, `onResponse` | | none |
@@ -246,6 +246,6 @@ The SDK code is released under the [MIT License](LICENSE).
 
 The licence covers this code only. Use of the Sprouts Data API, and of the data
 it returns, is governed by the Sprouts
-[Terms and Conditions](https://sprouts.ai/terms-and-conditions) and
-[Privacy Policy](https://sprouts.ai/privacy-policy), or by your agreement with
+[Terms and Conditions](https://sproutsdata.ai/terms) and
+[Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

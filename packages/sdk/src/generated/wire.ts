@@ -147,7 +147,8 @@ export interface AddItemsResponse {
 
 export interface Anchor {
   /**
-   * How `value` names the company.
+   * How `value` names the company: `domain`, `li_url` or `name`, or `auto` (the
+   * default) to read it from its shape.
    */
   readonly by?: AnchorBy;
   readonly value: string;
@@ -166,6 +167,7 @@ export interface AnchorAlternative {
 }
 
 export type AnchorBy =
+  | "auto"
   | "domain"
   | "li_url"
   | "name";
@@ -325,6 +327,7 @@ export type Combine =
 
 export type CompanyBy =
   | "auto"
+  | "id"
   | "domain"
   | "li_url"
   | "name";
@@ -375,10 +378,10 @@ export interface CompanyKeywordsFilter {
  */
 export interface CompanyLookup {
   /**
-   * Omit for internal record ids; `domain`, `li_url` or `name`, or `auto` to
-   * classify each.
+   * `auto` (the default) classifies each value; `id` for internal record ids,
+   * or `domain`, `li_url` or `name`.
    */
-  readonly by?: CompanyBy | null;
+  readonly by?: CompanyBy;
   readonly ids: readonly string[];
 }
 
@@ -918,6 +921,7 @@ export interface DiscoverFilters {
 }
 
 export type DocumentBy =
+  | "auto"
   | "id"
   | "name";
 
@@ -933,9 +937,18 @@ export interface DocumentFilterValues {
 }
 
 /**
+ * Patents, trends and research papers: an id is the only identifier, so
+ * ``auto`` is ``id``.
+ */
+export type DocumentIdBy =
+  | "auto"
+  | "id";
+
+/**
  * Patents, trends and research papers: their id is the identifier.
  */
 export interface DocumentLookup {
+  readonly by?: DocumentIdBy;
   /**
    * Only these fields of each record; omit for the default projection. `*` adds
    * bulk fields (a report's body, a trend's roster), which can be very large.
@@ -1922,12 +1935,12 @@ export interface InstitutionsRequest {
 }
 
 export interface ItemRef {
-  readonly entity_category: ResultCategoryInput;
+  readonly category: ResultCategoryInput;
   /**
    * A company's `company_ref`, domain or LinkedIn page; a person's LinkedIn
    * profile URL; a document's `id` from search (or its internal record id).
    */
-  readonly entity_id: string;
+  readonly id: string;
 }
 
 export interface ItemsRequest {
@@ -2100,7 +2113,7 @@ export interface ListCreate {
   /**
    * The one kind of record the list holds; omitted, the first records set it.
    */
-  readonly entity_category?: ResultCategoryInput | null;
+  readonly category?: ResultCategoryInput | null;
   readonly name: string;
 }
 
@@ -2112,25 +2125,41 @@ export interface ListExportRequest {
   readonly offset?: number;
 }
 
+/**
+ * One page of a list's records, newest first: the standard envelope, with the
+ * list itself beside it (``saved_list``). ``meta.credits_charged`` is what the
+ * page cost: the lookup price for each record shown whole that the workspace
+ * had not unlocked in the last 90 days.
+ */
 export interface ListItemsResponse {
-  /**
-   * Credits this call charged: the lookup price for each record shown whole
-   * that the workspace had not unlocked in the last 90 days.
-   */
-  readonly credits_charged: number;
   readonly field_tier: "free" | "unlocked" | (string & {});
-  readonly items: readonly SavedItemView[];
+  readonly has_more: boolean;
+  readonly meta: ResponseMeta;
+  /**
+   * Opaque. `has_more` is true exactly when it is set.
+   */
   readonly next_cursor: string | null;
+  readonly results: readonly SavedItemView[];
   readonly saved_list: SavedListView;
+  /**
+   * Records in the list.
+   */
+  readonly total: number;
 }
 
 export interface ListName {
   readonly name: string;
 }
 
+/**
+ * Every list in the workspace, in one page: the standard envelope.
+ */
 export interface ListsResponse {
   readonly field_tier: "free" | "unlocked" | (string & {});
-  readonly lists: readonly SavedListView[];
+  readonly has_more: boolean;
+  readonly meta: ResponseMeta;
+  readonly next_cursor: string | null;
+  readonly results: readonly SavedListView[];
   /**
    * Distinct records saved across this workspace's lists.
    */
@@ -2139,6 +2168,10 @@ export interface ListsResponse {
    * This workspace's cap; null: none.
    */
   readonly saved_items_cap: number | null;
+  /**
+   * Lists in the workspace.
+   */
+  readonly total: number;
 }
 
 /**
@@ -2320,9 +2353,10 @@ export interface MetricsResponse {
 }
 
 /**
- * News, market reports, funding rounds and job openings: by id, or (the
- * default) by name (a headline, a report title, the raising company, a job's
- * role).
+ * News, market reports, funding rounds and job openings: by id, or by name (a
+ * headline, a report title, the raising company, a job's role). ``auto`` (the
+ * default) reads the values as ids when every one is a document id from search,
+ * and as names otherwise.
  */
 export interface NamedDocumentLookup {
   readonly by?: DocumentBy;
@@ -2952,14 +2986,16 @@ export interface PeopleQuery {
 
 export type PersonBy =
   | "auto"
+  | "id"
   | "li_url"
   | "name";
 
 export interface PersonLookup {
   /**
-   * Omit for internal record ids; `li_url` or `name`, or `auto`.
+   * `auto` (the default) classifies each value; `id` for internal record ids,
+   * or `li_url` or `name`.
    */
-  readonly by?: PersonBy | null;
+  readonly by?: PersonBy;
   readonly ids: readonly string[];
 }
 
@@ -3297,13 +3333,21 @@ export interface RelationshipHit {
 }
 
 export interface RelationshipInstitution {
-  readonly by: "auto" | "name" | "li_url" | "inst_key" | (string & {});
+  /**
+   * How `value` names the institution: `id` for an institution's `id` from an
+   * answer, `li_url` or `name`, or `auto` to read it from its shape.
+   */
+  readonly by: "auto" | "id" | "name" | "li_url" | (string & {});
   readonly kind: "company" | "school" | "unknown" | (string & {});
   readonly value: string;
 }
 
 export interface RelationshipInstitutionInput {
-  readonly by?: "auto" | "name" | "li_url" | "inst_key";
+  /**
+   * How `value` names the institution: `id` for an institution's `id` from an
+   * answer, `li_url` or `name`, or `auto` to read it from its shape.
+   */
+  readonly by?: "auto" | "id" | "name" | "li_url";
   readonly kind?: "company" | "school" | "unknown";
   readonly value: string;
 }
@@ -3727,16 +3771,16 @@ export interface SavedItemView {
   readonly added_at: string;
   readonly added_by: string | null;
   readonly available: boolean;
-  readonly entity_category: string;
-  readonly entity_id: string;
+  readonly category: string;
+  readonly id: string;
   readonly record: Readonly<Record<string, unknown>> | null;
   readonly unavailable_reason: "not_found" | "retrieval_unavailable" | (string & {}) | null;
 }
 
 export interface SavedListView {
+  readonly category: string | null;
   readonly created_at: string;
   readonly created_by: string | null;
-  readonly entity_category: string | null;
   readonly id: string;
   readonly item_count: number;
   readonly name: string;
@@ -3884,7 +3928,29 @@ export interface SearchHit {
    * and on other searches.
    */
   readonly unmet: readonly UnmetFilter[] | null;
+  /**
+   * How to look this row up again; null when the row carries no identifier.
+   */
+  readonly lookup_ref: SearchHitLookupRef | null;
   readonly [key: string]: unknown;
+}
+
+/**
+ * ``POST {route}`` with ``{"ids": [id], "by": by}`` opens the row again.
+ */
+export interface SearchHitLookupRef {
+  /**
+   * How `id` is read: `id`, `domain` or `li_url`.
+   */
+  readonly by: string;
+  /**
+   * The value to look up.
+   */
+  readonly id: string;
+  /**
+   * The lookup route, e.g. `/v1/entities/news`.
+   */
+  readonly route: string;
 }
 
 /**

@@ -19,7 +19,7 @@ the [migration guide](packages/sdk/MIGRATION.md).
 
 ```sh
 npm install sproutsdata
-export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
+export SPROUTS_API_KEY=sk_dsp_live_<your-key>
 ```
 
 Node.js 22.12.0 or newer (or Deno, Bun or an edge runtime); no runtime
@@ -34,7 +34,7 @@ Search, then fetch the full record behind the first row:
 ```ts
 import { SproutsData, entityHit, lookupRef, recordsOf } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
+const client = new SproutsData(); // reads SPROUTS_API_KEY
 
 const page = await client.search({ query: 'fintech companies in Germany', mode: 'auto', limit: 10 });
 console.log(page.total, page.total_is_estimate ? 'matches (at least)' : 'matches');
@@ -117,7 +117,7 @@ Redirects are never followed. See [Errors and retries](docs/errors.md).
 
 ## Configuration
 
-`apiKey` / `SPROUTSDATA_API_KEY`, `baseUrl` / `SPROUTSDATA_BASE_URL` (default
+`apiKey` / `SPROUTS_API_KEY`, `baseUrl` / `SPROUTS_BASE_URL` (default
 `https://api.sproutsdata.ai`, `https://` only), `timeoutMs` (default 60
 seconds), `maxRetries`, `defaultHeaders`, `fetch` and `onResponse`. See
 [Authentication](docs/authentication.md#configuration).
@@ -157,6 +157,6 @@ The SDK code is released under the [MIT License](LICENSE).
 
 The licence covers this code only. Use of the Sprouts Data API, and of the data
 it returns, is governed by the Sprouts
-[Terms and Conditions](https://sprouts.ai/terms-and-conditions) and
-[Privacy Policy](https://sprouts.ai/privacy-policy), or by your agreement with
+[Terms and Conditions](https://sproutsdata.ai/terms) and
+[Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

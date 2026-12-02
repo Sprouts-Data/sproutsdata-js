@@ -5,6 +5,7 @@
 export type ErrorCode =
   | "agents.results_expired"
   | "agents.run_not_found"
+  | "auth.browser_key"
   | "auth.insufficient_scope"
   | "auth.unauthorized"
   | "auth.unavailable"
@@ -30,6 +31,7 @@ export type ErrorCode =
   | "lists.item_cap_reached"
   | "lists.name_taken"
   | "lists.not_found"
+  | "method.not_allowed"
   | "not_implemented"
   | "org_chart.company_ambiguous"
   | "pagination.cursor_expired"
@@ -43,8 +45,10 @@ export type ErrorCode =
   | "request.invalid"
   | "request.too_large"
   | "request.unsupported"
+  | "route.not_found"
   | "service.overloaded"
   | "service.unavailable"
+  | "similar.anchor_not_found"
   | "upstream.timeout"
   | "upstream.unavailable";
 
@@ -93,6 +97,12 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "agents.run_not_found": { status: 404, concept: "not_found" },
   /**
+   * An API key sent from a browser (the request has an Origin header). Keys are
+   * for servers: a page holding one shows it to everyone who opens it. Call the
+   * API from your own server.
+   */
+  "auth.browser_key": { status: 403, concept: "permission_denied" },
+  /**
    * The key is valid but lacks the scope this route needs. A key created
    * without scopes has dsp.search.read, dsp.entities.read and dsp.usage.read;
    * agent runs need dsp.agents.read / dsp.agents.write granted explicitly.
@@ -100,8 +110,7 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
   "auth.insufficient_scope": { status: 403, concept: "permission_denied" },
   /**
    * Every authentication failure, collapsed into one answer: no credential, an
-   * unknown, revoked or expired key, a key sent from a browser (any request
-   * with an Origin header), a key sent together with a bearer token.
+   * unknown, revoked or expired key, a key sent together with a bearer token.
    * Deliberately indistinguishable so a caller cannot probe keys. The real
    * reason is logged against request_id. A revoked key keeps working until the
    * backend's cached token for it expires (at most about 5 minutes).
@@ -233,6 +242,11 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "lists.not_found": { status: 404, concept: "not_found" },
   /**
+   * The path exists, but not with this method. The `Allow` header lists the
+   * methods it takes.
+   */
+  "method.not_allowed": { status: 405, concept: "invalid_request" },
+  /**
    * The server cannot do this yet (today: listing agent runs, until the engine
    * serves its run list). The request is not the problem; retrying will not
    * help.
@@ -294,8 +308,8 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * The request is invalid. Validation failures carry the field-level detail in
    * the top-level `errors` array (`loc`, `msg`, `type`); `detail` names the
    * fields. The server forbids unknown body fields. Also the code of a 400 (a
-   * missing or unusable Idempotency-Key on an agent run start) and of a routing
-   * refusal (404 unknown path, 405 wrong method), with that status.
+   * missing or unusable Idempotency-Key on an agent run start), with that
+   * status.
    */
   "request.invalid": { status: 422, concept: "invalid_request" },
   /**
@@ -311,6 +325,11 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "request.unsupported": { status: 422, concept: "invalid_request" },
   /**
+   * No route at this path: a typo, or a path the API does not serve. Paths
+   * start with `/v1/`.
+   */
+  "route.not_found": { status: 404, concept: "not_found" },
+  /**
    * This server is at its in-flight limit. Transient; Retry-After: 1.
    */
   "service.overloaded": { status: 503, concept: "service_unavailable" },
@@ -319,6 +338,13 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * 1.
    */
   "service.unavailable": { status: 503, concept: "service_unavailable" },
+  /**
+   * None of a look-alike search's anchors is in the index. Anchors are looked
+   * up in the index only; the service never fetches a URL an anchor names.
+   * Check each anchor's domain or LinkedIn URL, or find the company with search
+   * first.
+   */
+  "similar.anchor_not_found": { status: 422, concept: "invalid_request" },
   /**
    * The work did not finish within the request's time budget. It may have run
    * part of the way: a keyed call is retried with its key, which the server

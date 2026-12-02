@@ -25,6 +25,22 @@ every changed call with its replacement.
 
 ### Changed
 
+- **One shape across the API**: a saved list names a record `{ category, id }`, as search
+  and lookups do (was `entity_category` / `entity_id`): `lists.create({ category })`, the
+  items of `addItems`, `removeItems` and `searchExport`, and a list's and an item's fields.
+  `lists.list()` and `lists.items()` answer the standard envelope (`results`, `total`,
+  `has_more`, `next_cursor`, `meta`); a page of items says what it cost in
+  `meta.credits_charged`. `by` takes one vocabulary (`auto`, `id`, `domain`, `li_url`,
+  `name`), `auto` by default everywhere: record ids are `by: 'id'` (`by: null` still sends
+  `id`), named documents without `by` read `d1_...` ids as ids and the rest as names, a
+  look-alike anchor without `by` is read by its shape, and an institution's `id` goes back
+  with `by: 'id'` (was `inst_key`).
+- **Errors**: an unknown path is `route.not_found` (`NotFoundError`) and a wrong method
+  `method.not_allowed` (`InvalidRequestError`); both were `request.invalid`.
+- **Environment variables**: the key is read from `SPROUTS_API_KEY` and the base
+  URL from `SPROUTS_BASE_URL`, as the docs name them. `SPROUTSDATA_API_KEY` and
+  `SPROUTSDATA_BASE_URL` are still read, with a deprecation warning, until 1.0;
+  `DSP_API_KEY` and `DSP_BASE_URL` are no longer read.
 - **Search** covers every category (or `auto`, which lets the question choose)
   and the `auto` and `fast` modes (see below for what each reads); document
   categories take their own
@@ -162,6 +178,12 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
+- **`lookupRef()` reads the API's own `lookup_ref`** when a row carries it, so a row whose
+  `fields` left out its domain is still lookable (`SearchHit.lookup_ref`, typed
+  `SearchHitLookupRef`: `route`, `by`, `id`).
+- **Two new refusals**: `auth.browser_key` (403, `PermissionDeniedError`) for a key sent
+  from a browser, and `similar.anchor_not_found` (422, `InvalidRequestError`) when no
+  look-alike anchor is in the index.
 - `onResponse` on the client and per call; `scripts/smoke-live.mjs` checks a
   deployment with the check names the Python SDK shares.
 - Requires Node.js 22.12.0 or later.

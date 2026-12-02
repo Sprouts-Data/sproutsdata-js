@@ -57,7 +57,7 @@ export class Exports extends Resource {
 /** Exporting search rows as CSV. */
 export class SearchExport extends Resource {
   /**
-   * Export search rows (up to 50,000), each `{ entity_category, entity_id }`, with the
+   * Export search rows (up to 50,000), each `{ category, id }`, with the
    * `request_id` of the search they came from: `{ kind: 'file', csv }` at once, or
    * `{ kind: 'job', job }` for a larger export. Charged once per record shown whole and not yet
    * unlocked; a file says what it cost (`creditsCharged`). It reads no `Idempotency-Key`, so it is

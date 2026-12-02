@@ -1,7 +1,9 @@
 /**
- * The bodies of `POST /v1/entities/*`, checked as the server checks them. Companies and people
- * are looked up by domain, LinkedIn URL or name (`by`), or by internal record id with no `by`; documents
- * by id, and news, market reports, funding rounds and job openings by name too. A search row's
+ * The bodies of `POST /v1/entities/*`, checked as the server checks them. Every lookup reads
+ * its values by `by`, from one vocabulary (`auto`, `id`, `domain`, `li_url`, `name`), `auto` by
+ * default. Companies and people are looked up by domain, LinkedIn URL or name, or by internal
+ * record id (`by: 'id'`; `by: null` sends `id` too); documents by id, and news, market reports,
+ * funding rounds and job openings by name too. A search row's
  * `d1_...` id is a document id.
  */
 
@@ -15,16 +17,16 @@ export const MAX_RESOLVED = 50;
 
 /** A company lookup's body: `by` defaults to `auto`, `fields` is applied by the SDK, not sent. */
 export function companyBody(what: string, params: CompanyLookupParams): W.CompanyLookup {
-  const by = params.by === undefined ? 'auto' : params.by;
-  const body: W.CompanyLookup = by === null ? { ids: params.ids } : { ids: params.ids, by };
-  return checked(what, body, 'CompanyLookup', by !== null, 'resolving by `by`');
+  const by = params.by === undefined ? 'auto' : (params.by ?? 'id');
+  const body: W.CompanyLookup = { ids: params.ids, by };
+  return checked(what, body, 'CompanyLookup', by !== 'id', 'resolving by `by`');
 }
 
 /** A person lookup's body, as `companyBody`. */
 export function personBody(what: string, params: PersonLookupParams): W.PersonLookup {
-  const by = params.by === undefined ? 'auto' : params.by;
-  const body: W.PersonLookup = by === null ? { ids: params.ids } : { ids: params.ids, by };
-  return checked(what, body, 'PersonLookup', by !== null, 'resolving by `by`');
+  const by = params.by === undefined ? 'auto' : (params.by ?? 'id');
+  const body: W.PersonLookup = { ids: params.ids, by };
+  return checked(what, body, 'PersonLookup', by !== 'id', 'resolving by `by`');
 }
 
 /** A lookup by id of a patent, trend or academic report. */
@@ -32,7 +34,7 @@ export function documentBody(what: string, params: W.DocumentLookup): W.Document
   return checked(what, params, 'DocumentLookup', false, '');
 }
 
-/** A news, market report, funding round or job opening lookup, by name (the default) or id. */
+/** A news, market report, funding round or job opening lookup, by id or name (`auto` by default). */
 export function namedDocumentBody(what: string, params: W.NamedDocumentLookup): W.NamedDocumentLookup {
   return checked(what, params, 'NamedDocumentLookup', params.by !== 'id', 'a name search');
 }

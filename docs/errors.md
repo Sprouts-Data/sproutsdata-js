@@ -298,7 +298,7 @@ are on `err.headers`.
 
 ## Troubleshooting
 
-**"No API key" at construction.** `SPROUTSDATA_API_KEY` is not set in the
+**"No API key" at construction.** `SPROUTS_API_KEY` is not set in the
 process that runs (a common miss in containers and CI). Pass `apiKey`
 explicitly to confirm, then fix the environment.
 

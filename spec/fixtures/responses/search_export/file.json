@@ -16,8 +16,8 @@
     "body": {
       "items": [
         {
-          "entity_category": "company",
-          "entity_id": "example-1.de"
+          "category": "company",
+          "id": "example-1.de"
         }
       ],
       "request_id": "9a3afc8869e24a4ead388e14f46fb4d5"

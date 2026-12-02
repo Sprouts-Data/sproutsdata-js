@@ -28,7 +28,7 @@ import { sproutsDataTools } from '@sproutsdata.ai/langchain';
 
 declare const chatModel: BaseChatModel; // any chat model that supports tool calling
 
-// Reads SPROUTSDATA_API_KEY (and SPROUTSDATA_BASE_URL, if set).
+// Reads SPROUTS_API_KEY (and SPROUTS_BASE_URL, if set).
 const tools = sproutsDataTools();
 const byName = new Map(tools.map((tool) => [tool.name, tool]));
 const model = chatModel.bindTools?.(tools);
@@ -65,7 +65,7 @@ const client = new SproutsData({ timeoutMs: 30_000 });
 const tools = sproutsDataTools({ client });
 const retriever = new SproutsDataRetriever({ client, k: 5 });
 
-const fromSettings = sproutsDataTools({ apiKey: process.env.SPROUTSDATA_API_KEY, maxRetries: 3 });
+const fromSettings = sproutsDataTools({ apiKey: process.env.SPROUTS_API_KEY, maxRetries: 3 });
 console.log(tools.length, fromSettings.length, retriever.k);
 ```
 
@@ -246,6 +246,6 @@ The SDK code is released under the [MIT License](LICENSE).
 
 The licence covers this code only. Use of the Sprouts Data API, and of the data
 it returns, is governed by the Sprouts
-[Terms and Conditions](https://sprouts.ai/terms-and-conditions) and
-[Privacy Policy](https://sprouts.ai/privacy-policy), or by your agreement with
+[Terms and Conditions](https://sproutsdata.ai/terms) and
+[Privacy Policy](https://sproutsdata.ai/privacy), or by your agreement with
 Sprouts Inc. if you have one.

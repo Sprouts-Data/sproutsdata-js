@@ -14,9 +14,9 @@ export function listBody<T extends W.ListName>(what: string, type: string, param
   return params;
 }
 
-/** Up to 1,000 items to add or remove, each `{ entity_category, entity_id }`. */
+/** Up to 1,000 items to add or remove, each `{ category, id }`. */
 export function itemsBody(what: string, items: readonly W.ItemRef[]): W.ItemsRequest {
-  if (!Array.isArray(items)) refuse(what, 'items must be a list of `{ entity_category, entity_id }`');
+  if (!Array.isArray(items)) refuse(what, 'items must be a list of `{ category, id }`');
   const body: W.ItemsRequest = { items };
   checkShape(what, body, 'ItemsRequest');
   return body;
@@ -30,7 +30,7 @@ export function listExportBody(params: W.ListExportRequest): W.ListExportRequest
 
 /** Search rows to export (up to 50,000), and the search they came from. */
 export function searchExportBody(params: W.SearchExportRequest): W.SearchExportRequest {
-  if (!Array.isArray(params.items)) refuse('searchExport', 'items must be a list of `{ entity_category, entity_id }`');
+  if (!Array.isArray(params.items)) refuse('searchExport', 'items must be a list of `{ category, id }`');
   checkShape('searchExport', params, 'SearchExportRequest');
   return params;
 }

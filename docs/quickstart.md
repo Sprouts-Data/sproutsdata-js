@@ -44,13 +44,13 @@ The package ships ESM and CommonJS builds, with types for both.
 ## Configure
 
 ```sh
-export SPROUTSDATA_API_KEY=sk_dsp_live_<your-key>
+export SPROUTS_API_KEY=sk_dsp_live_<your-key>
 ```
 
 ```ts
 import { SproutsData } from 'sproutsdata';
 
-const client = new SproutsData(); // reads SPROUTSDATA_API_KEY
+const client = new SproutsData(); // reads SPROUTS_API_KEY
 ```
 
 Every option, the environment variables and what the constructor refuses are
@@ -198,7 +198,7 @@ A search row carries the record's fields as the index holds them.
 
 | Method | Takes |
 |---|---|
-| `entities.companies` | domains, LinkedIn pages or names (`by`, default `auto`); up to 50, or up to 1,000 ids with `by: null` |
+| `entities.companies` | domains, LinkedIn pages or names (`by`, default `auto`); up to 50, or up to 1,000 ids with `by: 'id'` |
 | `entities.persons` | LinkedIn URLs or names (`by`, default `auto`); the same limits |
 | `entities.patents`, `entities.trends`, `entities.academicReports` | ids, up to 100 |
 | `entities.news`, `entities.marketReports`, `entities.fundings`, `entities.jobOpenings` | names (the server's default), up to 50, or ids with `by: 'id'`, up to 100 |

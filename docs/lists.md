@@ -10,17 +10,17 @@ them can charge, once per record: see
 [Whole records are paid for once](#whole-records-are-paid-for-once).
 
 ```ts
-const saved = await client.lists.create({ name: 'Fintech targets', entity_category: 'company' });
+const saved = await client.lists.create({ name: 'Fintech targets', category: 'company' });
 
 await client.lists.addItems(saved.id, {
   items: [
-    { entity_category: 'company', entity_id: 'stripe.com' },
-    { entity_category: 'company', entity_id: 'adyen.com' },
+    { category: 'company', id: 'stripe.com' },
+    { category: 'company', id: 'adyen.com' },
   ],
 });
 
 for await (const item of client.lists.iterItems(saved.id)) {
-  console.log(item.entity_id, item.available, item.record);
+  console.log(item.id, item.available, item.record);
 }
 ```
 
@@ -41,18 +41,18 @@ try {
   await client.lists.create({ name: 'Fintech targets' });
 } catch (err) {
   if (!(err instanceof ListNameTakenError)) throw err;
-  const existing = (await client.lists.list()).lists.find((list) => list.name.toLowerCase() === 'fintech targets');
+  const existing = (await client.lists.list()).results.find((list) => list.name.toLowerCase() === 'fintech targets');
   console.log('Already there:', existing?.id);
 }
 ```
 
-`entity_category` is optional. A list holds one kind of record, fixed when it
+`category` is optional. A list holds one kind of record, fixed when it
 is created or by its first add; adding a record of another kind throws
 `InvalidRequestError` (`lists.category_mismatch`).
 
 ## Items
 
-An item is `{ entity_category, entity_id }`. Use the id a lookup takes for that
+An item is `{ category, id }`. Use the id a lookup takes for that
 record: `lookupRef(hit)` gives it for a search row (a company's domain, a
 person's LinkedIn URL, a document's `d1_...` id). A person row's `id` is a hash
 that no lookup resolves, so do not save it.
@@ -63,10 +63,10 @@ import { lookupRef } from 'sproutsdata';
 const page = await client.search({ query: 'payments companies in Germany', limit: 25 });
 const items = page.results.flatMap((hit) => {
   const ref = lookupRef(hit);
-  return ref === undefined ? [] : [{ entity_category: 'company' as const, entity_id: ref.value }];
+  return ref === undefined ? [] : [{ category: 'company' as const, id: ref.value }];
 });
 
-const list = await client.lists.create({ name: `Payments DE ${Date.now()}`, entity_category: 'company' });
+const list = await client.lists.create({ name: `Payments DE ${Date.now()}`, category: 'company' });
 const added = await client.lists.addItems(list.id, { items });
 console.log(added.added, added.already_present, added.suppressed, added.not_found);
 
@@ -93,12 +93,12 @@ every page.
 
 ```ts
 const lists = await client.lists.list();
-const first = lists.lists[0];
+const first = lists.results[0];
 if (first !== undefined) {
   const page = await client.lists.items(first.id, { limit: 50 }); // 1 to 100
   console.log(page.saved_list.name, page.field_tier, page.next_cursor);
-  for (const item of page.items) {
-    if (!item.available) console.log(item.entity_id, item.unavailable_reason);
+  for (const item of page.results) {
+    if (!item.available) console.log(item.id, item.unavailable_reason);
   }
 }
 ```
@@ -111,7 +111,7 @@ An item whose record cannot be read right now is still returned, with
 
 ```ts
 const lists = await client.lists.list(); // every list, with the saved-items count and cap
-for (const list of lists.lists) console.log(list.id, list.name, list.item_count);
+for (const list of lists.results) console.log(list.id, list.name, list.item_count);
 
 const saved = await client.lists.create({ name: 'Fintech, EU' });
 await client.lists.rename(saved.id, { name: 'Fintech, Europe' });
@@ -136,12 +136,12 @@ The first time a workspace sees a record whole, through a lookup, a saved list o
 export, it pays the lookup price for it, and the record stays unlocked for 90 days by
 any of those routes. So adding records to a list charges the ones not yet unlocked,
 reading a list charges any whose unlock has lapsed, and an export charges the rows it
-shows whole. Card fields are always free. `addItems` and `items` report what they
-charged in `credits_charged`; an export file reports it in `creditsCharged`.
+shows whole. Card fields are always free. `addItems` reports what it
+charged in `credits_charged`, `items` in `meta.credits_charged`; an export file reports it in `creditsCharged`.
 
 ```ts
 declare const listId: string;
-const stripe = { entity_category: 'company', entity_id: 'stripe.com' } as const;
+const stripe = { category: 'company', id: 'stripe.com' } as const;
 const added = await client.lists.addItems(listId, { items: [stripe] });
 console.log(added.added, added.credits_charged); // adding it again charges 0
 ```
@@ -178,7 +178,7 @@ async function csvOf(client: SproutsData, result: ExportResult): Promise<string>
 }
 
 const lists = await client.lists.list();
-const first = lists.lists[0];
+const first = lists.results[0];
 if (first !== undefined) {
   await writeFile('list.csv', await csvOf(client, await client.lists.export(first.id)));
 
@@ -194,7 +194,7 @@ if (first !== undefined) {
 import type { ItemRef } from 'sproutsdata';
 
 const page = await client.search({ query: 'payments companies in Germany', limit: 50 });
-const items: ItemRef[] = page.results.map((hit) => ({ entity_category: 'company', entity_id: hit.id }));
+const items: ItemRef[] = page.results.map((hit) => ({ category: 'company', id: hit.id }));
 const result = await client.searchExport({ items, request_id: page.meta.request_id });
 if (result.kind === 'file') console.log(result.csv.split('\n').length - 1, 'rows');
 else console.log('export job', result.job.job_id, result.job.status);

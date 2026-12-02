@@ -10,6 +10,45 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-01 — a search hit says how to look itself up; two new refusals
+
+- **openapi.json**: `SearchHit.lookup_ref` (`LookupRef`: `route`, `by`, `id`) is the lookup
+  that opens the row again: a company by its domain (else its LinkedIn page), a person by
+  LinkedIn URL, a document by its `id` on its own route. Null when the row carries none.
+  It is worked out before `fields` are applied, so a narrowed row stays lookable.
+- **error-codes.json** (version 6): `auth.browser_key` (403): an API key sent from a browser,
+  now refused saying so (it was the generic `401 auth.unauthorized`).
+  `similar.anchor_not_found` (422): no anchor of a look-alike search is in the index; anchors
+  are only looked up there, never fetched.
+- **schema-names.json** (version 3): `LookupRef` is generated as `SearchHitLookupRef`.
+
+## 2026-12-01 — one shape for records, `by` and list answers; routing has its own codes
+
+- **openapi.json**: saved lists name a record `{category, id}` (was `entity_category` /
+  `entity_id`) in `ItemRef`, `ListCreate`, `SavedListView` and `SavedItemView`.
+  `ListsResponse` and `ListItemsResponse` are the standard envelope (`results`, `total`,
+  `has_more`, `next_cursor`, `meta`); a page of items keeps `saved_list` beside its rows and
+  says what it cost in `meta.credits_charged` (was a top-level `credits_charged`). `by`
+  takes one vocabulary on every lookup-style body and defaults to `auto`: `CompanyBy` and
+  `PersonBy` gain `id` (record ids, which an omitted `by` used to mean); `DocumentBy` gains
+  `auto` (ids when every value is a `d1_...` id, names otherwise) and is the named
+  documents' default (was `name`); `DocumentIdBy` (`auto`, `id`) is new on the id-only
+  documents; `AnchorBy` gains `auto`, the anchor's default (was `domain`);
+  `RelationshipInstitution.by` takes `id` in place of `inst_key`. A `404` may be
+  `route.not_found`.
+- **error-codes.json** (version 5): `route.not_found` (404, `not_found`) and
+  `method.not_allowed` (405, `invalid_request`), the routing refusals that were
+  `request.invalid`.
+- **fixtures/**, **conformance/**: the list recordings and cases take the new shapes.
+
+## 2026-12-01 — the key's environment variable is `SPROUTS_API_KEY`
+
+- **defaults.json** (version 7): `env.api_key` is `SPROUTS_API_KEY` and `env.base_url`
+  `SPROUTS_BASE_URL`, the names the docs, the dashboard's code samples and the MCP server
+  already use. Both SDKs read `SPROUTSDATA_API_KEY` and `SPROUTSDATA_BASE_URL` as the
+  deprecated names, with a warning, until 1.0; the JS SDK no longer reads `DSP_API_KEY` or
+  `DSP_BASE_URL`.
+
 ## 2026-11-30 — agent runs: a start is a new run, progress, rows while a run goes
 
 - **openapi.json**: `POST /v1/agents/runs` reads no `Idempotency-Key`: every start is a new
