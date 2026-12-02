@@ -87,6 +87,10 @@ every changed call with its replacement.
   or the API's own timeout. Their message says a repeat can be charged again. A redirect (the base URL
   is not the API's) is thrown to the application however the fetch reports it, and invalid
   `Toolset` settings throw `ClientValidationError`.
+- **Unknown client options are refused**: the constructor throws `ClientValidationError`
+  naming any option it does not take, instead of ignoring it. A misspelling such as
+  `baseURL` (the spelling other SDKs use) used to leave the client calling the production
+  API; the error now suggests `baseUrl`.
 - **Look-alike tool**: a result row is recognised as one of the anchors by its own
   `domain` only (a company row's `id` is a sealed reference, not its domain), and
   `anchors_removed` names it by that domain.

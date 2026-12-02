@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ClientValidationError } from '../../src/core/errors.js';
-import { checkBaseUrl, checkHeaders, checkRetries, checkTimeout, checkWait, resolveOptions } from '../../src/core/options.js';
+import { checkBaseUrl, checkHeaders, checkOptionNames, checkRetries, checkTimeout, checkWait, resolveOptions, type ClientOptions } from '../../src/core/options.js';
 import { isBrowserLike, newIdempotencyKey, readEnv, readEnvWithFallback, userAgent, warnOnce } from '../../src/core/runtime.js';
 import { redactKey } from '../../src/core/redact.js';
 import { FIXTURE_KEY } from '../support/fakes.js';
@@ -37,6 +37,31 @@ describe('options', () => {
       expect(() => resolveOptions(apiKey === undefined ? {} : { apiKey })).toThrow(ClientValidationError);
     },
   );
+
+  it('refuse an unknown option, naming it, before it can be ignored', () => {
+    // `baseURL` (the spelling other SDKs use) would otherwise leave the client on the production API.
+    const misspelt = { apiKey: FIXTURE_KEY, baseURL: 'http://localhost:8001' } as unknown as ClientOptions;
+    expect(() => resolveOptions(misspelt)).toThrow(ClientValidationError);
+    expect(() => resolveOptions(misspelt)).toThrow("Unknown client option 'baseURL'. Did you mean 'baseUrl'?");
+    expect(() => {
+      checkOptionNames({ apikey: FIXTURE_KEY });
+    }).toThrow("Did you mean 'apiKey'?");
+    expect(() => {
+      checkOptionNames({ dangerouslyAllowBrowser: true });
+    }).toThrow(
+      /^Unknown client option 'dangerouslyAllowBrowser'\. Options are apiKey, baseUrl, timeoutMs, maxRetries, defaultHeaders, fetch, onResponse\.$/,
+    );
+    const everyOption: Required<ClientOptions> = {
+      apiKey: FIXTURE_KEY,
+      baseUrl: 'https://api.example.com',
+      timeoutMs: 5,
+      maxRetries: 0,
+      defaultHeaders: {},
+      fetch: globalThis.fetch,
+      onResponse: () => undefined,
+    };
+    expect(() => resolveOptions(everyOption)).not.toThrow();
+  });
 
   it('refuse a retired test key, saying why', () => {
     // The API refuses it at exchange, which the caller would only see as a bare 401.
