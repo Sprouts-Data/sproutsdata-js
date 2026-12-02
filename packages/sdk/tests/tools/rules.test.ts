@@ -32,11 +32,11 @@ describe('settings', () => {
   });
 
   it('apply fixed and default arguments', async () => {
-    const { tools, sent } = toolset([searchOk()], { fixed: { sprouts_search: { category: 'person' } }, defaults: { sprouts_search: { mode: 'auto' } } });
+    const { tools, sent } = toolset([searchOk()], { fixed: { sprouts_search: { category: 'person' } }, defaults: { sprouts_search: { mode: 'fast' } } });
     await tools.run('sprouts_search', { query: 'acme' });
-    await tools.run('sprouts_search', { query: 'acme', mode: 'fast' });
-    expect(sent[0]?.body).toMatchObject({ category: 'person', mode: 'auto' });
-    expect(sent[1]?.body).toMatchObject({ mode: 'fast' });
+    await tools.run('sprouts_search', { query: 'acme', mode: 'auto' });
+    expect(sent[0]?.body).toMatchObject({ category: 'person', mode: 'fast' });
+    expect(sent[1]?.body).toMatchObject({ mode: 'auto' });
   });
 
   it('cap the rows, saying so only when the model asked for more', async () => {
@@ -86,7 +86,7 @@ describe('settings', () => {
 
 describe('tool rules', () => {
   it.each([
-    [{ query: 'x', category: 'auto' }, 'requires `mode: "auto"`'],
+    [{ query: 'x', category: 'auto', mode: 'fast' }, 'requires `mode: "auto"`'],
     [{ filters: { industry: { include: ['x'] } }, category: 'auto' }, 'needs `query`'],
     [{ query: 'x', category: 'auto', mode: 'auto', include_domains: ['a.com'] }, 'accepts only `query`'],
     [{ query: 'x', category: 'patent', include_domains: ['a.com'] }, 'not `patent`'],
@@ -162,6 +162,20 @@ describe('shaping', () => {
     expect(caveatsOf(await tools.run('sprouts_search', { filters: { industry: { include: ['Software & Technology'] } } }))).toEqual([]);
   });
 
+  it('say so too when fast mode applied only the keywords it took from the words', async () => {
+    const keywords = resolved({ filters: { keywords: { include: ['payments'] }, person_keywords: { include: ['cfo'] } }, parser_version: 'none' });
+    const { tools } = toolset([searchOk([], { resolved_search: keywords })]);
+    const caveats = caveatsOf(await tools.run('sprouts_search', { query: 'payments companies in Germany', mode: 'fast' }));
+    expect(caveats[0]).toMatch(/^parser_not_run:/);
+  });
+
+  it('not say so when a filter beside the keywords was applied', async () => {
+    const applied = resolved({ filters: { keywords: { include: ['payments'] }, industry: { include: ['Fintech'] } }, parser_version: 'none' });
+    const { tools } = toolset([searchOk([], { resolved_search: applied })]);
+    const caveats = caveatsOf(await tools.run('sprouts_search', { query: 'payments companies', mode: 'fast' }));
+    expect(caveats.some((caveat) => caveat.startsWith('parser_not_run'))).toBe(false);
+  });
+
   it('pass the suggestion through, and degradation as caveats', async () => {
     const suggestion = { kind: 'search', category: 'job_opening', message: 'Postings answer this.' };
     const degradation = [{ reason: 'mode_downgraded', detail: 'd', impact: 'recall' }];
@@ -205,7 +219,7 @@ describe('shaping', () => {
     });
     expect(rowsOf(result).map((r) => r['id'])).toEqual(['b.com']);
     const caveats = caveatsOf(result);
-    expect(caveats.some((c) => c.startsWith('anchors_unreported: the API does not report which of the 3'))).toBe(true);
+    expect(caveats.some((c) => c.startsWith('anchors_unreported: the API does not say whether the anchors sent by domain or LinkedIn URL'))).toBe(true);
     expect(caveats.some((c) => c.startsWith('anchors_by_name: Beta Corp'))).toBe(true);
     expect(caveats).toContain('anchors_zero_weight: c.com — weight 0, so no influence on the result.');
     expect(caveats.at(-1)).toMatch(/^anchors_removed: acme\.com/);

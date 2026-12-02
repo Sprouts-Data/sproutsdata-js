@@ -1,5 +1,5 @@
 {
-  "description": "A look-alike search from a domain anchor and a name anchor, narrowed to Germany. The domain anchor came back as its own look-alike and is removed; the caveats say the API does not report which anchors resolved and that a name anchor has no disambiguation. No `resolved_search` came back, and `interpreted_as` is still present.",
+  "description": "A look-alike search from a domain anchor and a name anchor, narrowed to Germany. The domain anchor came back as its own look-alike and is removed; the caveats say the API does not say whether the domain anchor resolved and that a name anchor has no disambiguation. No `resolved_search` came back, and `interpreted_as` is still present.",
   "tool": "sprouts_similar",
   "options": {},
   "arguments": {
@@ -118,7 +118,7 @@
   },
   "expected_output": {
     "caveats": [
-      "anchors_unreported: the API does not report which of the 2 anchors resolved. Say the results are based on the anchors provided, not that they match every one.",
+      "anchors_unreported: the API does not say whether the anchors sent by domain or LinkedIn URL (stripe.com) resolved; what each company name became is in `interpreted_as.anchor_matches`. Say the results are based on the anchors provided, not that they match every one.",
       "anchors_by_name: Adyen — resolved by name with no disambiguation, so a same-named company may have been used. Prefer a domain.",
       "anchors_removed: stripe.com — returned as a look-alike of itself and removed."
     ],

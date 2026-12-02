@@ -65,7 +65,7 @@
         },
         "filters_source": "caller",
         "keyword_query": null,
-        "mode": "fast",
+        "mode": "auto",
         "overrides": [],
         "parser_version": "none",
         "query": "payments",
@@ -432,7 +432,7 @@
         }
       },
       "limit": 4,
-      "mode": "fast",
+      "mode": "auto",
       "query": "payments"
     }
   },

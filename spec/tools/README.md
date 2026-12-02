@@ -148,16 +148,23 @@ Search and look-alike:
   and `{"filters": {}, "source": "none", "conflicts": []}` when the response had
   none. It is never dropped. When `resolved_search.sparse_filters` is non-empty,
   it is added as is under `sparse_filters` (`{filter, record_type, populated,
-  of, share}`, thinnest first); otherwise the key is absent.
+  of, share}`, thinnest first); otherwise the key is absent. Likewise, when
+  `resolved_search.anchor_matches` is non-empty (a look-alike's company names, each with
+  the company it became and whether that is `exact`), it is added as is under
+  `anchor_matches`.
 - **`caveats`**, in order: each degradation as `"<reason>: <detail> (impact:
   <impact>)"`; `parser_not_run` when the call sent a `query` and `resolved_search` has
-  `parser_version` `"none"` (or empty) and no filters; `partial_rows` when any row
+  `parser_version` `"none"` (or empty) and no filters beyond the ones a `fast`
+  search takes from the words themselves (`shaping.json` → `filters_from_words`:
+  its keywords), so a place, size or industry left in the words is reported as not
+  applied; `partial_rows` when any row
   shown is partial (how many, of how many shown, and `total_exact`; when the response
   has no `total_exact`, `partial_rows_unknown_exact`, which leaves the exact count out
   rather than claim none);
   then the call's own, in
   this order — `application_filter` (one per replaced key), `anchors_unreported`
-  (more than one anchor), `anchors_by_name`, `anchors_zero_weight`,
+  (more than one anchor, and some sent by domain or LinkedIn URL: the API reports
+  only what a company name became), `anchors_by_name`, `anchors_zero_weight`,
   `limit_capped`, `anchors_removed` — and last `rows_without_lookup`. The
   `anchors_*` caveats come before `limit_capped` because they describe the
   arguments, and `anchors_removed` after it because it describes the response

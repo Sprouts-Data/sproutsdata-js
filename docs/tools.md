@@ -184,10 +184,12 @@ fields shortened:
   no `total_exact`)
   (`spec/tools/fixtures/search_partial_matches.json`). The model can send
   `partial_matches: false` for exact matches only.
-- **`mode`** is `fast` unless the model asks for `auto`: the tool tells the model
-  to put constraints in `filters`, and `fast` reads the words only for what they
-  are about. A search sent to the API without a mode would run in `auto`, so the
-  tool always sends one.
+- **`mode`** is `auto` unless the model asks for `fast`: `auto` turns everything
+  the words ask for (a country, a headcount, an industry) into filters, so a
+  person's sentence keeps its limits. `fast` reads the words only for what they
+  are about and applies only the filters sent; the tool tells the model to use it
+  only when every constraint is already in `filters`. The tool always sends the
+  mode it used.
 - **`caveats`** lists anything the server could not do, and anything the
   toolset changed (a row cap, an application filter that replaced the model's).
   An empty answer's first caveat is `no_match`, with the reason.

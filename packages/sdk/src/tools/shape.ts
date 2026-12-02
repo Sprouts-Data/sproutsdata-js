@@ -18,6 +18,11 @@ import { isObject } from './validate.js';
 const PROJECTIONS = SHAPING.default_projection;
 const PARTIAL_ROW = SHAPING.partial_row_fields;
 const SKIPPED: ReadonlySet<string> = new Set(SHAPING.resolved_filters_skipped);
+/**
+ * The filters a `fast` search takes from the words themselves: they say what records are
+ * about, never a place, size or industry, so they do not count as the words being applied.
+ */
+const FROM_WORDS: ReadonlySet<string> = new Set(SHAPING.filters_from_words);
 const SEARCH_ID = new RegExp(SHAPING.search_id_pattern, 'u');
 /** Rows whose lookup value comes from their record, and can be missing. */
 const ADDRESSABLE: ReadonlySet<string> = new Set(['company', 'person']);
@@ -137,19 +142,31 @@ function resolvedFilters(resolved: SearchEnvelope['resolved_search']): Record<st
   return Object.fromEntries(Object.entries(filters).filter(([key]) => !SKIPPED.has(key)));
 }
 
-/** Whether words were sent and nothing parsed them (`parser_version: "none"`). */
+/**
+ * Whether words were sent and nothing parsed them (`parser_version: "none"`): no filter
+ * beyond the keywords a `fast` search takes from the words was applied.
+ */
 function parserSkipped(resolved: SearchEnvelope['resolved_search'], askedInWords: boolean): boolean {
   if (resolved === null || !askedInWords) return false;
-  return (resolved.parser_version === '' || resolved.parser_version === 'none') && Object.keys(resolvedFilters(resolved)).length === 0;
+  const applied = Object.keys(resolvedFilters(resolved)).filter((name) => !FROM_WORDS.has(name));
+  return (resolved.parser_version === '' || resolved.parser_version === 'none') && applied.length === 0;
 }
 
-/** `resolved_search` as the model needs it. Present even when the server sent none. */
+/**
+ * `resolved_search` as the model needs it. Present even when the server sent none.
+ * `sparse_filters` and a look-alike's `anchor_matches` are added only when there are some.
+ */
 export function interpretedAs(resolved: SearchEnvelope['resolved_search']): InterpretedAs {
   if (resolved === null) return { filters: {}, source: 'none', conflicts: [] };
   const shaped = { filters: resolvedFilters(resolved), source: resolved.filters_source, conflicts: resolved.conflicts };
-  // Answers are not validated, and one from an older API has none.
+  // Answers are not validated, and one from an older API has neither.
   const sparse: readonly SparseFilterNote[] = resolved.sparse_filters;
-  return Array.isArray(sparse) && sparse.length > 0 ? { ...shaped, sparse_filters: sparse } : shaped;
+  const matches: readonly unknown[] = resolved.anchor_matches;
+  return {
+    ...shaped,
+    ...(Array.isArray(sparse) && sparse.length > 0 ? { sparse_filters: sparse } : {}),
+    ...(Array.isArray(matches) && matches.length > 0 ? { anchor_matches: matches } : {}),
+  };
 }
 
 function lookupOf(hit: SearchHit): { readonly by?: string; readonly value: string } | undefined {

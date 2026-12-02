@@ -61,7 +61,7 @@
       "next_cursor": "cursor-dee23b5fce485db4b805d513",
       "resolved_search": {
         "parser_version": "none",
-        "mode": "fast",
+        "mode": "auto",
         "category": "company",
         "query": "fintech companies",
         "filters": {
@@ -112,7 +112,7 @@
     "body": {
       "category": "company",
       "query": "fintech companies",
-      "mode": "fast",
+      "mode": "auto",
       "limit": 10,
       "filters": {
         "geo": {

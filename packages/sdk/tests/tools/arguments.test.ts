@@ -28,7 +28,7 @@ describe('arguments', () => {
     Object.assign(args, { query: 'acme', filters: { industry: { include: ['Software & Technology'], exclude: null } } });
     const result = await tools.run('sprouts_search', JSON.stringify(args));
     expect(result).not.toHaveProperty('error');
-    expect(sent[0]?.body).toEqual({ category: 'company', query: 'acme', mode: 'fast', limit: 10, filters: { industry: { include: ['Software & Technology'] } } });
+    expect(sent[0]?.body).toEqual({ category: 'company', query: 'acme', mode: 'auto', limit: 10, filters: { industry: { include: ['Software & Technology'] } } });
   });
 
   it.each([[undefined], [null], [''], [{}]])('read %j as an empty object', async (args) => {

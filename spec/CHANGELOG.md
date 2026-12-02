@@ -10,6 +10,27 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-02 — the search tool defaults to `auto`
+
+- **tools/sprouts_search.json**: `mode` defaults to `auto` (was `fast`), as the API does, so
+  a model's sentence keeps the place, size or industry it states; the `mode` text leads with
+  `auto` and says `fast` applies only the filters sent. Both modes are described as answering
+  in a few seconds. A document search's paragraph says the company and person `filters` do
+  not apply to it (the tool still refuses them: `rules.documents_take_no_filters`).
+- **tools/shaping.json** (version 6): `filters_from_words`, the filters a `fast` search takes
+  from the words themselves (`keywords`, `person_keywords`). `parser_not_run` now fires when
+  nothing beyond them was applied (**tools/README.md**): it never fired before, because a
+  `fast` search always resolves its keywords.
+- **tools/messages.json** (version 7): `caveats.anchors_unreported` names the anchors sent by
+  domain or LinkedIn URL (`{names}`, was `{count}`) and fires only when there are some: the
+  API now says what each company name became (`resolved_search.anchor_matches`, with an
+  `anchor_not_exact` degradation when it is not exact), but still not whether a domain or
+  LinkedIn anchor resolved. `interpreted_as` carries `anchor_matches` when there are some
+  (**tools/README.md**, **fixtures/similar_anchor_matches.json**), and
+  **tools/sprouts_similar.json** says so.
+
+---
+
 ## 2026-12-01 — a search hit says how to look itself up; two new refusals
 
 - **openapi.json**: `SearchHit.lookup_ref` (`LookupRef`: `route`, `by`, `id`) is the lookup

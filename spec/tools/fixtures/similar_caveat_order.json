@@ -121,7 +121,7 @@
     "caveats": [
       "vector_coverage_incomplete: 9% of company records have no embedding and were matched lexically only. (impact: recall)",
       "application_filter: `filters.employee_count.gte` is fixed by this application to 500; your 100 was not applied.",
-      "anchors_unreported: the API does not report which of the 3 anchors resolved. Say the results are based on the anchors provided, not that they match every one.",
+      "anchors_unreported: the API does not say whether the anchors sent by domain or LinkedIn URL (https://www.Stripe.com/, checkout.com) resolved; what each company name became is in `interpreted_as.anchor_matches`. Say the results are based on the anchors provided, not that they match every one.",
       "anchors_by_name: Adyen — resolved by name with no disambiguation, so a same-named company may have been used. Prefer a domain.",
       "anchors_zero_weight: checkout.com — weight 0, so no influence on the result.",
       "limit_capped: you asked for 5 rows; this application returns at most 2 per call.",

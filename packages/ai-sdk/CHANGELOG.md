@@ -2,6 +2,8 @@
 
 ## 0.1.0 — Unreleased
 
+- The search tool defaults to `auto` (was `fast`), so a place, size or industry in the
+  model's `query` is applied as a filter.
 - Requires `sproutsdata` 0.1 (`>=0.1.0 <0.2.0`): the adapter imports what 0.0.1 does not
   have, so it no longer installs beside it.
 - Built on the realigned `sproutsdata` client: `sproutsDataTools()` resolves its
