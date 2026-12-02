@@ -42,6 +42,21 @@ export interface ResolvedOptions {
   readonly onResponse?: ((meta: AnswerMeta) => void) | undefined;
 }
 
+/**
+ * Every option a client takes; anything else is refused rather than ignored. `satisfies`
+ * fails to compile if an option is added to ClientOptions but not here.
+ */
+const OPTIONS_TAKEN = {
+  apiKey: true,
+  baseUrl: true,
+  timeoutMs: true,
+  maxRetries: true,
+  defaultHeaders: true,
+  fetch: true,
+  onResponse: true,
+} as const satisfies Record<keyof ClientOptions, true>;
+const OPTION_NAMES: readonly string[] = Object.keys(OPTIONS_TAKEN);
+
 /** Resolve and check every setting. */
 export function resolveOptions(options: ClientOptions = {}): ResolvedOptions {
   if (isBrowserLike()) {
@@ -50,6 +65,7 @@ export function resolveOptions(options: ClientOptions = {}): ResolvedOptions {
         'header), so this SDK runs on servers only: Node.js, Deno, Bun or an edge runtime.',
     );
   }
+  checkOptionNames(options);
   const apiKey = options.apiKey ?? readEnvWithFallback(DEFAULTS.env.apiKey, DEFAULTS.deprecatedEnv.apiKey);
   const baseUrl = options.baseUrl ?? readEnvWithFallback(DEFAULTS.env.baseUrl, DEFAULTS.deprecatedEnv.baseUrl);
   return {
@@ -61,6 +77,19 @@ export function resolveOptions(options: ClientOptions = {}): ResolvedOptions {
     fetch: options.fetch ?? globalThis.fetch.bind(globalThis),
     onResponse: options.onResponse,
   };
+}
+
+/**
+ * Refuse an option the client does not take. Ignoring one would hide the mistake: a
+ * misspelt `baseURL` would leave the client calling the production API.
+ */
+export function checkOptionNames(options: object): void {
+  for (const name of Object.keys(options)) {
+    if (OPTION_NAMES.includes(name)) continue;
+    const meant = OPTION_NAMES.find((option) => option.toLowerCase() === name.toLowerCase());
+    const hint = meant === undefined ? ` Options are ${OPTION_NAMES.join(', ')}.` : ` Did you mean '${meant}'?`;
+    throw new ClientValidationError(`Unknown client option '${name}'.${hint}`);
+  }
 }
 
 /** The key, if it is one the API could have issued; refused otherwise. The key is never echoed. */
