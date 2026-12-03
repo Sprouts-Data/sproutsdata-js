@@ -204,6 +204,15 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
+- **The Tools API (`client.tools`).** A catalog of ready-made data tools, each run by its id
+  (`<area>/<name>`) with its own input: `categories`, `groups`, `group`, `list`, `retrieve`
+  (its `input_schema`, `output_schema` and price) and `quote`, all free; and
+  `client.tools.runs`: `start`, `wait`, `retrieve`, `list` / `iterList` and `cancel`. A run is
+  charged only if it succeeds, per 10 records it returns or per call. A start is keyed: one
+  whose answer was lost is repeated with its key and answers the same run (`replayed`), never
+  a second paid one. `tools.not_priced`, `tools.tool_disabled`, `tools.too_many_runs`,
+  `tools.spend_cap_exceeded` and `tools.units_mismatch` are never retried. Request shapes
+  now check a string's `pattern`, so a malformed tool id is refused before sending.
 - **A name lookup shows every candidate.** A company or person looked up by name answers
   every record it matches, up to 10, each tagged with the value that found it (`query`,
   `matched_by`) and how it matched (`match`: `exact`, `contains`, or `fuzzy`, a typo

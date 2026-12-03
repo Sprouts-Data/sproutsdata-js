@@ -62,6 +62,7 @@ else its LinkedIn page; a person by their LinkedIn URL; a document by its
 | `orgChart.retrieve`, `departments`, `locations`, `people`, `taxonomy` | A company's people, counted, and the people one count holds | [Org charts](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/org-chart.md) |
 | `enrichment.lookup`, `create`, `wait`, `results`, ... | Emails and phones for people, domains, phones and pages for companies | [Enrichment](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/enrichment.md) |
 | `runs.*` | Agents: start an agent run, follow it, read it | [Agent runs](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/runs.md) |
+| `tools.*`, `tools.runs.*` | Ready-made data tools run by id; a run is charged only if it succeeds | [The Tools API](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/tools-api.md) |
 | `lists.*`, `searchExport`, `exports.*` | Saved lists, and CSV export as a file or a job; whole records are paid for once | [Saved lists](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/lists.md) |
 | `credits.retrieve`, `credits.transactions` | The balance and the ledger; free | [Credits and usage](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/usage.md) |
 | `history.list`, `retrieve`, `metrics` | The workspace's calls and daily totals; free | [Credits and usage](https://github.com/sproutsdata-ai/sproutsdata-js/blob/main/docs/usage.md) |
