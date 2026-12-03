@@ -102,9 +102,31 @@ describe.skipIf(STACK === undefined)('phase 5, live', () => {
     const ref = patent === undefined ? undefined : lookupRef(patent);
     const found = await sdk.entities.patents({ ids: [ref?.value ?? ''] });
     expect(hit?.found).toBe(true);
-    expect(hit?.matches.every((m) => Object.keys(m).every((k) => k === 'id' || k === 'account_name'))).toBe(true);
+    const kept = new Set(['id', 'query', 'matched_by', 'match', 'account_name']);
+    expect(hit?.matches.every((m) => Object.keys(m).every((k) => kept.has(k)))).toBe(true);
+    expect(hit?.matches.map((m) => [m['matched_by'], m['match']])).toEqual([['domain', 'exact']]);
     expect(ref?.value.startsWith('d1_')).toBe(true);
     expect(found.results[0]?.found).toBe(true);
+  });
+
+  it('names answer their candidates in pages, never splitting a value', async () => {
+    const sdk = client();
+    const ids = Array.from({ length: 6 }, (_, i) => `Example Robotics ${String(i)}`); // 10 candidates each: 60 records
+    const first = await sdk.entities.companies({ ids, by: 'name' });
+    const rest = await sdk.entities.companies({ ids, by: 'name', cursor: first.next_cursor });
+    expect(first.has_more).toBe(true);
+    expect(rest.has_more).toBe(false);
+    expect(rest.next_cursor).toBeNull();
+    expect([...first.results, ...rest.results].map((hit) => hit.query)).toEqual(ids);
+    expect(first.results.every((hit) => hit.matches.length === 10 && hit.total === 12 && hit.has_more)).toBe(true);
+    expect([first.total, rest.total]).toEqual([ids.length, ids.length]);
+  });
+
+  it('a person name with their employer is one person', async () => {
+    const answer = await client().entities.persons({ ids: [{ name: 'Alex Example', company: 'example-1.de' }], by: 'name' });
+    const hit = answer.results[0];
+    expect([hit?.query, hit?.matched_by, hit?.total]).toEqual(['Alex Example', 'name', 1]);
+    expect(hit?.matches.map((m) => m['match'])).toEqual(['exact']);
   });
 
   it.each([
