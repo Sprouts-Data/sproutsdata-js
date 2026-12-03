@@ -12,7 +12,18 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { readAnswer } from '../../src/core/answer.js';
-import { type APIError, ConflictError, CursorInvalidError, InvalidRequestError, ListNameTakenError, NotFoundError, OrgChartCompanyAmbiguousError, ResultsExpiredError } from '../../src/core/errors.js';
+import {
+  type APIError,
+  ConflictError,
+  CursorInvalidError,
+  FeatureNotAvailableError,
+  InvalidRequestError,
+  ListNameTakenError,
+  NotFoundError,
+  OrgChartCompanyAmbiguousError,
+  PermissionDeniedError,
+  ResultsExpiredError,
+} from '../../src/core/errors.js';
 import { errorFromAnswer, decodeErrorBody } from '../../src/core/problem.js';
 import { SSEDecoder } from '../../src/core/sse.js';
 import { OPERATIONS, type OperationName } from '../../src/generated/operations.js';
@@ -27,6 +38,15 @@ const ERROR_CLASSES: Readonly<Record<string, abstract new (...args: never[]) => 
   'lists_create/name_taken': ListNameTakenError,
   'org_chart/ambiguous': OrgChartCompanyAmbiguousError,
   'org_chart_people/cursor_invalid': CursorInvalidError,
+  'tools_group/not_found': NotFoundError,
+  'tools_detail/not_found': NotFoundError,
+  'tools_quote/input_invalid': InvalidRequestError,
+  'tools_start_run/input_invalid': InvalidRequestError,
+  'tools_start_run/key_reused': ConflictError,
+  'tools_start_run/not_priced': FeatureNotAvailableError,
+  'tools_start_run/scope_missing': PermissionDeniedError,
+  'tools_run/not_found': NotFoundError,
+  'tools_cancel_run/finished': ConflictError,
 };
 
 interface Fixture {

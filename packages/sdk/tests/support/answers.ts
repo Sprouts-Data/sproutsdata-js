@@ -2,7 +2,8 @@
  * Serving a feature test's answers: only bodies the API's own schema allows.
  *
  * `respond` is the only way a feature test serves a body: it validates the body against the
- * operation's response schema in `spec/openapi.json` (ajv, JSON Schema 2020-12) first, so a test
+ * operation's response schema in the API's document (`spec/openapi.json`, with the Tools API's
+ * `spec/tools-api.json`; ajv, JSON Schema 2020-12) first, so a test
  * cannot pass against a shape the server never sends. `recorded` serves an answer the real
  * backend gave, and `assertValidRequest` holds a body the SDK built to the request schema.
  */
@@ -26,7 +27,17 @@ interface Route {
 type Json = Readonly<Record<string, unknown>>;
 
 const read = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
-const openapi = read(`${SPEC}openapi.json`) as { readonly paths: Readonly<Record<string, Readonly<Record<string, Json>>>>; readonly components: Json };
+interface Document {
+  readonly paths: Readonly<Record<string, Readonly<Record<string, Json>>>>;
+  readonly components: { readonly schemas: Json };
+}
+const main = read(`${SPEC}openapi.json`) as Document;
+const tools = read(`${SPEC}tools-api.json`) as Document;
+/** Both documents as one, as sproutsdata-py's `api_document()` reads them: they share no path or schema. */
+const openapi: Document = {
+  paths: { ...main.paths, ...tools.paths },
+  components: { ...main.components, schemas: { ...main.components.schemas, ...tools.components.schemas } },
+};
 const routes = (read(`${SPEC}routes.json`) as { readonly routes: readonly Route[] }).routes;
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);

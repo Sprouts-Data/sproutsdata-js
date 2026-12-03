@@ -25,6 +25,14 @@ every changed call with its replacement.
 
 ### Changed
 
+- **A call waits 120 seconds for its answer by default** (`timeoutMs` 120,000; was 60,000):
+  well past the API's own 25-second budget per request and a Tools run start's 20-second wait.
+  `timeoutMs` still sets it per client or per call.
+- **`wait` waits as long as the work can take**: `runs.wait` 6,600,000 ms by default (was
+  900,000: the longest tier runs 90 minutes, then settles), `enrichment.wait` 23,400,000 (was
+  1,800,000: the API stops a job at 6 hours) and `tools.runs.wait` 7,800,000 (a Tools run may
+  take 2 hours). `exports.wait` stays 900,000. `maxWaitMs` still takes a shorter limit, or
+  `null` for none.
 - **The search tool defaults to `auto`** (was `fast`): a model that writes a place, size
   or industry in `query` now gets them applied as filters. Its `mode` text says so, and
   that `fast` applies only the filters sent. A document search's description says the
@@ -204,6 +212,15 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
+- **The Tools API (`client.tools`).** A catalog of ready-made data tools, each run by its id
+  (`<area>/<name>`) with its own input: `categories`, `groups`, `group`, `list`, `retrieve`
+  (its `input_schema`, `output_schema` and price) and `quote`, all free; and
+  `client.tools.runs`: `start`, `wait`, `retrieve`, `list` / `iterList` and `cancel`. A run is
+  charged only if it succeeds, per 10 records it returns or per call. A start is keyed: one
+  whose answer was lost is repeated with its key and answers the same run (`replayed`), never
+  a second paid one. `tools.not_priced`, `tools.tool_disabled`, `tools.too_many_runs`,
+  `tools.spend_cap_exceeded` and `tools.units_mismatch` are never retried. Request shapes
+  now check a string's `pattern`, so a malformed tool id is refused before sending.
 - **A name lookup shows every candidate.** A company or person looked up by name answers
   every record it matches, up to 10, each tagged with the value that found it (`query`,
   `matched_by`) and how it matched (`match`: `exact`, `contains`, or `fuzzy`, a typo

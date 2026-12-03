@@ -29,6 +29,7 @@ Upgrading from `sproutsdata@0.0.1`? Read the
 | [Org charts](org-chart.md) | A company's people counted by department, seniority and place, and the people one count holds |
 | [Enrichment](enrichment.md) | Emails and phones for people, domains, phones and pages for companies: a lookup in the call, or a job |
 | [Agent runs](runs.md) | Agents: start a run, follow it, read it |
+| [The Tools API](tools-api.md) | Ready-made data tools run by id: the catalog, quotes, runs charged only when they succeed |
 | [Saved lists and export](lists.md) | The workspace's saved lists, and CSV export of lists and search rows |
 | [Feedback](feedback.md) | Reporting on an answer, and voting on one |
 | [Credits and usage history](usage.md) | The balance, the ledger, the call history and daily totals |

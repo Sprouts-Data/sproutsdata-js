@@ -42,6 +42,9 @@ function checkField(what: string, value: unknown, field: RequestField, path: str
     bound(what, path, value.length, field.minLength, field.maxLength, typeof value === 'string' ? ' characters' : ' entries');
   }
   if (typeof value === 'number') bound(what, path, value, field.minimum, field.maximum, '');
+  if (typeof value === 'string' && field.pattern !== undefined && !field.pattern.test(value)) {
+    refuse(what, `${path}: must match ${field.pattern.source}`);
+  }
   const entries: readonly unknown[] = Array.isArray(value) ? value : [value];
   entries.forEach((entry, index) => {
     checkEntry(what, entry, field, Array.isArray(value) ? `${path}[${String(index)}]` : path);

@@ -1,6 +1,6 @@
 {
-  "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*), and the Tools API's (tools.*: /tools/v1, outside the published /v1/* paths), are left out. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
-  "version": 7,
+  "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*) are left out. The Tools API's (tools.*, /tools/v1/*, in tools-api.json) are in; the codes a finished Tools run carries in its `error`, which are never an HTTP answer, are under `run_codes`. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
+  "version": 8,
   "problem_media_type": "application/problem+json",
   "docs_base": "https://dashboard.sproutsdata.ai/errors/",
   "type_uri_rule": "docs_base + code with '.' and '_' replaced by '-'",
@@ -91,6 +91,13 @@
       "concept": "authentication",
       "retry": false,
       "meaning": "An API key was sent but is not one the API accepts: unknown, mistyped, malformed, revoked, rotated or expired, or its workspace suspended. Says nothing about which; check the key on the dashboard's API keys page. A key revoked or rotated stops working within seconds."
+    },
+    {
+      "code": "auth.tenant_not_allowed",
+      "status": 403,
+      "concept": "permission_denied",
+      "retry": false,
+      "meaning": "The workspace is not admitted to the Tools API. Contact support to have it enabled."
     },
     {
       "code": "auth.unauthorized",
@@ -410,6 +417,125 @@
       "meaning": "None of a look-alike search's anchors is in the index. Anchors are looked up in the index only; the service never fetches a URL an anchor names. Check each anchor's domain or LinkedIn URL, or find the company with search first."
     },
     {
+      "code": "tools.busy",
+      "status": 429,
+      "concept": "rate_limit",
+      "retry": true,
+      "meaning": "The Tools service is busy. Sent with Retry-After (5 to 300 seconds); a run start is retried with its key, so it starts once."
+    },
+    {
+      "code": "tools.group_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No tool group with that slug."
+    },
+    {
+      "code": "tools.idempotency_conflict",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The `Idempotency-Key` already started a run of this tool today with a different input. Nothing was started; send the new input under a new key."
+    },
+    {
+      "code": "tools.idempotency_key_reused",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The `Idempotency-Key` was used today for a run of another tool, by another credential, or by a start that was refused. Send the start under a new key."
+    },
+    {
+      "code": "tools.impersonation_not_allowed",
+      "status": 403,
+      "concept": "permission_denied",
+      "retry": false,
+      "meaning": "Sprouts staff viewing as a customer may read Tools runs but not start or delete them. An API key never receives it."
+    },
+    {
+      "code": "tools.input_invalid",
+      "status": 422,
+      "concept": "invalid_request",
+      "retry": false,
+      "meaning": "The input does not match the tool's input schema (`input_schema` in its detail). `extra.errors` lists each problem as `{arg, message}`. Nothing ran and nothing was charged."
+    },
+    {
+      "code": "tools.not_priced",
+      "status": 503,
+      "concept": "feature_not_available",
+      "retry": false,
+      "meaning": "The tool has no price, so it cannot run (its catalog entry reads `available: false`). Nothing was held. Never retried: a repeat cannot help until the tool is priced."
+    },
+    {
+      "code": "tools.run_finished",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "A cancel of a run that has already ended; read the run instead."
+    },
+    {
+      "code": "tools.run_in_flight",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The run is still queued or running, so its data cannot be deleted yet: cancel it first."
+    },
+    {
+      "code": "tools.run_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No run with that id visible to this credential."
+    },
+    {
+      "code": "tools.run_unresolved",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The run's outcome is being reviewed, so its data cannot be deleted. It is never charged."
+    },
+    {
+      "code": "tools.spend_cap_exceeded",
+      "status": 429,
+      "concept": "rate_limit",
+      "retry": false,
+      "meaning": "The workspace reached its daily Tools spend cap. Its Retry-After is the next UTC midnight, so it is raised at once."
+    },
+    {
+      "code": "tools.test_key_not_supported",
+      "status": 403,
+      "concept": "permission_denied",
+      "retry": false,
+      "meaning": "A test key cannot run tools. Every key is live now, so the API does not send it; kept for older keys."
+    },
+    {
+      "code": "tools.too_many_runs",
+      "status": 429,
+      "concept": "concurrency_limit",
+      "retry": false,
+      "meaning": "The workspace already has as many Tools runs going as it may. Never retried: a run takes time, so follow or cancel one, then start again."
+    },
+    {
+      "code": "tools.tool_disabled",
+      "status": 410,
+      "concept": "feature_not_available",
+      "retry": false,
+      "meaning": "The tool cannot run: retired (410; its detail names alternatives), or paused or switched off (503, with a long Retry-After). Never retried."
+    },
+    {
+      "code": "tools.tool_not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "No tool with that id (`<area>/<name>`) in the catalog."
+    },
+    {
+      "code": "tools.units_mismatch",
+      "status": 503,
+      "concept": "service_unavailable",
+      "retry": false,
+      "meaning": "The run was bound to more records than the API held credits for, so it was cancelled and nothing was charged. Never retried."
+    },
+    {
       "code": "upstream.timeout",
       "status": 504,
       "concept": "upstream_timeout",
@@ -423,5 +549,30 @@
       "retry": true,
       "meaning": "A service behind the API could not be reached or failed. Nothing was charged: a billed call is charged only once its answer is ready."
     }
-  ]
+  ],
+  "run_codes": {
+    "$comment": "Codes that are never an HTTP answer: they are the `code` of a finished Tools run's `error` (GET /tools/v1/runs/{run_id}), saying why it ended as it did. A run that did not succeed is not charged.",
+    "codes": [
+      {
+        "code": "tools.input_rejected",
+        "meaning": "The vendor refused the input (status `rejected`)."
+      },
+      {
+        "code": "tools.result_unknown",
+        "meaning": "The vendor's answer was lost after the run was sent; it may have run. Never start it again blindly: read the run first (status `unresolved`)."
+      },
+      {
+        "code": "tools.run_cancelled",
+        "meaning": "The run was cancelled (status `cancelled`)."
+      },
+      {
+        "code": "tools.run_expired",
+        "meaning": "The run did not finish before its deadline (status `expired`)."
+      },
+      {
+        "code": "tools.run_failed",
+        "meaning": "The run failed (status `failed`)."
+      }
+    ]
+  }
 }

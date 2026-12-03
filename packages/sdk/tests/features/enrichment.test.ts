@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { DEFAULTS } from '../../src/generated/defaults.js';
 import { ClientValidationError, ConflictError, NotFoundError, ResultsExpiredError, WaitTimeoutError } from '../../src/core/errors.js';
 import { FIELDS, jobBody, lookupBody } from '../../src/requests/enrichment.js';
 import { Enrichment } from '../../src/resources/enrichment.js';
@@ -72,7 +73,7 @@ describe('enrichment', () => {
     await expect(new Enrichment(slow.transport).wait(JOB.job_id)).rejects.toBeInstanceOf(WaitTimeoutError);
     expect(slow.clock.sleeps.slice(0, 4)).toEqual([2000, 3000, 4500, 6750]);
     expect(Math.max(...slow.clock.sleeps)).toBe(30_000);
-    expect(slow.clock.sleeps.reduce((sum, ms) => sum + ms, 0)).toBeLessThanOrEqual(1_800_000);
+    expect(slow.clock.sleeps.reduce((sum, ms) => sum + ms, 0)).toBeLessThanOrEqual(DEFAULTS.enrichmentWait.deadlineMs);
   });
 
   it('E3: rows page by cursor, and an expired page says so', async () => {

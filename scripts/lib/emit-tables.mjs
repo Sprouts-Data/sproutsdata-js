@@ -94,6 +94,7 @@ export function renderDefaults(spec) {
     '  readonly runWait: WaitDefaults;',
     '  readonly exportWait: WaitDefaults;',
     '  readonly enrichmentWait: WaitDefaults;',
+    '  readonly toolsRunWait: WaitDefaults;',
     '}',
     '',
     'export const DEFAULTS: Defaults = {',
@@ -115,6 +116,7 @@ export function renderDefaults(spec) {
     `  runWait: ${wait(spec.run_wait)},`,
     `  exportWait: ${wait(spec.export_wait)},`,
     `  enrichmentWait: ${wait(spec.enrichment_wait)},`,
+    `  toolsRunWait: ${wait(spec.tools_run_wait)},`,
     '};',
     '',
   ].join('\n');

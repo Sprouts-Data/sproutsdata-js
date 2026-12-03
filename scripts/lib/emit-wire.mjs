@@ -173,6 +173,8 @@ export function renderRequestShapes(ir) {
     '  readonly maxLength?: number;',
     '  readonly minimum?: number;',
     '  readonly maximum?: number;',
+    '  /** What a string must match, as the server checks it. */',
+    '  readonly pattern?: RegExp;',
     '}',
     '',
     '/** A request type: its fields (no others are taken) and the ones it requires. */',
@@ -206,8 +208,9 @@ function renderRequestField(owner, field, ir) {
   const values = closedValues(field.type, ir);
   if (values !== undefined) parts.push(`values: ${JSON.stringify(values)}`);
   for (const [key, value] of Object.entries(field.constraints ?? {})) {
-    if (LIMITS[key] === undefined) throw new Error(`${owner}.${field.name}: no check for the ${key} constraint`);
-    parts.push(`${LIMITS[key]}: ${JSON.stringify(value)}`);
+    if (key === 'pattern') parts.push(`pattern: new RegExp(${JSON.stringify(value)}, 'u')`);
+    else if (LIMITS[key] === undefined) throw new Error(`${owner}.${field.name}: no check for the ${key} constraint`);
+    else parts.push(`${LIMITS[key]}: ${JSON.stringify(value)}`);
   }
   return `{ ${parts.join(', ')} }`;
 }

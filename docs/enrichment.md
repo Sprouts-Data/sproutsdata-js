@@ -67,7 +67,8 @@ another process; a key sent again with another body throws `ConflictError`.
 `lookup` sends one too, so a repeat answers the first again and is charged once.
 
 `wait` polls with a growing interval (2 seconds, half again longer each time,
-up to 30) for up to 30 minutes, and returns a failed or cancelled job rather
+up to 30) for up to 6 hours 30 minutes (the API stops a job at 6 hours), and returns a
+failed or cancelled job rather
 than throwing. It throws `WaitTimeoutError`, with the last state on `last`,
 when the job has not ended in time; the job goes on server-side.
 

@@ -4384,6 +4384,213 @@ export interface TextFilter {
   readonly include?: readonly string[];
 }
 
+export interface ToolCategory {
+  readonly name: string;
+  readonly slug: string;
+  readonly tool_count: number;
+}
+
+export interface ToolCategoryList {
+  readonly items: readonly ToolCategory[];
+}
+
+export interface ToolDetail {
+  readonly alternatives: readonly string[];
+  readonly available: boolean;
+  readonly category: string;
+  readonly description: string;
+  readonly example_output: Readonly<Record<string, unknown>> | null;
+  readonly group: string;
+  readonly id: string;
+  readonly input_schema: Readonly<Record<string, unknown>>;
+  readonly latency: ToolLatency;
+  readonly mode: "sync" | "async" | (string & {});
+  readonly name: string;
+  readonly output_schema: Readonly<Record<string, unknown>> | null;
+  readonly personal_data: boolean;
+  readonly price: ToolPrice;
+  readonly status: "enabled" | "hidden" | "retired" | "paused" | (string & {});
+  readonly summary: string;
+  readonly tags: readonly string[];
+  readonly units: ToolUnits;
+}
+
+export interface ToolGroupDetail {
+  readonly category: string;
+  readonly logo: string | null;
+  readonly min_credits: number;
+  readonly name: string;
+  readonly slug: string;
+  readonly summary: string;
+  readonly tool_count: number;
+  readonly tools: readonly ToolSummary[];
+}
+
+export interface ToolGroupList {
+  readonly count: number;
+  readonly items: readonly ToolGroupSummary[];
+}
+
+export interface ToolGroupSummary {
+  readonly category: string;
+  readonly logo: string | null;
+  readonly min_credits: number;
+  readonly name: string;
+  readonly slug: string;
+  readonly summary: string;
+  readonly tool_count: number;
+}
+
+export interface ToolLatency {
+  readonly max_seconds: number;
+  readonly typical_seconds: number;
+}
+
+export interface ToolList {
+  readonly count: number;
+  readonly items: readonly ToolSummary[];
+  readonly total: number;
+}
+
+/**
+ * What a run of the tool costs, as the API charges it. `per_10_records`:
+ * `credits` for each 10 records a run returns (10 records are one block, 11 are
+ * two). `per_call`: a tool that answers with one record costs `credits` a call.
+ * `max_credits` is a run of the most records the tool can return. A tool with
+ * no price (`charged: false`, `credits: 0`) cannot run. New bases may be added.
+ */
+export interface ToolPrice {
+  readonly basis: string;
+  readonly charged: boolean;
+  readonly credits: number;
+  readonly max_credits: number;
+  readonly record_block: number;
+}
+
+/**
+ * What one input would cost, before it runs; free. `max_credits` is what a run
+ * of it holds (the records it can return, priced per 10) and the most it can be
+ * charged. `available: false`: the tool cannot run.
+ */
+export interface ToolQuote {
+  readonly available: boolean;
+  readonly max_credits: number;
+  readonly price: ToolPrice;
+  readonly tool: string;
+}
+
+export interface ToolQuoteRequest {
+  readonly input?: Readonly<Record<string, unknown>>;
+}
+
+/**
+ * What the run cost. Until the run is settled (read once it has ended)
+ * `credits_charged` is 0 and `price_credits` null; then both are the charge.
+ * Only a `succeeded` run is charged.
+ */
+export interface ToolRunCost {
+  readonly credits_charged: number;
+  readonly price_credits: number | null;
+}
+
+export interface ToolRunError {
+  readonly code: string;
+  readonly message: string;
+}
+
+export interface ToolRunEvent {
+  readonly at: string;
+  readonly status: "queued" | "running" | "succeeded" | "no_match" | "rejected" | "failed" | "unresolved" | "cancelled" | "expired" | (string & {});
+  readonly type: "queued" | "starting" | "running" | "retry_scheduled" | "waiting" | "cancel_requested" | "finished" | (string & {});
+}
+
+export interface ToolRunEventList {
+  readonly items: readonly ToolRunEvent[];
+  readonly run_id: string;
+}
+
+export interface ToolRunList {
+  readonly items: readonly ToolRunResult[];
+  readonly next_cursor: string | null;
+}
+
+export interface ToolRunRequest {
+  readonly input?: Readonly<Record<string, unknown>>;
+  readonly tool: string;
+  readonly wait_seconds?: number | null;
+}
+
+export interface ToolRunResult {
+  readonly billable_units: number | null;
+  readonly completed_at: string | null;
+  readonly cost: ToolRunCost;
+  readonly created_at: string;
+  readonly deadline_at: string;
+  readonly error: ToolRunError | null;
+  readonly estimated_start_seconds: number | null;
+  readonly input: Readonly<Record<string, unknown>> | null;
+  readonly latency_ms: number | null;
+  readonly output: unknown;
+  readonly payload_deleted: boolean;
+  readonly payload_expires_at: string | null;
+  readonly queue_position: number | null;
+  readonly queue_reason: "capacity" | "paused" | (string & {}) | null;
+  readonly replayed: boolean;
+  readonly run_id: string;
+  readonly status: "queued" | "running" | "succeeded" | "no_match" | "rejected" | "failed" | "unresolved" | "cancelled" | "expired" | (string & {});
+  readonly synthetic: boolean;
+  readonly tool: string;
+  readonly units: number;
+  readonly units_bound: number | null;
+}
+
+export interface ToolSummary {
+  readonly available: boolean;
+  readonly category: string;
+  readonly group: string;
+  readonly id: string;
+  readonly latency: ToolLatency;
+  readonly name: string;
+  readonly personal_data: boolean;
+  readonly price: ToolPrice;
+  readonly summary: string;
+  readonly tags: readonly string[];
+  readonly units: ToolUnits;
+}
+
+/**
+ * How many billable units one run of this tool can return.
+ */
+export interface ToolUnits {
+  readonly arg: string | null;
+  readonly default: number;
+  readonly max: number;
+}
+
+/**
+ * Deprecated: runs and credit figures per tool and UTC day from the Tools
+ * service's own records, not what was charged. Tools usage is read at
+ * `/v1/usage/*` (`action` `dsp.tools.run`).
+ */
+export interface ToolUsage {
+  readonly credits_charged: number;
+  readonly days: readonly ToolUsageDay[];
+  readonly price_credits: number;
+  readonly runs: number;
+  readonly since: string;
+  readonly succeeded: number;
+  readonly until: string;
+}
+
+export interface ToolUsageDay {
+  readonly credits_charged: number;
+  readonly day: string;
+  readonly price_credits: number;
+  readonly runs: number;
+  readonly succeeded: number;
+  readonly tool: string;
+}
+
 export interface TransactionOut {
   readonly action: string | null;
   readonly balance_after: number;

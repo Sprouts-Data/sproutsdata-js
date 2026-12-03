@@ -65,6 +65,7 @@ else its LinkedIn page; a person by their LinkedIn URL; a document by its
 | `orgChart.*` | A company's people counted by department, seniority and place, and the people one count holds. [Org charts](docs/org-chart.md) |
 | `enrichment.*` | Emails and phones for people, domains, phones and LinkedIn pages for companies: a lookup in the call, or a job. [Enrichment](docs/enrichment.md) |
 | `runs.*` | Agents: start an agent run, follow it, read it. [Agent runs](docs/runs.md) |
+| `tools.*` | Ready-made data tools run by id: the catalog and quotes, free; a run is charged only if it succeeds, and a start is never paid twice. [The Tools API](docs/tools-api.md) |
 | `lists.*`, `searchExport`, `exports.*` | Saved lists, and CSV export as a file or a job; whole records are paid for once. [Saved lists](docs/lists.md) |
 | `credits.*`, `history.*` | The balance, the ledger, the call history and daily totals; free. [Credits and usage](docs/usage.md) |
 | `feedback.*` | Reports and votes on answers; free. [Feedback](docs/feedback.md) |
@@ -118,7 +119,7 @@ Redirects are never followed. See [Errors and retries](docs/errors.md).
 ## Configuration
 
 `apiKey` / `SPROUTS_API_KEY`, `baseUrl` / `SPROUTS_BASE_URL` (default
-`https://api.sproutsdata.ai`, `https://` only), `timeoutMs` (default 60
+`https://api.sproutsdata.ai`, `https://` only), `timeoutMs` (default 120
 seconds), `maxRetries`, `defaultHeaders`, `fetch` and `onResponse`. See
 [Authentication](docs/authentication.md#configuration).
 

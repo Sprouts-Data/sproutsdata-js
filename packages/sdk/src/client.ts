@@ -17,6 +17,7 @@ import { Lists } from './resources/lists.js';
 import { OrgChart } from './resources/org-chart.js';
 import { Relationships } from './resources/relationships.js';
 import { Runs } from './resources/runs.js';
+import { Tools } from './resources/tools.js';
 import { Search } from './resources/search.js';
 import { Vocabulary } from './resources/vocabulary.js';
 
@@ -47,6 +48,7 @@ export class SproutsData {
   readonly #transport: Transport;
   #entities: Entities | undefined;
   #runs: Runs | undefined;
+  #tools: Tools | undefined;
   #relationships: Relationships | undefined;
   #orgChart: OrgChart | undefined;
   #enrichment: Enrichment | undefined;
@@ -94,6 +96,11 @@ export class SproutsData {
   /** Agents: start, follow and read agent runs. */
   get runs(): Runs {
     return (this.#runs ??= new Runs(this.#transport));
+  }
+
+  /** Tools: the catalog of data tools, quotes, and their runs. */
+  get tools(): Tools {
+    return (this.#tools ??= new Tools(this.#transport));
   }
 
   /** People connected across companies and institutions. */

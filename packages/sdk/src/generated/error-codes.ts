@@ -8,6 +8,7 @@ export type ErrorCode =
   | "auth.browser_key"
   | "auth.insufficient_scope"
   | "auth.invalid_key"
+  | "auth.tenant_not_allowed"
   | "auth.unauthorized"
   | "auth.unavailable"
   | "auth.workspace_required"
@@ -52,6 +53,23 @@ export type ErrorCode =
   | "service.overloaded"
   | "service.unavailable"
   | "similar.anchor_not_found"
+  | "tools.busy"
+  | "tools.group_not_found"
+  | "tools.idempotency_conflict"
+  | "tools.idempotency_key_reused"
+  | "tools.impersonation_not_allowed"
+  | "tools.input_invalid"
+  | "tools.not_priced"
+  | "tools.run_finished"
+  | "tools.run_in_flight"
+  | "tools.run_not_found"
+  | "tools.run_unresolved"
+  | "tools.spend_cap_exceeded"
+  | "tools.test_key_not_supported"
+  | "tools.too_many_runs"
+  | "tools.tool_disabled"
+  | "tools.tool_not_found"
+  | "tools.units_mismatch"
   | "upstream.timeout"
   | "upstream.unavailable";
 
@@ -118,6 +136,11 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * revoked or rotated stops working within seconds.
    */
   "auth.invalid_key": { status: 401, concept: "authentication" },
+  /**
+   * The workspace is not admitted to the Tools API. Contact support to have it
+   * enabled.
+   */
+  "auth.tenant_not_allowed": { status: 403, concept: "permission_denied" },
   /**
    * No credential, a bearer token that does not verify, or a key sent together
    * with a bearer token. An API key that was sent but is not valid answers
@@ -372,6 +395,89 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * first.
    */
   "similar.anchor_not_found": { status: 422, concept: "invalid_request" },
+  /**
+   * The Tools service is busy. Sent with Retry-After (5 to 300 seconds); a run
+   * start is retried with its key, so it starts once.
+   */
+  "tools.busy": { status: 429, concept: "rate_limit" },
+  /**
+   * No tool group with that slug.
+   */
+  "tools.group_not_found": { status: 404, concept: "not_found" },
+  /**
+   * The `Idempotency-Key` already started a run of this tool today with a
+   * different input. Nothing was started; send the new input under a new key.
+   */
+  "tools.idempotency_conflict": { status: 409, concept: "conflict" },
+  /**
+   * The `Idempotency-Key` was used today for a run of another tool, by another
+   * credential, or by a start that was refused. Send the start under a new key.
+   */
+  "tools.idempotency_key_reused": { status: 409, concept: "conflict" },
+  /**
+   * Sprouts staff viewing as a customer may read Tools runs but not start or
+   * delete them. An API key never receives it.
+   */
+  "tools.impersonation_not_allowed": { status: 403, concept: "permission_denied" },
+  /**
+   * The input does not match the tool's input schema (`input_schema` in its
+   * detail). `extra.errors` lists each problem as `{arg, message}`. Nothing ran
+   * and nothing was charged.
+   */
+  "tools.input_invalid": { status: 422, concept: "invalid_request" },
+  /**
+   * The tool has no price, so it cannot run (its catalog entry reads
+   * `available: false`). Nothing was held. Never retried: a repeat cannot help
+   * until the tool is priced.
+   */
+  "tools.not_priced": { status: 503, concept: "feature_not_available" },
+  /**
+   * A cancel of a run that has already ended; read the run instead.
+   */
+  "tools.run_finished": { status: 409, concept: "conflict" },
+  /**
+   * The run is still queued or running, so its data cannot be deleted yet:
+   * cancel it first.
+   */
+  "tools.run_in_flight": { status: 409, concept: "conflict" },
+  /**
+   * No run with that id visible to this credential.
+   */
+  "tools.run_not_found": { status: 404, concept: "not_found" },
+  /**
+   * The run's outcome is being reviewed, so its data cannot be deleted. It is
+   * never charged.
+   */
+  "tools.run_unresolved": { status: 409, concept: "conflict" },
+  /**
+   * The workspace reached its daily Tools spend cap. Its Retry-After is the
+   * next UTC midnight, so it is raised at once.
+   */
+  "tools.spend_cap_exceeded": { status: 429, concept: "rate_limit" },
+  /**
+   * A test key cannot run tools. Every key is live now, so the API does not
+   * send it; kept for older keys.
+   */
+  "tools.test_key_not_supported": { status: 403, concept: "permission_denied" },
+  /**
+   * The workspace already has as many Tools runs going as it may. Never
+   * retried: a run takes time, so follow or cancel one, then start again.
+   */
+  "tools.too_many_runs": { status: 429, concept: "concurrency_limit" },
+  /**
+   * The tool cannot run: retired (410; its detail names alternatives), or
+   * paused or switched off (503, with a long Retry-After). Never retried.
+   */
+  "tools.tool_disabled": { status: 410, concept: "feature_not_available" },
+  /**
+   * No tool with that id (`<area>/<name>`) in the catalog.
+   */
+  "tools.tool_not_found": { status: 404, concept: "not_found" },
+  /**
+   * The run was bound to more records than the API held credits for, so it was
+   * cancelled and nothing was charged. Never retried.
+   */
+  "tools.units_mismatch": { status: 503, concept: "service_unavailable" },
   /**
    * The work did not finish within the request's time budget. It may have run
    * part of the way: a keyed call is retried with its key, which the server

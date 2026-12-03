@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { DEFAULTS } from '../../src/generated/defaults.js';
 import { ClientValidationError, FeatureNotAvailableError, UpstreamTimeoutError, WaitTimeoutError } from '../../src/core/errors.js';
 import { Runs } from '../../src/resources/runs.js';
 import { EFFORT_NAMES } from '../../src/requests/effort.js';
@@ -126,8 +127,8 @@ describe('runs', () => {
     await expect(new Runs(slow.transport).wait('run-perf')).rejects.toBeInstanceOf(WaitTimeoutError);
     expect(slow.clock.sleeps.slice(0, 5)).toEqual([3000, 4500, 6750, 10_125, 15_000]);
     expect(Math.max(...slow.clock.sleeps)).toBe(15_000);
-    expect(now).toBeGreaterThan(885_000);
-    expect(now).toBeLessThanOrEqual(900_000);
+    expect(now).toBeGreaterThan(DEFAULTS.runWait.deadlineMs - 15_000);
+    expect(now).toBeLessThanOrEqual(DEFAULTS.runWait.deadlineMs);
   });
 
   it('U5: events resume with Last-Event-ID and end when the stream closes', async () => {
