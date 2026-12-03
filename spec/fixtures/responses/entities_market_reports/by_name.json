@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.465285Z",
+        "as_of": "2026-12-01T19:19:41.598025Z",
         "domain": null,
         "quote": null,
         "source_corpus": "market_reports",
@@ -14,12 +14,12 @@
     "degradation": [],
     "has_more": false,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.465285Z",
+      "as_of": "2026-12-01T19:19:41.598025Z",
       "credential": "api_key",
-      "credits_balance": 986.93,
+      "credits_balance": 984.93,
       "credits_charged": 1.0,
       "environment": "live",
-      "request_id": "107d295652a24748b24b4123ee07e236"
+      "request_id": "96dc033cc1cc410687848570570d8cfd"
     },
     "next_cursor": null,
     "resolved_search": null,
@@ -27,7 +27,9 @@
       {
         "category": "market_report",
         "found": true,
+        "has_more": false,
         "id": "Robotics market",
+        "matched_by": "name",
         "matches": [
           {
             "authors": [
@@ -54,13 +56,17 @@
               "fast charging",
               "solid state"
             ],
+            "matched_by": "name",
             "published_date": "2025-06-14",
             "publisher": "Example Publishing Group",
+            "query": "Robotics market",
             "summary": "Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. Describes a sulfide electrolyte with a protective interlayer that keeps the lithium anode stable over a thousand cycles at high current density. ",
             "title": "Solid-state electrolyte interfaces for fast-charging cells, part 0",
             "url": "https://example.org/market_report/0"
           }
-        ]
+        ],
+        "query": "Robotics market",
+        "total": 1
       }
     ],
     "suggestion": null,
@@ -71,8 +77,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "107d295652a24748b24b4123ee07e236"
+    "ratelimit-reset": "19",
+    "x-request-id": "96dc033cc1cc410687848570570d8cfd"
   },
   "operation": "entities_market_reports",
   "request": {

@@ -4,8 +4,8 @@
     "content-type": "text/event-stream; charset=utf-8",
     "ratelimit-limit": "600",
     "ratelimit-remaining": "599",
-    "ratelimit-reset": "39",
-    "x-request-id": "cbcc303a1f6343408358696aaef57e1a"
+    "ratelimit-reset": "19",
+    "x-request-id": "00e4c9c2d78641d5856985f851ce2107"
   },
   "operation": "runs_events",
   "request": {

@@ -41,8 +41,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "c160cae63e3d49ee84713fcd96fd0c1a"
+    "ratelimit-reset": "19",
+    "x-request-id": "747dfb21cd214dc28ff7dcb6f2458f98"
   },
   "operation": "org_chart_taxonomy",
   "request": {

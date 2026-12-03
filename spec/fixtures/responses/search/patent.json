@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.214686Z",
+        "as_of": "2026-12-01T19:19:41.352024Z",
         "domain": null,
         "quote": null,
         "source_corpus": "patents",
@@ -13,14 +13,14 @@
     "degradation": [],
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.214686Z",
+      "as_of": "2026-12-01T19:19:41.352024Z",
       "credential": "api_key",
       "credits_balance": 998.215,
       "credits_charged": 0.595,
       "environment": "live",
-      "request_id": "8bb55db034444b1c85dc5d4518add56d"
+      "request_id": "e54a2bde14b04dd9974536538cdf6f4c"
     },
-    "next_cursor": "cursor-6d0f948ba9f16fabc140e3a4",
+    "next_cursor": "cursor-86fd4dbf7ae55173efdb09d9",
     "resolved_search": {
       "anchor_matches": [],
       "category": "patent",
@@ -71,6 +71,11 @@
           "fast charging",
           "solid state"
         ],
+        "lookup_ref": {
+          "by": "id",
+          "id": "d1_KB__hepWUqbGXIC9ilsg6uUr1gaS8efqMUwrjB7fnxZ1oQiXYLuS0Py1KXkWwQT6Z9S3Cg",
+          "route": "/v1/entities/patents"
+        },
         "match_score": null,
         "matched_filters": null,
         "published_date": "2025-06-14",
@@ -107,6 +112,11 @@
           "fast charging",
           "solid state"
         ],
+        "lookup_ref": {
+          "by": "id",
+          "id": "d1_ffI-iUzOTjuOLpnRt-wRFHQEgCwO835nfEUlkDPRxbQxeDZFSfYGsMHn9qCDo1Xfx7OZgw",
+          "route": "/v1/entities/patents"
+        },
         "match_score": null,
         "matched_filters": null,
         "published_date": "2025-06-14",
@@ -127,8 +137,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1997",
-    "ratelimit-reset": "39",
-    "x-request-id": "8bb55db034444b1c85dc5d4518add56d"
+    "ratelimit-reset": "19",
+    "x-request-id": "e54a2bde14b04dd9974536538cdf6f4c"
   },
   "operation": "search",
   "request": {

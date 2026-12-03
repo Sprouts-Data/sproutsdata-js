@@ -10,6 +10,41 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-02 — a name lookup shows every candidate, in pages
+
+- **openapi.json**: a company or person looked up by name answers every candidate, up to
+  10 a value; one record named exactly as asked is the answer on its own. Each result
+  (`EntityHit`) carries `query` (the value as sent), `matched_by` (`id`, `domain`,
+  `li_url` or `name`), `total` (records the value matches in all) and `has_more` (more
+  match than are shown: narrow the value). Each record carries the same `query` and
+  `matched_by`, and `match`: `exact`, `contains` (the name holds the words) or `fuzzy` (a
+  typo match, only when nothing else matched). A person's value may be
+  `{"name", "company"}` (`PersonName`): the employer by domain, LinkedIn company page or
+  name, with `by` `name` or `auto`. Every lookup body takes `cursor`: a lookup answers 50
+  records a page, never splitting a value, with `has_more` and `next_cursor`; the
+  envelope's `total` is the number of values. A value is billed once, however many records
+  it shows. Company and person search take `funding_rounds` (`FundingRoundsFilter`).
+- **schema-names.json** (version 4): `FundingRound` (a round in `funding_rounds`) is
+  generated as `FundingRoundCondition`.
+- **routes.json**: `GET /v1/credits/purchases/{purchase_id}/document` (an invoice or
+  receipt) is not wrapped: purchases are dashboard-only. The nine `/v1/entities/*` routes
+  page by `cursor` in the body (`items`: `results`).
+- **fixtures**: re-recorded; `entities_companies/by_name` and
+  `entities_persons/by_name_with_employer` are new.
+- **tools/sprouts_entity_lookup.json**: a name shows every candidate, each with its
+  `match` (prefer `exact`, confirm `fuzzy`); a person's employer goes in `employers`,
+  one per id; `cursor` reads the next page; billed once per value found. `companies` is
+  a refused argument naming `employers`.
+- **tools/shaping.json** (version 7): `matches_max` is 10. A lookup result is `query`,
+  `matched_by`, `found`, `total`, `has_more` and `matches` (each keeping its `match`);
+  `ambiguous` is gone. The answer carries `total`, `has_more` and `next_cursor`.
+- **tools/messages.json** (version 8): rules `employers_person_only`,
+  `employers_need_name`, `employers_misaligned`; caveats `fuzzy_matches`,
+  `more_candidates_person`, `more_candidates_company`, `more_candidates`.
+- **tools/fixtures**: `lookup_ambiguous_name` is `lookup_name_candidates`; new
+  `lookup_name_more_candidates`, `lookup_person_employers`, `lookup_fuzzy_suggestion`,
+  `lookup_next_page`, `invalid_employers_misaligned`, `invalid_employers_not_person`.
+
 ## 2026-12-02 — the search tool defaults to `auto`
 
 - **tools/sprouts_search.json**: `mode` defaults to `auto` (was `fast`), as the API does, so

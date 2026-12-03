@@ -11,7 +11,7 @@ import { Toolset, type ToolResult } from '../../src/tools/index.js';
 import { arm, client, setting, STACK } from './stack.js';
 
 const rows = (result: ToolResult): readonly Record<string, unknown>[] => {
-  if (!('total' in result)) throw new Error(`expected a page, got ${JSON.stringify(result)}`);
+  if (!('interpreted_as' in result)) throw new Error(`expected a page, got ${JSON.stringify(result)}`);
   return result.results;
 };
 

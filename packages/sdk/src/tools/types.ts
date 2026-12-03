@@ -197,19 +197,32 @@ export interface SearchToolResult {
   readonly request_id: string;
 }
 
-/** One id of a `sprouts_entity_lookup` call, answered. */
+/** One value of a `sprouts_entity_lookup` call, answered. */
 export interface LookupToolHit {
-  readonly id: string;
+  /** The value as it was sent (a person's name without the employer sent with it). */
+  readonly query: string;
+  /** How the value was read: `id`, `domain`, `li_url` or `name`; `null` when nothing read it. */
+  readonly matched_by: string | null;
   readonly found: boolean;
-  /** Up to three records, then a `"… +N more"` marker when there were more. */
+  /** How many records the value matches in all. */
+  readonly total: number;
+  /** More records match than are shown: narrow the value. */
+  readonly has_more: boolean;
+  /**
+   * Up to ten records, each with how it matched (`match`: `exact`, `contains` or `fuzzy`), then a
+   * `"… +N more"` marker when there were more.
+   */
   readonly matches: readonly (Readonly<Record<string, unknown>> | string)[];
-  /** True when more than one record matched. */
-  readonly ambiguous: boolean;
 }
 
-/** A `sprouts_entity_lookup` result: every id answered, in order. */
+/** A `sprouts_entity_lookup` result: every value answered, in order, a page at a time. */
 export interface LookupToolResult {
   readonly results: readonly LookupToolHit[];
+  /** How many values the lookup sent. */
+  readonly total: number;
+  readonly has_more: boolean;
+  /** The next page's `cursor`, sent with the same arguments; `null` on the last page. */
+  readonly next_cursor: string | null;
   readonly caveats: readonly string[];
   readonly request_id: string;
 }

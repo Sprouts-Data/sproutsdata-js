@@ -1,8 +1,13 @@
 /**
- * Records by identifier: companies, people, and each document kind. Billed per record
- * returned. Every lookup answers one row per value sent, found values first (not in the order
- * sent): `entityHit(answer, value)` finds a value's row, `missingValues(answer)` lists the
- * values that matched nothing, and `recordsOf(hit)` reads a row's matches as typed records.
+ * Records by identifier: companies, people, and each document kind. Billed once per value
+ * found, however many records it shows. Every lookup answers one row per value sent, found
+ * values first (not in the order sent): `entityHit(answer, value)` finds a value's row,
+ * `missingValues(answer)` lists the values that matched nothing, and `recordsOf(hit)` reads a
+ * row's matches as typed records. A name can match several records: its row shows every
+ * candidate, up to 10, each with how it matched (`match`: `exact`, `contains`, or `fuzzy` for a
+ * typo match, a suggestion), and says how many match in all (`total`, `has_more`). A lookup
+ * answers 50 records a page, never splitting a value's: while `has_more`, call again with the
+ * same params and `cursor: answer.next_cursor`.
  */
 
 import type { RequestOptions } from '../core/transport.js';
@@ -18,14 +23,19 @@ export class Entities extends Resource {
   /**
    * Companies by domain, LinkedIn URL or name: up to 50 resolved by `by` (default `auto`, each
    * value classified), or up to 1,000 internal record ids with `by: 'id'` (`null` is the same). `fields` keeps only those
-   * fields of each record (and its `id`), applied by the SDK: the company lookup takes none.
+   * fields of each record (and its `id`, and how it matched), applied by the SDK: the company lookup takes none.
+   * `cursor` is the previous page's `next_cursor`, sent with the same params.
    */
   async companies(params: CompanyLookupParams, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     const answer = await this.json('entitiesCompanies', { body: companyBody('entities.companies', params) }, options);
     return project(answer, params.fields);
   }
 
-  /** People by LinkedIn URL or name (`by` defaults to `auto`), as `companies`. */
+  /**
+   * People by LinkedIn URL or name (`by` defaults to `auto`), as `companies`. A name may carry
+   * the person's employer, `{ name, company }` (a domain, LinkedIn company page or name), to tell
+   * namesakes apart; it needs `by` `name` or `auto`.
+   */
   async persons(params: PersonLookupParams, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     const answer = await this.json('entitiesPersons', { body: personBody('entities.persons', params) }, options);
     return project(answer, params.fields);
@@ -67,10 +77,13 @@ export class Entities extends Resource {
   }
 }
 
-/** `answer` with each match cut down to `fields` and its `id`. */
+/** What a record keeps whatever `fields` names: what it is, and the value that found it and how. */
+const ALWAYS = ['id', 'query', 'matched_by', 'match'] as const;
+
+/** `answer` with each match cut down to `fields` and `ALWAYS`. */
 function project(answer: W.EntitiesEnvelope, fields: Projected): W.EntitiesEnvelope {
   if (fields === undefined) return answer;
-  const keep = new Set([...fields, 'id']);
+  const keep = new Set<string>([...fields, ...ALWAYS]);
   const only = (match: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>> =>
     Object.fromEntries(Object.entries(match).filter(([name]) => keep.has(name)));
   return { ...answer, results: answer.results.map((hit) => ({ ...hit, matches: hit.matches.map(only) })) };

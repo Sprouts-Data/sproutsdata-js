@@ -34,13 +34,14 @@
       }
     ],
     "meta": {
-      "as_of": "2026-11-26T20:16:21.700087Z",
+      "as_of": "2026-12-01T19:19:41.733403Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "eb5ac3f427e74638870520bde291fe0a"
+      "request_id": "ef042b33ca4746b69f2ada228526a2dc"
     },
+    "progress": null,
     "run_id": "run-perf",
     "status": "completed",
     "stop_reason": "universe_exhausted",
@@ -50,8 +51,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "eb5ac3f427e74638870520bde291fe0a"
+    "ratelimit-reset": "19",
+    "x-request-id": "ef042b33ca4746b69f2ada228526a2dc"
   },
   "operation": "runs_cancel",
   "request": {

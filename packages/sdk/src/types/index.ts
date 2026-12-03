@@ -97,7 +97,7 @@ export interface CoverageParams {
 
 /** Fields to keep in each record, applied by the SDK (company and person lookups take none). */
 export interface ProjectionParams {
-  /** Only these fields of each record, and its `id`. */
+  /** Only these fields of each record, and its `id`, and how it matched. */
   readonly fields?: readonly string[];
 }
 

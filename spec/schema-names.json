@@ -1,6 +1,6 @@
 {
   "$comment": "SDK names for the openapi.json schemas whose generated names are not fit for public types: FastAPI qualifies a name with its module path when two models share it (dsp__features__...), and pydantic names a generic model's instantiation after its parameters (DocumentSort_PatentSortField_). Each SDK's generator uses the names below (through spec/models.json) and refuses to generate if any other name holds an underscore. Names too generic for a public type (`Job`, `LookupResult`, `Placement`) are given their feature's prefix too. Each new name says which feature the schema belongs to.",
-  "version": 3,
+  "version": 4,
   "renames": {
     "AutoTopup": "CreditAutoTopup",
     "AutoTopupIn": "CreditAutoTopupRequest",
@@ -14,6 +14,7 @@
     "DocumentSort_NewsSortField_": "NewsSort",
     "DocumentSort_PatentSortField_": "PatentSort",
     "DocumentSort_TrendSortField_": "TrendSort",
+    "FundingRound": "FundingRoundCondition",
     "Job": "EnrichmentJob",
     "JobCounts": "EnrichmentJobCounts",
     "JobHandle": "EnrichmentJobHandle",

@@ -3,33 +3,33 @@
     "field_tier": "unlocked",
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:22.750000Z",
+      "as_of": "2026-12-01T19:19:42.619261Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": 0.0,
       "environment": "live",
-      "request_id": "ba9be55064b1452495262fc5c952cbef"
+      "request_id": "fd592bebd4c44f1b8e3e1495879660bc"
     },
     "next_cursor": "cursor-96b00410609162c46f5fa282",
     "results": [
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-49.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 0",
+          "account_name": "Example Industrial Automation GmbH 49",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-0.de",
+          "domain": "example-49.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1200,
+          "employee_count": 1249,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -41,7 +41,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_ILpoywK9mJjZOx2_mpoIRntkfLjvUdSENzuQwg",
+          "id": "d1_Q1CTtSkUKHGvF7UND6hMJsYgHLI7mb5ke_jXfLk",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -59,7 +59,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-0",
+          "linkedin_url": "https://www.linkedin.com/company/example-49",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -72,7 +72,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000000,
+          "revenue": 250000049,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -87,28 +87,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-0.de"
+          "website": "https://example-49.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-48.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 1",
+          "account_name": "Example Industrial Automation GmbH 48",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-1.de",
+          "domain": "example-48.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1201,
+          "employee_count": 1248,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -120,7 +120,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_EPVgW5uWBVhcMCfHBfOE_qlSJMosQbMB1rsghg",
+          "id": "d1_V2jg5BkuLkYcwlY0xwHUREcmlkrcvQkXDTtp8PM",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -138,7 +138,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-1",
+          "linkedin_url": "https://www.linkedin.com/company/example-48",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -151,7 +151,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000001,
+          "revenue": 250000048,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -166,28 +166,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-1.de"
+          "website": "https://example-48.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-47.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 2",
+          "account_name": "Example Industrial Automation GmbH 47",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-2.de",
+          "domain": "example-47.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1202,
+          "employee_count": 1247,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -199,7 +199,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_xRx_W6hsDg8BmD6jreytBjoKdxOcg7hD8Iw1LA",
+          "id": "d1_bv1V-o-on-WncUMYSV24FaQiQhl3c7l0Z4a_4uc",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -217,7 +217,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-2",
+          "linkedin_url": "https://www.linkedin.com/company/example-47",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -230,7 +230,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000002,
+          "revenue": 250000047,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -245,28 +245,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-2.de"
+          "website": "https://example-47.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-46.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 3",
+          "account_name": "Example Industrial Automation GmbH 46",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-3.de",
+          "domain": "example-46.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1203,
+          "employee_count": 1246,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -278,7 +278,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_afrlmiiAK3m92VqvsCR_0VTSYguchFteNZPMKg",
+          "id": "d1_u8XH6NdzvnPIiMTj2lZaiPYV4U2MyHOlzdsdeOY",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -296,7 +296,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-3",
+          "linkedin_url": "https://www.linkedin.com/company/example-46",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -309,7 +309,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000003,
+          "revenue": 250000046,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -324,28 +324,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-3.de"
+          "website": "https://example-46.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-45.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 4",
+          "account_name": "Example Industrial Automation GmbH 45",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-4.de",
+          "domain": "example-45.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1204,
+          "employee_count": 1245,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -357,7 +357,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_CCLzlMS_T9YWycA7A-BdUuGmbrd2RgD_A5RNrQ",
+          "id": "d1_eqmzETj3tsF9IJmGqOP-4ztgseWnQTRSrQayE0w",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -375,7 +375,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-4",
+          "linkedin_url": "https://www.linkedin.com/company/example-45",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -388,7 +388,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000004,
+          "revenue": 250000045,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -403,28 +403,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-4.de"
+          "website": "https://example-45.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-44.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 5",
+          "account_name": "Example Industrial Automation GmbH 44",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-5.de",
+          "domain": "example-44.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1205,
+          "employee_count": 1244,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -436,7 +436,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_IgnYdE2uy-LOe2nRhy7zGmbt3X02y3t1Mxal-Q",
+          "id": "d1_ffq2AeWG1MMMlV-S-uiAll858uYGPadsZu8CKgE",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -454,7 +454,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-5",
+          "linkedin_url": "https://www.linkedin.com/company/example-44",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -467,7 +467,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000005,
+          "revenue": 250000044,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -482,28 +482,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-5.de"
+          "website": "https://example-44.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-43.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 6",
+          "account_name": "Example Industrial Automation GmbH 43",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-6.de",
+          "domain": "example-43.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1206,
+          "employee_count": 1243,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -515,7 +515,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_Sg1j5I_WSrDuMckdyt5fEkPWQ4GHyK8pglcdrQ",
+          "id": "d1_fBxtL_u-jmXYE8nzWPHQlBUwX70RxFBab2EIdg0",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -533,7 +533,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-6",
+          "linkedin_url": "https://www.linkedin.com/company/example-43",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -546,7 +546,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000006,
+          "revenue": 250000043,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -561,28 +561,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-6.de"
+          "website": "https://example-43.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-42.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 7",
+          "account_name": "Example Industrial Automation GmbH 42",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-7.de",
+          "domain": "example-42.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1207,
+          "employee_count": 1242,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -594,7 +594,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_V2yz5b9e1AZzF2zFBxYikCC7KkFpj3YIcf_kLA",
+          "id": "d1_461tG5ttCaWNbqlpXWIdkkJDX6Plkg8lU4wlpDI",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -612,7 +612,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-7",
+          "linkedin_url": "https://www.linkedin.com/company/example-42",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -625,7 +625,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000007,
+          "revenue": 250000042,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -640,28 +640,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-7.de"
+          "website": "https://example-42.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-41.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 8",
+          "account_name": "Example Industrial Automation GmbH 41",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-8.de",
+          "domain": "example-41.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1208,
+          "employee_count": 1241,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -673,7 +673,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_wEQTiVR6LuCLJ7hCs3rCrW4yvs9GJ-eO6v2QvQ",
+          "id": "d1_WJ8gRPRMaOmHFXUKQBAGxeBrCIqWbYu2Gub0xCc",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -691,7 +691,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-8",
+          "linkedin_url": "https://www.linkedin.com/company/example-41",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -704,7 +704,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000008,
+          "revenue": 250000041,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -719,28 +719,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-8.de"
+          "website": "https://example-41.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-40.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 9",
+          "account_name": "Example Industrial Automation GmbH 40",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-9.de",
+          "domain": "example-40.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1209,
+          "employee_count": 1240,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -752,7 +752,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_4zKn-XpX31EzEoLBHIRL_oJEL14xVTWbWrXGeg",
+          "id": "d1_HbOMej7NbMd822reZ54UsP5INHC9yL6BXrCCEzM",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -770,7 +770,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-9",
+          "linkedin_url": "https://www.linkedin.com/company/example-40",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -783,7 +783,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000009,
+          "revenue": 250000040,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -798,28 +798,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-9.de"
+          "website": "https://example-40.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-39.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 10",
+          "account_name": "Example Industrial Automation GmbH 39",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-10.de",
+          "domain": "example-39.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1210,
+          "employee_count": 1239,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -831,7 +831,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_b21d9tkLiuDT84AzYLANMbaV_PLeCmHFjDPkpYs",
+          "id": "d1_YBcUCRkgDV07u4sjaGKt7aPfYOw0TmN4hQ07pJQ",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -849,7 +849,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-10",
+          "linkedin_url": "https://www.linkedin.com/company/example-39",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -862,7 +862,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000010,
+          "revenue": 250000039,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -877,28 +877,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-10.de"
+          "website": "https://example-39.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-38.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 11",
+          "account_name": "Example Industrial Automation GmbH 38",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-11.de",
+          "domain": "example-38.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1211,
+          "employee_count": 1238,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -910,7 +910,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_vTUBXfSGxTtmgGxiRrnW0VCcf6W0SY9zmZSe4mg",
+          "id": "d1_mV5Y1TTgLhUfJdL2i8QHJJKJh2FEgBk9zS7rMTo",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -928,7 +928,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-11",
+          "linkedin_url": "https://www.linkedin.com/company/example-38",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -941,7 +941,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000011,
+          "revenue": 250000038,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -956,28 +956,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-11.de"
+          "website": "https://example-38.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-37.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 12",
+          "account_name": "Example Industrial Automation GmbH 37",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-12.de",
+          "domain": "example-37.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1212,
+          "employee_count": 1237,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -989,7 +989,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_tmG_YK8amg9GfVL1TQQELDe1ldUGY0c7vrKHY3w",
+          "id": "d1_16xLhg9-S7WPlAg4DUzuMSvVZl64S3Jl1ZQAdIQ",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1007,7 +1007,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-12",
+          "linkedin_url": "https://www.linkedin.com/company/example-37",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1020,7 +1020,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000012,
+          "revenue": 250000037,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1035,28 +1035,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-12.de"
+          "website": "https://example-37.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-36.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 13",
+          "account_name": "Example Industrial Automation GmbH 36",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-13.de",
+          "domain": "example-36.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1213,
+          "employee_count": 1236,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1068,7 +1068,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_i0LyUjuzTGbhcCqE_BvqARjZPUn5D27H64NJT4M",
+          "id": "d1_TOYx5auz2e6vom2fod_akIEL4snpoRDzoLed-88",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1086,7 +1086,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-13",
+          "linkedin_url": "https://www.linkedin.com/company/example-36",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1099,7 +1099,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000013,
+          "revenue": 250000036,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1114,28 +1114,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-13.de"
+          "website": "https://example-36.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-35.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 14",
+          "account_name": "Example Industrial Automation GmbH 35",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-14.de",
+          "domain": "example-35.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1214,
+          "employee_count": 1235,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1147,7 +1147,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_wacMfBK8ykylgBS5sqvgNATNqfmud3XKKEKs3Cs",
+          "id": "d1_WyaSctbmdCoUkc0cUo9DZ8fKUAyYCMpzyd_1OiU",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1165,7 +1165,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-14",
+          "linkedin_url": "https://www.linkedin.com/company/example-35",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1178,7 +1178,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000014,
+          "revenue": 250000035,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1193,28 +1193,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-14.de"
+          "website": "https://example-35.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-34.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 15",
+          "account_name": "Example Industrial Automation GmbH 34",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-15.de",
+          "domain": "example-34.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1215,
+          "employee_count": 1234,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1226,7 +1226,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_8lnV4-Asxkr6CilTmJFteygH8oQHFYFCrCiDDWI",
+          "id": "d1_tZRk2_-FowsCrGDMilxeQY9z_QHptQpLN2ZOXFA",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1244,7 +1244,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-15",
+          "linkedin_url": "https://www.linkedin.com/company/example-34",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1257,7 +1257,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000015,
+          "revenue": 250000034,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1272,28 +1272,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-15.de"
+          "website": "https://example-34.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-33.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 16",
+          "account_name": "Example Industrial Automation GmbH 33",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-16.de",
+          "domain": "example-33.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1216,
+          "employee_count": 1233,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1305,7 +1305,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_MhI2HVtT_wwgo4sGcMKGk0l5zyP0ULevPS5Mb2g",
+          "id": "d1_AueGeNXR-WXLhjPHYCwtbQ5kNLRFstK7geeTE24",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1323,7 +1323,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-16",
+          "linkedin_url": "https://www.linkedin.com/company/example-33",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1336,7 +1336,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000016,
+          "revenue": 250000033,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1351,28 +1351,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-16.de"
+          "website": "https://example-33.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-32.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 17",
+          "account_name": "Example Industrial Automation GmbH 32",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-17.de",
+          "domain": "example-32.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1217,
+          "employee_count": 1232,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1384,7 +1384,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_bkirar8VfCn7sa31Tet_pLI_3sKXoCoL1pULEtY",
+          "id": "d1_RY4d57BwX3q4z683DRyD45KrxG7NAWx4VzKJ2aE",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1402,7 +1402,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-17",
+          "linkedin_url": "https://www.linkedin.com/company/example-32",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1415,7 +1415,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000017,
+          "revenue": 250000032,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1430,28 +1430,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-17.de"
+          "website": "https://example-32.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-31.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 18",
+          "account_name": "Example Industrial Automation GmbH 31",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-18.de",
+          "domain": "example-31.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1218,
+          "employee_count": 1231,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1463,7 +1463,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_sAjP9Sts78lQhhoJwPfKHPaO5pFP3voDMZXfS5E",
+          "id": "d1_VBloQoK9WZs4YM0lVkWxdYUDhSGL9BySe7JWS7A",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1481,7 +1481,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-18",
+          "linkedin_url": "https://www.linkedin.com/company/example-31",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1494,7 +1494,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000018,
+          "revenue": 250000031,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1509,28 +1509,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-18.de"
+          "website": "https://example-31.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-30.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 19",
+          "account_name": "Example Industrial Automation GmbH 30",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-19.de",
+          "domain": "example-30.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1219,
+          "employee_count": 1230,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1542,7 +1542,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_n7IOQRmXEzj7xV2eS0d95iIQw-CPHfWxKYAgCfM",
+          "id": "d1_tzedB943P9V8AueeFboQcVMmRV7LWredYSrcwhs",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1560,7 +1560,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-19",
+          "linkedin_url": "https://www.linkedin.com/company/example-30",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1573,7 +1573,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000019,
+          "revenue": 250000030,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1588,28 +1588,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-19.de"
+          "website": "https://example-30.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-29.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 20",
+          "account_name": "Example Industrial Automation GmbH 29",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-20.de",
+          "domain": "example-29.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1220,
+          "employee_count": 1229,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1621,7 +1621,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_rEz94dbdcfk-fx9BOfJ3cXohBMJR7601zIOt49E",
+          "id": "d1_qDj4QOxzq3o4y9wpl1pYehZ08_Ww_AEE5J4zKDs",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1639,7 +1639,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-20",
+          "linkedin_url": "https://www.linkedin.com/company/example-29",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1652,7 +1652,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000020,
+          "revenue": 250000029,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1667,28 +1667,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-20.de"
+          "website": "https://example-29.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-28.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 21",
+          "account_name": "Example Industrial Automation GmbH 28",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-21.de",
+          "domain": "example-28.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1221,
+          "employee_count": 1228,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1700,7 +1700,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_C1AW4PbIdetNoNYrCdx_UUZjWdiF7EDqT7QVW4g",
+          "id": "d1_AUtiJAN3PJu_Yw3m6i8vAJATZoRqdYSTjokw10E",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1718,7 +1718,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-21",
+          "linkedin_url": "https://www.linkedin.com/company/example-28",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1731,7 +1731,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000021,
+          "revenue": 250000028,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1746,28 +1746,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-21.de"
+          "website": "https://example-28.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-27.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 22",
+          "account_name": "Example Industrial Automation GmbH 27",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-22.de",
+          "domain": "example-27.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1222,
+          "employee_count": 1227,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1779,7 +1779,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_CWc2DrXsXvi_wkTjoaVRrg7wmdDXDdy-WZwEGXM",
+          "id": "d1_tJTgLCTPHmtWkarRDyCK-K8yHvMYY1hV2o72cR0",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1797,7 +1797,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-22",
+          "linkedin_url": "https://www.linkedin.com/company/example-27",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1810,7 +1810,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000022,
+          "revenue": 250000027,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1825,28 +1825,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-22.de"
+          "website": "https://example-27.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-26.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 23",
+          "account_name": "Example Industrial Automation GmbH 26",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-23.de",
+          "domain": "example-26.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1223,
+          "employee_count": 1226,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1858,7 +1858,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_JhRNN0rMXe0z6SX7SZ1Yx7QavYOzPpovVR13Bn4",
+          "id": "d1_U4IGoSDknJgh-EcA71qm3qqJCI3Xqtn8Ruqy1DA",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1876,7 +1876,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-23",
+          "linkedin_url": "https://www.linkedin.com/company/example-26",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1889,7 +1889,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000023,
+          "revenue": 250000026,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1904,28 +1904,28 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-23.de"
+          "website": "https://example-26.de"
         },
         "unavailable_reason": null
       },
       {
-        "added_at": "2026-11-26T20:16:22.739499Z",
+        "added_at": "2026-12-01T19:19:42.565215Z",
         "added_by": "user:2",
         "available": true,
         "category": "company",
         "id": "example-25.de",
         "record": {
-          "account_name": "Example Industrial Automation GmbH 24",
+          "account_name": "Example Industrial Automation GmbH 25",
           "city": "Stuttgart",
           "country": "Germany",
           "description": "Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. Designs and builds automation systems, motion control and industrial robots for automotive, electronics and food production lines across Europe and Asia. ",
-          "domain": "example-24.de",
+          "domain": "example-25.de",
           "employee_by_department": {
             "Engineering": 410,
             "Operations": 300,
             "Sales": 120
           },
-          "employee_count": 1224,
+          "employee_count": 1225,
           "employee_range": "1001-5000",
           "founded_year": 1987,
           "funding_stage": "Private Equity",
@@ -1937,7 +1937,7 @@
             "USA"
           ],
           "hiring_count": 37,
-          "id": "d1_Oo7tqZyWW2nNA_wAa4pOQ4UFuGN67O7MRMDsnmg",
+          "id": "d1_wRM-rdhQP7ooft2zWeYF5tZJQrfAZ9scpwjiXhU",
           "industry": "Industrial Machinery & Equipment",
           "investors": [
             "Example Capital",
@@ -1955,7 +1955,7 @@
           "last_funding_amount": 40000000,
           "last_funding_date": "2024-05-14",
           "linkedin_followers": 48210,
-          "linkedin_url": "https://www.linkedin.com/company/example-24",
+          "linkedin_url": "https://www.linkedin.com/company/example-25",
           "listing_status": "private",
           "naics": [
             "333249"
@@ -1968,7 +1968,7 @@
           "phone": "+49 711 000000",
           "primary_industry": "Manufacturing",
           "region": "Europe",
-          "revenue": 250000024,
+          "revenue": 250000025,
           "revenue_range": "$100M-$500M",
           "sic": [
             "3569"
@@ -1983,19 +1983,19 @@
             "HubSpot"
           ],
           "total_funding": 85000000,
-          "website": "https://example-24.de"
+          "website": "https://example-25.de"
         },
         "unavailable_reason": null
       }
     ],
     "saved_list": {
       "category": "company",
-      "created_at": "2026-11-26T20:16:22.679948Z",
+      "created_at": "2026-12-01T19:19:42.528172Z",
       "created_by": "user:2",
-      "id": "8b226a26-943b-42f9-87ce-c242ececb798",
+      "id": "a0fd954f-5e24-401b-a62f-5bfd1ecbe361",
       "item_count": 50,
-      "name": "E2E prospects 850eb46f (renamed)",
-      "updated_at": "2026-11-26T20:16:22.763043Z"
+      "name": "E2E prospects f43fb62a (renamed)",
+      "updated_at": "2026-12-01T19:19:42.575160Z"
     },
     "total": 50
   },
@@ -2003,14 +2003,14 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "38",
-    "x-request-id": "ba9be55064b1452495262fc5c952cbef"
+    "ratelimit-reset": "18",
+    "x-request-id": "fd592bebd4c44f1b8e3e1495879660bc"
   },
   "operation": "lists_items",
   "request": {
     "body": null,
     "method": "GET",
-    "path": "/v1/lists/8b226a26-943b-42f9-87ce-c242ececb798/items",
+    "path": "/v1/lists/a0fd954f-5e24-401b-a62f-5bfd1ecbe361/items",
     "query": {}
   },
   "status": 200

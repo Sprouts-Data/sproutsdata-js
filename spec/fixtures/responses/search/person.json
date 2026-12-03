@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.202192Z",
+        "as_of": "2026-12-01T19:19:41.340525Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -13,14 +13,14 @@
     "degradation": [],
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.202192Z",
+      "as_of": "2026-12-01T19:19:41.340525Z",
       "credential": "api_key",
       "credits_balance": 998.81,
       "credits_charged": 0.595,
       "environment": "live",
-      "request_id": "eca37fe943a44193a8c0bcf67231dc27"
+      "request_id": "06093c345d9f412b996b23244af36142"
     },
-    "next_cursor": "cursor-1931b4490dca023b7845febb",
+    "next_cursor": "cursor-d23c46c56c58ee0882d98773",
     "resolved_search": {
       "anchor_matches": [],
       "category": "person",
@@ -75,6 +75,11 @@
         "last_name": "Example 0",
         "linkedin_connections": 500,
         "linkedin_url": "https://www.linkedin.com/in/alex-example-0",
+        "lookup_ref": {
+          "by": "li_url",
+          "id": "https://www.linkedin.com/in/alex-example-0",
+          "route": "/v1/entities/persons"
+        },
         "match_score": 1.0,
         "matched_filters": [
           "industry"
@@ -125,6 +130,11 @@
         "last_name": "Example 1",
         "linkedin_connections": 500,
         "linkedin_url": "https://www.linkedin.com/in/alex-example-1",
+        "lookup_ref": {
+          "by": "li_url",
+          "id": "https://www.linkedin.com/in/alex-example-1",
+          "route": "/v1/entities/persons"
+        },
         "match_score": 1.0,
         "matched_filters": [
           "industry"
@@ -155,8 +165,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1998",
-    "ratelimit-reset": "39",
-    "x-request-id": "eca37fe943a44193a8c0bcf67231dc27"
+    "ratelimit-reset": "19",
+    "x-request-id": "06093c345d9f412b996b23244af36142"
   },
   "operation": "search",
   "request": {

@@ -82,7 +82,10 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
    takes no `filters` (they are company and person filters:
    `documents_take_no_filters`) and no `partial_matches`
    (`partial_matches_entities_only`); a sort field may appear once; a lookup `by`
-   must be one the category accepts (`shaping.json` → `lookup_by`).
+   must be one the category accepts (`shaping.json` → `lookup_by`); a lookup's
+   `employers` is for `person` only (`employers_person_only`), with `by` `name` or
+   `auto` once defaulted (`employers_need_name`), and holds one entry per id
+   (`employers_misaligned`).
 5. **Baseline filters** merge into the model's per sub-key: a filter the model
    did not set is added whole; one it did set keeps its own keys, and takes the
    application's value for every key the application sets. Each key whose value
@@ -95,9 +98,11 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
    `weight`, and no `category` (companies are the only one). Lookup sends `ids`,
    and `by` when given or when the category has a default (`auto` for company and
    person, `id` for the four named document categories, whose server default
-   would read a record id as a name). `fields` is sent for document categories
-   and applied to the records returned for company and person, whose lookups
-   take none.
+   would read a record id as a name). An id with an employer (its `employers`
+   entry, trimmed, not empty) is sent as `{"name": id, "company": employer}`, the
+   others as they are. `fields` is sent for document categories and applied to the
+   records returned for company and person, whose lookups take none. `cursor` is
+   sent as given.
 
 ## Result shape
 
@@ -179,19 +184,33 @@ Lookup:
 
 ```json
 {
-  "results": [{"id": "stripe.com", "found": true, "matches": [{"…": "…"}], "ambiguous": false}],
+  "results": [{"query": "Mercury", "matched_by": "name", "found": true, "total": 4, "has_more": false, "matches": [{"…": "…", "match": "contains"}]}],
+  "total": 1,
+  "has_more": false,
+  "next_cursor": null,
   "caveats": [],
   "request_id": "…"
 }
 ```
 
-Every id is answered, found ones first. `matches` holds at most `matches_max` records,
-shaped like rows, plus a `more_marker` when there were more; `ambiguous` is true
-when more than one record matched. `found: true` with an empty `matches` is a
-record that resolved but did not come back (`record_unavailable`), never a miss.
-For a company or person lookup without `by` (so `auto`), misses that match
-`search_id_pattern` (a company row's sealed id or a person row's hash) add
-`search_ids_not_found`.
+Every value is answered, found ones first, by `query` (the value as sent: a person's
+name without its employer) with `matched_by` (`id`, `domain`, `li_url`, `name`, or
+`null` when the answer does not say), `found`, `total` (records the value matches in
+all) and `has_more` (more match than are shown). `matches` holds at most
+`matches_max` records, shaped like rows without the API's per-record `query` and
+`matched_by` (the result carries them once), each keeping its `match` (`exact`,
+`contains`, `fuzzy`) when the answer gives one, plus a `more_marker` when there were
+more. `total`, `has_more` and `next_cursor` are the answer's: values in the lookup,
+and whether a next page (the same request with `cursor`) holds more. `found: true`
+with an empty `matches` is a record that resolved but did not come back
+(`record_unavailable`), never a miss.
+
+Caveats, in this order after the degradations: for a company or person lookup
+without `by` (so `auto`), misses that match `search_id_pattern` (a company row's
+sealed id or a person row's hash) add `search_ids_not_found`; `record_unavailable`;
+`fuzzy_matches`, naming each value with a `fuzzy` record; and, naming each value with
+`has_more`, `more_candidates_person` for a person lookup, `more_candidates_company` for
+a company lookup, else `more_candidates`.
 
 ## Errors
 

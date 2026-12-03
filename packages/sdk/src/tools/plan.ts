@@ -26,7 +26,10 @@ export interface LookupPlan {
   readonly category: LookupCategory;
   readonly ids: readonly string[];
   readonly by: string | undefined;
+  /** A person's employer per id (`''` or blank for none); only on a person lookup by `name` or `auto`. */
+  readonly employers: readonly string[] | undefined;
   readonly fields: readonly string[] | undefined;
+  readonly cursor: string | undefined;
   readonly byWasSet: boolean;
 }
 
@@ -54,6 +57,8 @@ const DOCUMENTS: ReadonlySet<string> = new Set(SHAPING.document_categories);
 const ID_ONLY: ReadonlySet<string> = new Set(
   Object.entries(SHAPING.lookup_by).flatMap(([category, rule]) => (rule.accepts.length === 0 ? [category] : [])),
 );
+/** The `by` a person's employer is read under (the API's `PersonLookup`). */
+const NAMED_WITH_EMPLOYER: ReadonlySet<string> = new Set(['name', 'auto']);
 
 function sameJson(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
@@ -176,13 +181,28 @@ function byRefusal(category: string, by: string): string | undefined {
   return undefined;
 }
 
-/** A lookup call: `by` as the category takes it, `fields` for the client to apply. */
+/** Why `employers` cannot go with this lookup, if it cannot (the API's `PersonLookup`). */
+function employersRefusal(category: string, by: string, ids: readonly string[], employers: readonly string[]): string | undefined {
+  if (category !== 'person') return text('rules', 'employers_person_only', { category });
+  if (!NAMED_WITH_EMPLOYER.has(by)) return text('rules', 'employers_need_name', { by });
+  if (employers.length !== ids.length) return text('rules', 'employers_misaligned', { ids: ids.length, employers: employers.length });
+  return undefined;
+}
+
+/**
+ * A lookup call: `by` as the category takes it, a person's `employers` beside their names,
+ * `fields` for the client to apply, and `cursor` for the next page.
+ */
 export function planLookup(args: LookupArguments): Plan | ErrorResult {
-  const { category, by } = args;
+  const { category, by, employers } = args;
   if (by !== undefined) {
     const refusal = byRefusal(category, by);
     if (refusal !== undefined) return refused(refusal);
   }
   const resolved = ID_ONLY.has(category) ? undefined : (by ?? SHAPING.lookup_by[category]?.default ?? undefined);
-  return { tool: LOOKUP, category, ids: args.ids, by: resolved, fields: args.fields, byWasSet: by !== undefined };
+  if (employers !== undefined) {
+    const refusal = employersRefusal(category, resolved ?? '', args.ids, employers);
+    if (refusal !== undefined) return refused(refusal);
+  }
+  return { tool: LOOKUP, category, ids: args.ids, by: resolved, employers, fields: args.fields, cursor: args.cursor, byWasSet: by !== undefined };
 }

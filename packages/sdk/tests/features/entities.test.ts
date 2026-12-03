@@ -1,4 +1,4 @@
-/** Lookups by identifier (N1-N6): what is sent, what is applied locally, what is read. */
+/** Lookups by identifier (N1-N9): what is sent, what is applied locally, what is read. */
 
 import { readdirSync } from 'node:fs';
 
@@ -25,7 +25,8 @@ describe('entities', () => {
     assertValidRequest('entities_companies', r.body());
     const matches = answer.results.flatMap((hit) => hit.matches);
     expect(matches.length).toBeGreaterThan(0);
-    expect(matches.every((m) => Object.keys(m).every((k) => k === 'id' || k === 'account_name') && 'id' in m)).toBe(true);
+    const kept = new Set(['id', 'query', 'matched_by', 'match', 'account_name']);
+    expect(matches.every((m) => Object.keys(m).every((k) => kept.has(k)) && 'id' in m && 'query' in m && 'match' in m)).toBe(true);
   });
 
   it('N1: documents send fields as their schema takes them', async () => {
@@ -84,12 +85,64 @@ describe('entities', () => {
     const body = recordedBody<EntitiesEnvelope>('entities_companies', 'by_domain');
     const hit = body.results[0];
     if (hit === undefined) throw new Error('fixture has a row');
-    const r = rig([respond('entities_companies', 200, { ...body, results: [hit, { id: 'nope.de', category: 'company', found: false, matches: [] }], total: 2 })]);
+    const r = rig([respond('entities_companies', 200, { ...body, results: [hit, { id: 'nope.de', query: 'nope.de', category: 'company', found: false, matches: [] }], total: 2 })]);
     const answer = await new Entities(r.transport).companies({ ids: ['nope.de', hit.id], by: 'domain' });
     expect(answer.results.map((h) => h.id)).toEqual([hit.id, 'nope.de']);
     expect(entityHit(answer, 'nope.de')?.found).toBe(false);
     expect(entityHit(answer, 'absent.de')).toBeUndefined();
     expect(missingValues(answer)).toEqual(['nope.de']);
+  });
+
+  it('N7: a name answers every candidate and says how many match', async () => {
+    const r = rig([recorded('entities_companies', 'by_name')]);
+    const answer = await new Entities(r.transport).companies({ ids: ['Example Robotics'], by: 'name' });
+    const hit = answer.results[0];
+    if (hit === undefined) throw new Error('fixture has a row');
+    expect([hit.query, hit.matched_by]).toEqual(['Example Robotics', 'name']);
+    expect(hit.total).toBeGreaterThan(hit.matches.length);
+    expect(hit.matches.length).toBeGreaterThan(1);
+    expect(hit.has_more).toBe(true);
+    expect(new Set(hit.matches.map((m) => m['match']))).toEqual(new Set(['contains']));
+    expect(recordsOf(hit)).toHaveLength(hit.matches.length);
+  });
+
+  it('N8: a person name carries its employer', async () => {
+    const r = rig([recorded('entities_persons', 'by_name_with_employer')]);
+    const answer = await new Entities(r.transport).persons({ ids: [{ name: 'Alex Example', company: 'example-1.de' }], by: 'name' });
+    expect(r.body()).toEqual({ ids: [{ name: 'Alex Example', company: 'example-1.de' }], by: 'name' });
+    assertValidRequest('entities_persons', r.body());
+    expect(answer.results[0]?.matches.map((m) => m['match'])).toEqual(['exact']);
+  });
+
+  it.each(['li_url', 'id', null] as const)('N8: an employer needs a name lookup (by %s)', async (by) => {
+    const r = rig([]);
+    const persons = new Entities(r.transport).persons({ ids: [{ name: 'Alex Example', company: 'example-1.de' }], by });
+    await expect(persons).rejects.toThrow('entities.persons: `{name, company}` values need `by` `name` or `auto`');
+    expect(r.sent).toHaveLength(0);
+  });
+
+  it('N8: a value is checked as the server checks it', async () => {
+    const entities = new Entities(rig([]).transport);
+    await expect(entities.companies({ ids: [{ name: 'Acme' }] as never })).rejects.toThrow('entities.companies: ids[0]: must be a string');
+    await expect(entities.persons({ ids: ['Ada Example', { name: '' }] })).rejects.toThrow('entities.persons: ids[1].name: must be at least 1 characters');
+    await expect(entities.persons({ ids: [{ name: 'Ada', employer: 'x.com' } as never] })).rejects.toThrow('entities.persons: ids[0].employer: not a field this request takes');
+    await expect(entities.persons({ ids: [7] as never })).rejects.toThrow('entities.persons: ids[0]: must be a string');
+  });
+
+  it('N9: the next page is the same body with its cursor', async () => {
+    const r = rig([recorded('entities_companies', 'by_name'), recorded('entities_patents', 'by_id')]);
+    const entities = new Entities(r.transport);
+    await entities.companies({ ids: ['Example Robotics'], by: 'name', cursor: 'c2' });
+    await entities.patents({ ids: ['d1_x'], cursor: 'c3' });
+    expect([r.body(0), r.body(1)]).toEqual([{ ids: ['Example Robotics'], by: 'name', cursor: 'c2' }, { ids: ['d1_x'], cursor: 'c3' }]);
+    assertValidRequest('entities_companies', r.body(0));
+    assertValidRequest('entities_patents', r.body(1));
+  });
+
+  it('N9: no cursor is sent for the first page', async () => {
+    const r = rig([recorded('entities_persons', 'by_li_url')]);
+    await new Entities(r.transport).persons({ ids: ['https://www.linkedin.com/in/x'], by: 'li_url', cursor: null });
+    expect(r.body()).toEqual({ ids: ['https://www.linkedin.com/in/x'], by: 'li_url' });
   });
 
   it.each(LOOKUPS)('N5: %s/%s reads as typed records', (folder, file) => {

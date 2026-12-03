@@ -19,21 +19,33 @@
       "results": [
         {
           "id": "d1_WMtEHkBEb68NgK1p035wCzgfKhx5wvrlQAnqihg3",
+          "query": "d1_WMtEHkBEb68NgK1p035wCzgfKhx5wvrlQAnqihg3",
+          "matched_by": "name",
           "category": "company",
           "found": false,
-          "matches": []
+          "matches": [],
+          "total": 0,
+          "has_more": false
         },
         {
           "id": "9c41e2a07b3d5f18",
+          "query": "9c41e2a07b3d5f18",
+          "matched_by": "name",
           "category": "company",
           "found": false,
-          "matches": []
+          "matches": [],
+          "total": 0,
+          "has_more": false
         },
         {
           "id": "unheld-example.io",
+          "query": "unheld-example.io",
+          "matched_by": "domain",
           "category": "company",
           "found": false,
-          "matches": []
+          "matches": [],
+          "total": 0,
+          "has_more": false
         }
       ],
       "total": 3,
@@ -79,26 +91,35 @@
     "caveats": [
       "search_ids_not_found: d1_WMtEHkBEb68NgK1p035wCzgfKhx5wvrlQAnqihg3, 9c41e2a07b3d5f18 — these look like the id a search gives a company row (a sealed reference) or a person row (a hash), which no lookup resolves. Look the row up by its `lookup` value (a company's domain or LinkedIn page, a person's LinkedIn URL); this miss does not mean the record is not held."
     ],
+    "has_more": false,
+    "next_cursor": null,
     "request_id": "req_b85f1d2a60",
     "results": [
       {
-        "ambiguous": false,
         "found": false,
-        "id": "d1_WMtEHkBEb68NgK1p035wCzgfKhx5wvrlQAnqihg3",
-        "matches": []
+        "has_more": false,
+        "matched_by": "name",
+        "matches": [],
+        "query": "d1_WMtEHkBEb68NgK1p035wCzgfKhx5wvrlQAnqihg3",
+        "total": 0
       },
       {
-        "ambiguous": false,
         "found": false,
-        "id": "9c41e2a07b3d5f18",
-        "matches": []
+        "has_more": false,
+        "matched_by": "name",
+        "matches": [],
+        "query": "9c41e2a07b3d5f18",
+        "total": 0
       },
       {
-        "ambiguous": false,
         "found": false,
-        "id": "unheld-example.io",
-        "matches": []
+        "has_more": false,
+        "matched_by": "domain",
+        "matches": [],
+        "query": "unheld-example.io",
+        "total": 0
       }
-    ]
+    ],
+    "total": 3
   }
 }
