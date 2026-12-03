@@ -4726,6 +4726,21 @@
         "additionalProperties": false,
         "description": "One place, pinned to a level and optionally to an entity side.",
         "properties": {
+          "group": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Places sharing a group are one place stated together (\"Chicago, IL\": every level must hold); groups are alternatives. Left out on every place, included places at different levels are one group and places at one level are alternatives. `resolved_search.filters.geo` reports it where the search needed it, so it can be sent back as it came.",
+            "title": "Group"
+          },
           "level": {
             "$ref": "#/components/schemas/GeoLevel",
             "description": "Required: there is no place-name -> level resolver on the request path, so `berlin` is only a city because you said so."
@@ -12528,9 +12543,45 @@
             "title": "Id",
             "type": "string"
           },
+          "key_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The API key that made the call, when one did.",
+            "title": "Key Id"
+          },
           "kind": {
             "title": "Kind",
             "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `meta.request_id` of the call this charge is for, when it is one.",
+            "title": "Request Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The agent run this charge settles, when it is one.",
+            "title": "Run Id"
           },
           "source": {
             "anyOf": [
@@ -13647,7 +13698,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13753,7 +13804,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13845,7 +13896,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13867,7 +13918,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -13944,7 +13995,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13966,7 +14017,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -14062,7 +14113,7 @@
                 }
               }
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14084,7 +14135,7 @@
                 }
               }
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -14190,7 +14241,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14212,7 +14263,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "410": {
             "description": "The run's rows are no longer kept (`agents.results_expired`)."
@@ -14319,7 +14370,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14395,7 +14446,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14449,7 +14500,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14523,7 +14574,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "The workspace's wallet is frozen (`credits.wallet_frozen`)."
@@ -14623,7 +14674,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14741,7 +14792,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14831,7 +14882,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "The workspace's wallet is frozen (`credits.wallet_frozen`)."
@@ -14922,7 +14973,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14944,7 +14995,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -15011,7 +15062,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15033,7 +15084,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -15109,7 +15160,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15194,7 +15245,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15306,7 +15357,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15422,7 +15473,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "Not enough credits (`credits.insufficient`)."
@@ -15517,7 +15568,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15539,7 +15590,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -15616,7 +15667,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15638,7 +15689,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -15746,7 +15797,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15768,7 +15819,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "410": {
             "description": "The job's rows are no longer kept (`enrichment.results_expired`)."
@@ -15867,7 +15918,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "Not enough credits (`credits.insufficient`)."
@@ -15991,7 +16042,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16109,7 +16160,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16227,7 +16278,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16345,7 +16396,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16463,7 +16514,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16581,7 +16632,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16699,7 +16750,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16817,7 +16868,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16935,7 +16986,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17035,7 +17086,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17057,7 +17108,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17133,7 +17184,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17155,7 +17206,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17251,7 +17302,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17273,7 +17324,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17366,7 +17417,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17388,7 +17439,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17454,7 +17505,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17521,7 +17572,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17543,7 +17594,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17617,7 +17668,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17639,7 +17690,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17704,7 +17755,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17777,7 +17828,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17870,7 +17921,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17892,7 +17943,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17977,7 +18028,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17999,7 +18050,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -18115,7 +18166,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18137,7 +18188,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -18225,7 +18276,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18247,7 +18298,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -18353,7 +18404,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18375,7 +18426,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -18462,7 +18513,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18484,7 +18535,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -18591,7 +18642,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18603,6 +18654,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -18709,7 +18771,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18721,6 +18783,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -18827,7 +18900,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18839,6 +18912,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -18945,7 +19029,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18957,6 +19041,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -19053,7 +19148,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19170,7 +19265,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19288,7 +19383,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19406,7 +19501,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19524,7 +19619,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19642,7 +19737,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19760,7 +19855,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19867,7 +19962,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20000,7 +20095,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20159,7 +20254,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20266,7 +20361,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20364,7 +20459,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20523,7 +20618,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20545,7 +20640,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -20623,7 +20718,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20645,7 +20740,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -20747,7 +20842,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20769,7 +20864,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {

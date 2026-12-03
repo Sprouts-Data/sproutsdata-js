@@ -10666,6 +10666,24 @@
       "direction": "input",
       "fields": [
         {
+          "description": "Places sharing a group are one place stated together (\"Chicago, IL\": every level must hold); groups are alternatives. Left out on every place, included places at different levels are one group and places at one level are alternatives. `resolved_search.filters.geo` reports it where the search needed it, so it can be sent back as it came.",
+          "name": "group",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "description": "Required: there is no place-name -> level resolver on the request path, so `berlin` is only a city because you said so.",
           "name": "level",
           "required": true,
@@ -23132,10 +23150,55 @@
           }
         },
         {
+          "description": "The API key that made the call, when one did.",
+          "name": "key_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "kind",
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "The `meta.request_id` of the call this charge is for, when it is one.",
+          "name": "request_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "The agent run this charge settles, when it is one.",
+          "name": "run_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {

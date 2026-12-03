@@ -58,7 +58,7 @@ try {
   } else if (err instanceof PermissionDeniedError) {
     // 403: the key is valid but lacks the scope.
   } else if (err instanceof AuthenticationError) {
-    // 401: the key is missing, unknown, revoked or expired.
+    // 401: the key is not valid (auth.invalid_key), or none was sent (auth.unauthorized).
   } else if (err instanceof InvalidRequestError) {
     console.error(err.message, err.fieldErrors);
   } else if (err instanceof APIConnectionError) {
@@ -118,7 +118,8 @@ try {
 | You caught | Status, `code` | What happened | What to do |
 |---|---|---|---|
 | `ClientValidationError` | | Refused locally; nothing sent | Fix the parameters |
-| `AuthenticationError` | 401 `auth.unauthorized` | The key is missing, unknown, revoked or expired, or was sent with an `Origin` header | Check the key; see [Authentication](authentication.md) |
+| `AuthenticationError` | 401 `auth.invalid_key` | The key was sent but is not valid: unknown, mistyped, revoked, rotated or expired | Check the key; see [Authentication](authentication.md) |
+| `AuthenticationError` | 401 `auth.unauthorized` | No key was sent | Send the key; see [Authentication](authentication.md) |
 | `PermissionDeniedError` | 403 `auth.insufficient_scope` | Valid key, missing scope | Use a key with the scope |
 | `WorkspaceRequiredError` | 403 `auth.workspace_required` | The call needs a workspace | Choose a workspace |
 | `InsufficientCreditsError` | 402 `credits.insufficient` | The workspace cannot pay; nothing was charged. `availableCredits`, `requiredCredits` | Add credits; waiting does not help |
@@ -128,6 +129,7 @@ try {
 | `InvalidRequestError` | 422 `relationship.anchor_not_found`, `relationship.anchor_ambiguous` | A relationship anchor matched nothing, or several (`extra.candidates`) | Name it more precisely |
 | `InvalidRequestError` | 422 `lists.category_mismatch` | An item of another kind than the list holds | Add records of the list's kind |
 | `InvalidRequestError` | 422 `export.too_large` | More rows than one export may hold | Export a narrower range |
+| `NotFoundError` | 404 `company.not_found` | No company record holds the domain or page an org chart call named; nothing was charged | Check the domain, or find the company with a search first |
 | `OrgChartCompanyAmbiguousError` | 422 `org_chart.company_ambiguous` | The domain or page names several companies; nothing was charged. `candidates` | Call again with a `company_ref`; see [Org charts](org-chart.md#an-ambiguous-company) |
 | `CursorInvalidError` | 422 `pagination.cursor_invalid` | The cursor does not belong to this request | Resend it with the same arguments, or start again |
 | `CursorExpiredError` | 422 `pagination.cursor_expired` | The cursor is over 24 hours old | Start again from page 1 |
@@ -138,8 +140,9 @@ try {
 | `InvalidRequestError` | 422 `relationship.filter_value_unknown` | A department or seniority the taxonomy does not hold; `extra.allowed` lists the values | Use one of `extra.allowed` |
 | `ListNameTakenError` | 409 `lists.name_taken` | The workspace already has a list by that name | Choose another name |
 | `ConflictError` | 409 `lists.item_cap_reached` | Over a list size limit; nothing was added | Save fewer records |
+| `ConflictError` | 409 `idempotency.conflict` | The `idempotencyKey` was used today for a different request; nothing was charged | Send the new request under a new key |
 | `RateLimitError` | 429 `quota.burst_exceeded` | Over a per-minute limit. `limit`, `window`, `operation`, `scope` | Wait `retryAfter` seconds (the SDK already did, within the cap) |
-| `ConcurrencyLimitError` | 429 `quota.concurrency_exceeded` | The key already has as many agent runs going as it may (two), or the engine is full; a `RateLimitError`, thrown at once | Follow or cancel a run, then start again |
+| `ConcurrencyLimitError` | 429 `quota.concurrency_exceeded` | The key already has as many agent runs going as it may (two), the workspace as many as it may across its keys (four), or the engine is full; `err.problem.extra.scope` says which. A `RateLimitError`, thrown at once | Follow or cancel a run, then start again |
 | `InternalServerError` | 500 `internal` | An unexpected server error, after the work began | Retried where a repeat is free or carries its key; otherwise the message says it may have been charged. Quote `requestId` if it persists |
 | `FeatureNotAvailableError` | 501 `not_implemented` | The server cannot do this yet (today: listing runs) | Not transient |
 | `ServiceUnavailableError` | 503 `service.unavailable`, `service.overloaded`, `upstream.unavailable`, `auth.unavailable`, `credits.unavailable` | The API or a service behind it is unavailable; the API answered before doing the work, so nothing was charged | Retried; try again later |
@@ -269,7 +272,8 @@ The API limits calls per endpoint, by default 60 a minute. Going over is a 429
 like any other 429 within the 60-second cap. `RateLimitError` reads `limit`,
 `window`, `operation` and `scope` from the answer.
 
-A key may also have two agent runs going at once. Starting a third answers 429
+A key may also have two agent runs going at once, and a workspace four across its keys.
+Starting one more answers 429
 `quota.concurrency_exceeded`, thrown as `ConcurrencyLimitError` (a `RateLimitError`) at
 once: a run takes minutes, so waiting out its `Retry-After` rarely frees a place. Follow
 a run to its end or cancel it, then start again.
@@ -302,9 +306,10 @@ are on `err.headers`.
 process that runs (a common miss in containers and CI). Pass `apiKey`
 explicitly to confirm, then fix the environment.
 
-**401 on every call, and the key looks right.** The key may be revoked or
-expired; a revocation takes up to about five minutes to apply everywhere. Also
-check that nothing adds an `Origin` header to the request.
+**401 on every call, and the key looks right.** `auth.invalid_key` means the key
+was read but is not valid: it may be revoked, rotated or expired (a revocation applies
+within seconds). `auth.unauthorized` means no key reached the API: check that
+`SPROUTS_API_KEY` is set where the code runs.
 
 **403 on `credits.retrieve()` while `search()` works.** The key lacks
 `dsp.usage.read`. See the [scope table](authentication.md#scopes).

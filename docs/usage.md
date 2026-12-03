@@ -73,7 +73,8 @@ and is charged only for the values newly found), the `rate_card` it was priced f
 
 `credits.transactions` is the ledger, newest first. Each row has a `kind`, signed
 `credits` (negative for spend), `balance_after`, and the `action` or `source` behind
-it. An agent run's charge keeps the tier's earlier name in its action
+it. A charge also names the call it is for (`request_id`, the call's `meta.request_id`), the
+API key that made it (`key_id`), and, when it settles an agent run, the run (`run_id`). An agent run's charge keeps the tier's earlier name in its action
 (`dsp.agent.run.medium` for a `standard` run).
 
 What the workspace spent is two kinds of row: `charge`, billed as a call answers, and

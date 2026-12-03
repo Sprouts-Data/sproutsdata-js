@@ -110,4 +110,16 @@ describe('filter rules', () => {
     for (const index of [0, 1, 2, 3]) assertValidRequest('search', r.body(index));
     expect((r.body(1) as { filters: { keywords: { negative: { sets: { boost: number }[] } } } }).filters.keywords.negative.sets[0]?.boost).toBe(0.5);
   });
+
+  it('S7: places stated together share a group, sent as given', async () => {
+    const r = rig([recorded('search', 'company')]);
+    const places = [
+      { value: 'Chicago', level: 'city', group: 1 },
+      { value: 'Illinois', level: 'state', group: 1 },
+      { value: 'Portland', level: 'city', group: 'or' },
+    ] as const;
+    await new Search(r.transport).search({ ...COMPANY, filters: { geo: { places } } });
+    assertValidRequest('search', r.body());
+    expect((r.body() as { filters: { geo: unknown } }).filters.geo).toEqual({ places });
+  });
 });

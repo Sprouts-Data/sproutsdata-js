@@ -10,6 +10,20 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-03 — invalid keys, unknown org chart companies and reused keys have their own codes
+
+- **openapi.json**: a location filter's place (`GeoPlace`) takes `group`: places sharing
+  a group are one place stated in full, and groups are alternatives. A ledger row
+  (`TransactionOut`) carries `request_id`, `key_id` and `run_id`. The 401 and 404
+  descriptions name the new codes.
+- **error-codes.json** (version 7): `auth.invalid_key` (401, `authentication`): a key that
+  was sent but is not valid; `auth.unauthorized` is now a missing credential.
+  `company.not_found` (404, `not_found`): an org chart for a domain or LinkedIn page no
+  company record holds, nothing charged. `idempotency.conflict` (409, `conflict`, never
+  retried): an `Idempotency-Key` used the same day for a different request.
+  `quota.concurrency_exceeded` also covers four runs at once per workspace.
+- **conformance**: three cases, one for each new code.
+
 ## 2026-12-02 — a name lookup shows every candidate, in pages
 
 - **openapi.json**: a company or person looked up by name answers every candidate, up to

@@ -780,9 +780,10 @@ Renamed and reshaped members:
 | `APIError.problem` | `extra` (the problem's `extra` object), `body` (the decoded body), `instance`, `type` |
 | `APITimeoutError.lastEventId` | `lastEventId` is on `APIConnectionError`, which `APITimeoutError` extends |
 
-`RateLimitError` now has `limit`, `window`, `operation` and `scope` getters. Every key failure
-(missing, unknown, revoked, expired) is one `AuthenticationError` (401); a request carrying a
-key and an `Origin` header also answers 401.
+`RateLimitError` now has `limit`, `window`, `operation` and `scope` getters. A key that is not
+valid (unknown, revoked, rotated, expired) answers 401 `auth.invalid_key` and a missing one 401
+`auth.unauthorized`, both an `AuthenticationError`; a key sent with an `Origin` header answers
+403 `auth.browser_key`, a `PermissionDeniedError`.
 
 **Behaviour change:** a concurrency 429 (`quota.concurrency_exceeded`) and a refused credit
 hold (503 `credits.refused`) are no longer retried: they throw at once, since a repeat cannot help
@@ -808,11 +809,13 @@ now; here is what the caller receives instead.
 
 | 0.0.1 code | Now |
 |---|---|
-| `auth.missing_key`, `auth.invalid_key`, `auth.expired`, `auth.browser_origin` | `auth.unauthorized` (401, `AuthenticationError`): every key failure is one answer |
+| `auth.missing_key` | `auth.unauthorized` (401, `AuthenticationError`) |
+| `auth.expired` | `auth.invalid_key` (401, `AuthenticationError`), as for any key that is not valid; `auth.invalid_key` itself is sent again, for the same failure |
+| `auth.browser_origin` | `auth.browser_key` (403, `PermissionDeniedError`) |
 | `auth.account_exists`, `auth.csrf`, `auth.invalid_credentials`, `auth.mfa_required`, `auth.session_required` | Not sent to an API key: they belong to the dashboard's sign-in |
 | `quota.daily_exhausted`, `quota.monthly_exhausted`, `quota.entity_ceiling` | No daily, monthly or per-entity quota: a call is limited per minute (`quota.burst_exceeded`, 429) and paid in credits (`credits.insufficient`, 402) |
 | `rate_limits.unavailable` | `service.unavailable` (503, `ServiceUnavailableError`) |
-| `idempotency.fingerprint_mismatch`, `idempotency.in_flight` | The feature's own `*.idempotency_key_reused` (409, `ConflictError`), such as `enrichment.idempotency_key_reused` |
+| `idempotency.fingerprint_mismatch`, `idempotency.in_flight` | `idempotency.conflict` (409, `ConflictError`) for a key used the same day for a different search, look-alike, lookup or other billed read; a feature's own `*.idempotency_key_reused` (409) for enrichment and purchases |
 | `enrichment.unavailable`, `feedback.unavailable`, `journey.unavailable`, `lists.unavailable` | `service.unavailable` or `upstream.unavailable` (503, `ServiceUnavailableError`) |
 | `export.not_enabled` | Exports are on for every workspace |
 | `credits.unknown_action` | `request.invalid` (422): `credits.quote()` takes an `operation` from a fixed list |

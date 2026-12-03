@@ -1,6 +1,6 @@
 {
   "$comment": "The error taxonomy every SDK maps: every code the API can send an API-key caller, at the version spec/openapi.json describes. Staff-only and internal codes (privacy.*), and the Tools API's (tools.*: /tools/v1, outside the published /v1/* paths), are left out. `concept` is the language-neutral name conformance cases use; each SDK maps it to an idiomatic class. `retry` is normative: an SDK that retries a code marked false is a bug. A code may be sent with a status other than its usual one (request.invalid on a 400): map by code, and by status only when the code is unknown.",
-  "version": 6,
+  "version": 7,
   "problem_media_type": "application/problem+json",
   "docs_base": "https://dashboard.sproutsdata.ai/errors/",
   "type_uri_rule": "docs_base + code with '.' and '_' replaced by '-'",
@@ -86,11 +86,18 @@
       "meaning": "The key is valid but lacks the scope this route needs. A key created without scopes has dsp.search.read, dsp.entities.read and dsp.usage.read; agent runs need dsp.agents.read / dsp.agents.write granted explicitly."
     },
     {
+      "code": "auth.invalid_key",
+      "status": 401,
+      "concept": "authentication",
+      "retry": false,
+      "meaning": "An API key was sent but is not one the API accepts: unknown, mistyped, malformed, revoked, rotated or expired, or its workspace suspended. Says nothing about which; check the key on the dashboard's API keys page. A key revoked or rotated stops working within seconds."
+    },
+    {
       "code": "auth.unauthorized",
       "status": 401,
       "concept": "authentication",
       "retry": false,
-      "meaning": "Every authentication failure, collapsed into one answer: no credential, an unknown, revoked or expired key, a key sent together with a bearer token. Deliberately indistinguishable so a caller cannot probe keys. The real reason is logged against request_id. A revoked key keeps working until the backend's cached token for it expires (at most about 5 minutes)."
+      "meaning": "No credential, a bearer token that does not verify, or a key sent together with a bearer token. An API key that was sent but is not valid answers `auth.invalid_key` instead. Deliberately uninformative so a caller cannot probe credentials; the real reason is logged against request_id."
     },
     {
       "code": "auth.unavailable",
@@ -105,6 +112,13 @@
       "concept": "workspace_required",
       "retry": false,
       "meaning": "A signed-in user (a dashboard token, never an API key) has not chosen a workspace. Choosing one at the auth service fixes it; signing in again does not."
+    },
+    {
+      "code": "company.not_found",
+      "status": 404,
+      "concept": "not_found",
+      "retry": false,
+      "meaning": "An org chart call (the chart, its departments, locations or people) named a domain or LinkedIn page that no company record holds. Nothing was charged. Check the domain, or find the company with a search first. A company the index holds but has no org chart data for is a 422 instead."
     },
     {
       "code": "credits.idempotency_key_reused",
@@ -223,6 +237,13 @@
       "meaning": "No history entry with that id for this caller. A 404 rather than a 403 even when the row belongs to someone else: confirming it exists would leak that it does."
     },
     {
+      "code": "idempotency.conflict",
+      "status": 409,
+      "concept": "conflict",
+      "retry": false,
+      "meaning": "The `Idempotency-Key` was already used today, by this credential, for a different request (method, path or body). Refused before any work, so nothing was charged. The same key on the same request is a retry and goes through; a request that failed gives its key back. Send a new request under a new key."
+    },
+    {
       "code": "internal",
       "status": 500,
       "concept": "internal",
@@ -311,7 +332,7 @@
       "status": 429,
       "concept": "concurrency_limit",
       "retry": false,
-      "meaning": "This credential already has as many agent runs going as it may (two), or the engine is running as many as it takes. Sent with Retry-After, but never retried: a run takes minutes, so follow or cancel one, then start again."
+      "meaning": "This credential already has as many agent runs going as it may (two), its workspace as many as it may across all its keys (four), or the engine is running as many as it takes. `extra.scope` says which limit (`credential` or `workspace`) and `extra.limit` what it is. Sent with Retry-After, but never retried: a run takes minutes, so follow or cancel one, then start again."
     },
     {
       "code": "relationship.anchor_ambiguous",

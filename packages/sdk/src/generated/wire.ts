@@ -1867,6 +1867,14 @@ export type GeoLevel =
  */
 export interface GeoPlace {
   /**
+   * Places sharing a group are one place stated together ("Chicago, IL": every
+   * level must hold); groups are alternatives. Left out on every place,
+   * included places at different levels are one group and places at one level
+   * are alternatives. `resolved_search.filters.geo` reports it where the search
+   * needed it, so it can be sent back as it came.
+   */
+  readonly group?: number | string | null;
+  /**
    * Required: there is no place-name -> level resolver on the request path, so
    * `berlin` is only a city because you said so.
    */
@@ -4385,7 +4393,19 @@ export interface TransactionOut {
    */
   readonly credits: number;
   readonly id: string;
+  /**
+   * The API key that made the call, when one did.
+   */
+  readonly key_id: string | null;
   readonly kind: string;
+  /**
+   * The `meta.request_id` of the call this charge is for, when it is one.
+   */
+  readonly request_id: string | null;
+  /**
+   * The agent run this charge settles, when it is one.
+   */
+  readonly run_id: string | null;
   /**
    * For grants: `signup`, `referral`, ...
    */

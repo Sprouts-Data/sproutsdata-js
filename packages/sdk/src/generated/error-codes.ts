@@ -7,9 +7,11 @@ export type ErrorCode =
   | "agents.run_not_found"
   | "auth.browser_key"
   | "auth.insufficient_scope"
+  | "auth.invalid_key"
   | "auth.unauthorized"
   | "auth.unavailable"
   | "auth.workspace_required"
+  | "company.not_found"
   | "credits.idempotency_key_reused"
   | "credits.insufficient"
   | "credits.no_card_on_file"
@@ -26,6 +28,7 @@ export type ErrorCode =
   | "feedback.not_found"
   | "feedback.subject_not_found"
   | "history.not_found"
+  | "idempotency.conflict"
   | "internal"
   | "lists.category_mismatch"
   | "lists.item_cap_reached"
@@ -109,11 +112,17 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "auth.insufficient_scope": { status: 403, concept: "permission_denied" },
   /**
-   * Every authentication failure, collapsed into one answer: no credential, an
-   * unknown, revoked or expired key, a key sent together with a bearer token.
-   * Deliberately indistinguishable so a caller cannot probe keys. The real
-   * reason is logged against request_id. A revoked key keeps working until the
-   * backend's cached token for it expires (at most about 5 minutes).
+   * An API key was sent but is not one the API accepts: unknown, mistyped,
+   * malformed, revoked, rotated or expired, or its workspace suspended. Says
+   * nothing about which; check the key on the dashboard's API keys page. A key
+   * revoked or rotated stops working within seconds.
+   */
+  "auth.invalid_key": { status: 401, concept: "authentication" },
+  /**
+   * No credential, a bearer token that does not verify, or a key sent together
+   * with a bearer token. An API key that was sent but is not valid answers
+   * `auth.invalid_key` instead. Deliberately uninformative so a caller cannot
+   * probe credentials; the real reason is logged against request_id.
    */
   "auth.unauthorized": { status: 401, concept: "authentication" },
   /**
@@ -127,6 +136,13 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    * not.
    */
   "auth.workspace_required": { status: 403, concept: "workspace_required" },
+  /**
+   * An org chart call (the chart, its departments, locations or people) named a
+   * domain or LinkedIn page that no company record holds. Nothing was charged.
+   * Check the domain, or find the company with a search first. A company the
+   * index holds but has no org chart data for is a 422 instead.
+   */
+  "company.not_found": { status: 404, concept: "not_found" },
   /**
    * This Idempotency-Key already started another credit purchase. Purchases are
    * dashboard-only; an API key never gets this far.
@@ -215,6 +231,14 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "history.not_found": { status: 404, concept: "not_found" },
   /**
+   * The `Idempotency-Key` was already used today, by this credential, for a
+   * different request (method, path or body). Refused before any work, so
+   * nothing was charged. The same key on the same request is a retry and goes
+   * through; a request that failed gives its key back. Send a new request under
+   * a new key.
+   */
+  "idempotency.conflict": { status: 409, concept: "conflict" },
+  /**
    * An unexpected server error after the work began. A keyed call is retried
    * with its key, which the server charges once; a call that charges without
    * reading a key (adding or reading a list's items, an export) may have been
@@ -284,9 +308,12 @@ export const ERROR_CODES: Readonly<Record<ErrorCode, CodeInfo>> = {
    */
   "quota.burst_exceeded": { status: 429, concept: "rate_limit" },
   /**
-   * This credential already has as many agent runs going as it may (two), or
-   * the engine is running as many as it takes. Sent with Retry-After, but never
-   * retried: a run takes minutes, so follow or cancel one, then start again.
+   * This credential already has as many agent runs going as it may (two), its
+   * workspace as many as it may across all its keys (four), or the engine is
+   * running as many as it takes. `extra.scope` says which limit (`credential`
+   * or `workspace`) and `extra.limit` what it is. Sent with Retry-After, but
+   * never retried: a run takes minutes, so follow or cancel one, then start
+   * again.
    */
   "quota.concurrency_exceeded": { status: 429, concept: "concurrency_limit" },
   /**

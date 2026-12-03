@@ -28,7 +28,8 @@ console.log(handle.run_id, handle.status);
 The earlier effort names (`minimal`, `low`, `medium`, `high`, `xhigh`, typed
 `LegacyEffort`) are still accepted, and the SDK sends them as the names above.
 
-A key may have two runs going at once. Starting a third throws `ConcurrencyLimitError` at
+A key may have two runs going at once, and a workspace four across its keys. Starting one
+more throws `ConcurrencyLimitError` at
 once, without retrying: follow one to its end or cancel it, then start again. A run frees
 its place when a read sees it ended, or when it is cancelled. A run's rows are kept for a
 limited time after it finishes; read after that, `results` throws `ResultsExpiredError`
