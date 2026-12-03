@@ -282,7 +282,8 @@ await client.entities.fundings({ ids: ['stripe'] }); // by the raising company's
 ### `fields` on companies and people
 
 `fields` on `entities.companies` and `entities.persons` is now applied by the SDK: the server
-returns full records, and the SDK keeps only the fields you name (and each record's `id`).
+returns full records, and the SDK keeps only the fields you name (and each record's `id`, and
+how it matched: `query`, `matched_by` and `match`).
 Document lookups still send `fields` to the server.
 
 ### Reading matches
@@ -290,7 +291,9 @@ Document lookups still send `fields` to the server.
 A lookup row's `matches` is now typed as plain objects. `recordsOf(hit)` reads them as the
 category's record types. Two new helpers find rows: `entityHit(answer, value)` returns the row
 for one value as it was sent, and `missingValues(answer)` lists the values that matched
-nothing. Rows are no longer in the order sent: found values come first.
+nothing. Rows are no longer in the order sent: found values come first. A name shows every
+candidate, up to 10, each with how it matched (`match`), and its row says how many match in all
+(`total`, `has_more`). A lookup pages by `cursor`, and is billed once per value found.
 
 <!-- snippet: skip -->
 ```ts

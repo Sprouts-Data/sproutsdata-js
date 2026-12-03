@@ -28,8 +28,8 @@ already paid for is free. Asking for page 1 again opens a new session and is
 charged again. Every billed answer says what it cost in `meta.credits_charged`.
 
 Look-alikes and relationships are billed by session in the same way. Lookups
-are billed per record returned, org charts per call, and agent runs when
-they settle. A record shown whole (a lookup, a saved list, an export) is paid
+are billed once per value found, however many records it shows, org charts per
+call, and agent runs when they settle. A record shown whole (a lookup, a saved list, an export) is paid
 for once and then free for 90 days; see [Lists and exports](lists.md). Coverage,
 sorts, filter values, credits, history and feedback are free.
 
@@ -199,11 +199,35 @@ A search row carries the record's fields as the index holds them.
 | Method | Takes |
 |---|---|
 | `entities.companies` | domains, LinkedIn pages or names (`by`, default `auto`); up to 50, or up to 1,000 ids with `by: 'id'` |
-| `entities.persons` | LinkedIn URLs or names (`by`, default `auto`); the same limits |
+| `entities.persons` | LinkedIn URLs or names (`by`, default `auto`), a name with its employer as `{ name, company }`; the same limits |
 | `entities.patents`, `entities.trends`, `entities.academicReports` | ids, up to 100 |
 | `entities.news`, `entities.marketReports`, `entities.fundings`, `entities.jobOpenings` | names (the server's default), up to 50, or ids with `by: 'id'`, up to 100 |
 
-Lookups are billed per record returned.
+A person's name can carry their employer (a domain, a LinkedIn company page or a
+name), which almost always narrows it to one person. It needs `by` `name` or
+`auto`:
+
+```ts
+const people = await client.entities.persons({
+  ids: [{ name: 'Jane Doe', company: 'stripe.com' }, 'https://www.linkedin.com/in/ada'],
+});
+```
+
+A lookup answers 50 records a page and never splits a value's records across
+pages. While `has_more` is true, ask again with the same params and the page's
+`next_cursor`:
+
+```ts
+const ids = ['Mercury', 'Atlas', 'Orbit'];
+let found = await client.entities.companies({ ids, by: 'name' });
+while (found.has_more) {
+  found = await client.entities.companies({ ids, by: 'name', cursor: found.next_cursor });
+}
+```
+
+Lookups are billed once per value found, however many records it shows; a value
+that matches nothing costs nothing, and a record the workspace has seen whole in
+the last 90 days (through a lookup, a saved list or an export) is free again.
 
 ### From a search row to its full record
 
@@ -230,9 +254,15 @@ if (ref !== undefined && ref.category === 'company' && (ref.by === 'domain' || r
 ### Reading a lookup
 
 A lookup answers one row per value sent, found values first (not in the order
-sent). Each row has `id` (the value as sent), `found`, and `matches`: a list,
-since a name can match several records. A value that matched nothing comes back
-with `found: false` and no matches; it is not an error.
+sent). Each row has `id` and `query` (the value as sent), `matched_by` (how it
+was read: `id`, `domain`, `li_url` or `name`), `found`, and `matches`. A domain,
+a LinkedIn URL or an id finds one record. A name can match several: its row shows
+every candidate, up to 10, says how many match in all (`total`, with `has_more`
+when there are more than it shows), and each record says how it matched
+(`match`): `exact`, `contains` (the name holds the words) or `fuzzy` (a typo
+match, only when nothing else matched: a suggestion, not an answer). One record
+named exactly as asked comes back on its own. A value that matched nothing comes
+back with `found: false` and no matches; it is not an error.
 
 - `entityHit(answer, value)` finds the row for a value.
 - `missingValues(answer)` lists the values that matched nothing.
@@ -250,7 +280,7 @@ console.log('not found:', missingValues(answer));
 ```
 
 On company and person lookups, `fields` keeps only those fields of each record
-(and its `id`). The server returns full records and the SDK applies `fields`
+(and its `id`, and how it matched: `query`, `matched_by` and `match`). The server returns full records and the SDK applies `fields`
 locally. On document lookups `fields` is sent to the server; `*` adds bulk
 fields, which can be very large.
 

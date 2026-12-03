@@ -104,5 +104,8 @@ if (truncated) console.warn('The server stopped paging early; narrow the search 
   answer: send its `next_cursor` back to `ask` with the same `query`.
 - **`filterValues` and `documentFilterValues`** page by number, 20 values a
   page, while `has_more` is true. The `iter*` forms yield each value.
-- **`relationships.institutions`, the org chart calls and entity lookups**
-  answer in one response, with nothing to page.
+- **Entity lookups** page by a `cursor` in the body, 50 records a page, never
+  splitting a value's records across pages: while `has_more` is true, send the
+  same params again with `cursor: answer.next_cursor`.
+- **`relationships.institutions` and the org chart calls** answer in one
+  response, with nothing to page.

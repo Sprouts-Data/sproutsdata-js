@@ -197,10 +197,16 @@ fields shortened:
   empty answer, the filters to leave out (`kind: "relax"`, with `without`).
 - **`request_id`** identifies the call; quote it to support.
 
-A lookup answers every id: `found`, up to three `matches`, and `ambiguous` when
-more than one record matched. Company and person lookups apply `fields`
-locally. `found: true` with no matches is a record that resolved but could not
-be read, and a caveat says so.
+A lookup answers every id it was sent, found ids first, each as its `query`:
+`found`, how it was read (`matched_by`), its `matches`, and how many records it
+matches in all (`total`, `has_more`). A name shows every candidate, up to 10, and
+each record says how it matched (`match`: `exact`, `contains` or `fuzzy`); the
+`fuzzy_matches` and `more_candidates` caveats tell the model to confirm a typo
+match and to narrow a crowded name. A person's employers go in `employers`, one
+per id. The answer pages like a search: `has_more`, `next_cursor`, and `cursor`
+for the next page. Company and person lookups apply `fields` locally.
+`found: true` with no matches is a record that resolved but could not be read,
+and a caveat says so.
 
 A search on a document category refuses company and person filters, as the
 API does.

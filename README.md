@@ -60,7 +60,7 @@ else its LinkedIn page; a person by their LinkedIn URL; a document by its
 | `search`, `iterSearch` | Companies, people and seven document corpora; `auto` (the default) or `fast`; exact and partial matches. [Quickstart](docs/quickstart.md), [Filters](docs/filters.md), [Pagination](docs/pagination.md) |
 | `similar`, `iterSimilar` | Look-alike companies from one or more anchors |
 | `filterValues`, `documentFilterValues`, `sorts`, `coverage` | The filter vocabularies, the sort catalogue and what the index holds; free. [Sorting](docs/sorting.md) |
-| `entities.*` | Full records, one method per category; values that matched nothing are reported, not dropped |
+| `entities.*` | Full records, one method per category; a name shows every candidate, up to 10, paged by `cursor`; values that matched nothing are reported, not dropped |
 | `relationships.*` | Who is connected to whom, and why. [Relationships](docs/relationships.md) |
 | `orgChart.*` | A company's people counted by department, seniority and place, and the people one count holds. [Org charts](docs/org-chart.md) |
 | `enrichment.*` | Emails and phones for people, domains, phones and LinkedIn pages for companies: a lookup in the call, or a job. [Enrichment](docs/enrichment.md) |

@@ -2,6 +2,10 @@
 
 ## 0.1.0 — Unreleased
 
+- The lookup tool shows every candidate a name matches, up to 10, each with how it
+  matched (`match`), and how many match in all (`total`, `has_more`); it takes a
+  person's employers (`employers`, one per id) and pages by `cursor`. Lookups are
+  billed once per value found.
 - The search tool defaults to `auto` (was `fast`), so a place, size or industry in the
   model's `query` is applied as a filter.
 - Requires `sproutsdata` 0.1 (`>=0.1.0 <0.2.0`): the adapter imports what 0.0.1 does not

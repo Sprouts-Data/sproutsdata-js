@@ -2,6 +2,10 @@
 
 ## 0.1.0 — Unreleased
 
+- The lookup tool shows every candidate a name matches, up to 10, each with how it
+  matched (`match`), and how many match in all (`total`, `has_more`); it takes a
+  person's employers (`employers`, one per id) and pages by `cursor`. Lookups are
+  billed once per value found.
 - Requires `sproutsdata` 0.1 (`>=0.1.0 <0.2.0`): the adapter imports what 0.0.1 does not
   have, so it no longer installs beside it.
 - Built on the realigned `sproutsdata` client and its `sproutsdata/tools`
