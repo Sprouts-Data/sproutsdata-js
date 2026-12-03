@@ -1,8 +1,8 @@
 {
   "source": "sproutsdata-py/spec",
-  "source_commit": "55a65b89ee18ea3057e02fb9ac34b5526c82ab21",
+  "source_commit": "4af0995432e99b7fe56cbe566eaedc61b13548dc",
   "files": {
-    "CHANGELOG.md": "c98660f8279b01fc1eb2dc1cab4915ae1de98b58f02e9944074eb8f60f60a1ae",
+    "CHANGELOG.md": "09ee871c90522351b1ea43d7dffd2996977316b8941a77990e1686f832aea358",
     "conformance/README.md": "ea37eb4d56cf38b7c954b1ece34d28d643d1f67e494fe7bd1ddec0ac1811c092",
     "conformance/cases/envelope/api-key-header.json": "fbac53a796f451f6ca5aba3f2ed6fbbae85e1c9e5f2441293a8c1ac2fc524b8f",
     "conformance/cases/envelope/export-202-is-a-job.json": "78c8730857c698285445c8c97321c8e311ffac59e60b535f7cd03a052c24c12d",
@@ -199,7 +199,7 @@
     "schema-names.json": "04193fe6bf9f041126f47472a88482cdf309e39bdba5acabf20cae4fbb4c7a6b",
     "smoke/checks.json": "c2c86e33a486dd8dace2bb7cf3e14ba0142a90297fdaf1c5def763e5a0379c6c",
     "surface-map.json": "a0b332237073b4956ea174804f58c9b1bec4f988ab68379d29c5aa656cbab924",
-    "tools-api.json": "2b4cd764cef027361d382bb754ad2c61fab9687807ea9dcb18b3dc361ee88f1a",
+    "tools-api.json": "f3d752638fea2003e7b02ce92e5c208bae23b33fa64fa7664996b4e501424367",
     "tools/README.md": "347b5f5d2eef58b40f91d41463048edd890536d3485d7ed9de2d9c8c2bd11367",
     "tools/fixtures/error_invalid_vocabulary.json": "29392113f8b1510d775ccc8bde06012b2215d11b4abe6a85ecebb132aed4a55e",
     "tools/fixtures/error_rate_limited.json": "056254904f876793710ea1e9cecb534934f1565649c285955ea9f0c282a439bc",

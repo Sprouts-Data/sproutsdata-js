@@ -73,6 +73,15 @@ describe('tools', () => {
     expect(r.sent).toHaveLength(0);
   });
 
+  it('T2: a long name is one id of at most 80 characters', async () => {
+    const longName = 'amazon/products-global-find-by-best-sellers-url'; // a 40-character name
+    const r = rig([recorded('tools_detail', 'priced')]);
+    const tools = new Tools(r.transport);
+    await tools.retrieve(longName);
+    await expect(tools.retrieve(`a/${'b'.repeat(79)}`)).rejects.toThrow(/^tools\.retrieve: tool: must be at most 80/u);
+    expect(paths(r)).toEqual([`/tools/v1/tools/${longName}`]);
+  });
+
   it('T3: a quote sends the input and reads what a run would hold', async () => {
     const r = rig([recorded('tools_quote', 'priced'), recorded('tools_quote', 'input_invalid')]);
     const tools = new Tools(r.transport);

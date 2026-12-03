@@ -10,6 +10,11 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-03 — a tool's name may be long, its id at most 80 characters
+
+- **tools-api.json**: a tool's `{name}` path segment takes up to 78 characters (was 39): the
+  API checks the whole id, `<area>/<name>`, against 80, as a run's `tool` is checked.
+
 ## 2026-12-03 — one attempt waits 120 seconds for its answer
 
 - **defaults.json** (version 10): `timeout_seconds` 120 (was 60), how long one attempt waits

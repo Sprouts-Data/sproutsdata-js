@@ -2263,7 +2263,7 @@
             "name": "name",
             "required": true,
             "schema": {
-              "maxLength": 39,
+              "maxLength": 78,
               "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
               "title": "Name",
               "type": "string"
@@ -2386,7 +2386,7 @@
             "name": "name",
             "required": true,
             "schema": {
-              "maxLength": 39,
+              "maxLength": 78,
               "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
               "title": "Name",
               "type": "string"
