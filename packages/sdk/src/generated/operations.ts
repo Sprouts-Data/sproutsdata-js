@@ -91,6 +91,16 @@ export interface Operations {
   readonly searchExport: { readonly method: 'POST'; readonly path: '/v1/search/export'; readonly routeClass: 'billed'; readonly response: 'csv_or_job'; readonly idempotency: 'none' };
   readonly similar: { readonly method: 'POST'; readonly path: '/v1/similar'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'optional'; readonly paging: { readonly style: 'cursor'; readonly items: 'results'; readonly cursorIn: 'body' } };
   readonly sorts: { readonly method: 'GET'; readonly path: '/v1/sorts/{category}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsCancelRun: { readonly method: 'POST'; readonly path: '/tools/v1/runs/{run_id}/cancel'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsCategories: { readonly method: 'GET'; readonly path: '/tools/v1/categories'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsDetail: { readonly method: 'GET'; readonly path: '/tools/v1/tools/{area}/{name}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsGroup: { readonly method: 'GET'; readonly path: '/tools/v1/groups/{slug}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsGroups: { readonly method: 'GET'; readonly path: '/tools/v1/groups'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsList: { readonly method: 'GET'; readonly path: '/tools/v1/tools'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsQuote: { readonly method: 'POST'; readonly path: '/tools/v1/tools/{area}/{name}/quote'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsRun: { readonly method: 'GET'; readonly path: '/tools/v1/runs/{run_id}'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none' };
+  readonly toolsRuns: { readonly method: 'GET'; readonly path: '/tools/v1/runs'; readonly routeClass: 'safe'; readonly response: 'json'; readonly idempotency: 'none'; readonly paging: { readonly style: 'cursor'; readonly items: 'items'; readonly cursorIn: 'query' } };
+  readonly toolsStartRun: { readonly method: 'POST'; readonly path: '/tools/v1/runs'; readonly routeClass: 'keyed'; readonly response: 'json'; readonly idempotency: 'required' };
 }
 
 /** Every operation the SDK wraps, by its SDK name. */
@@ -153,6 +163,16 @@ export const OPERATIONS: Operations = {
   searchExport: { method: 'POST', path: '/v1/search/export', routeClass: 'billed', response: 'csv_or_job', idempotency: 'none' },
   similar: { method: 'POST', path: '/v1/similar', routeClass: 'keyed', response: 'json', idempotency: 'optional', paging: { style: 'cursor', items: 'results', cursorIn: 'body' } },
   sorts: { method: 'GET', path: '/v1/sorts/{category}', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsCancelRun: { method: 'POST', path: '/tools/v1/runs/{run_id}/cancel', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsCategories: { method: 'GET', path: '/tools/v1/categories', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsDetail: { method: 'GET', path: '/tools/v1/tools/{area}/{name}', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsGroup: { method: 'GET', path: '/tools/v1/groups/{slug}', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsGroups: { method: 'GET', path: '/tools/v1/groups', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsList: { method: 'GET', path: '/tools/v1/tools', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsQuote: { method: 'POST', path: '/tools/v1/tools/{area}/{name}/quote', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsRun: { method: 'GET', path: '/tools/v1/runs/{run_id}', routeClass: 'safe', response: 'json', idempotency: 'none' },
+  toolsRuns: { method: 'GET', path: '/tools/v1/runs', routeClass: 'safe', response: 'json', idempotency: 'none', paging: { style: 'cursor', items: 'items', cursorIn: 'query' } },
+  toolsStartRun: { method: 'POST', path: '/tools/v1/runs', routeClass: 'keyed', response: 'json', idempotency: 'required' },
 };
 
 export type OperationName = keyof Operations;
@@ -506,5 +526,65 @@ export interface OperationMap {
     query: Readonly<Record<string, never>>;
     body: undefined;
     responses: { 200: W.SortOptions };
+  };
+  toolsCancelRun: {
+    path: { readonly run_id: string; };
+    query: Readonly<Record<string, never>>;
+    body: undefined;
+    responses: { 200: W.ToolRunResult };
+  };
+  toolsCategories: {
+    path: Readonly<Record<string, never>>;
+    query: Readonly<Record<string, never>>;
+    body: undefined;
+    responses: { 200: W.ToolCategoryList };
+  };
+  toolsDetail: {
+    path: { readonly area: string; readonly name: string; };
+    query: Readonly<Record<string, never>>;
+    body: undefined;
+    responses: { 200: W.ToolDetail };
+  };
+  toolsGroup: {
+    path: { readonly slug: string; };
+    query: Readonly<Record<string, never>>;
+    body: undefined;
+    responses: { 200: W.ToolGroupDetail };
+  };
+  toolsGroups: {
+    path: Readonly<Record<string, never>>;
+    query: { readonly category?: string | null; readonly q?: string | null; };
+    body: undefined;
+    responses: { 200: W.ToolGroupList };
+  };
+  toolsList: {
+    path: Readonly<Record<string, never>>;
+    query: { readonly category?: string | null; readonly group?: string | null; readonly q?: string | null; readonly limit?: number | null; };
+    body: undefined;
+    responses: { 200: W.ToolList };
+  };
+  toolsQuote: {
+    path: { readonly area: string; readonly name: string; };
+    query: Readonly<Record<string, never>>;
+    body: W.ToolQuoteRequest;
+    responses: { 200: W.ToolQuote };
+  };
+  toolsRun: {
+    path: { readonly run_id: string; };
+    query: Readonly<Record<string, never>>;
+    body: undefined;
+    responses: { 200: W.ToolRunResult };
+  };
+  toolsRuns: {
+    path: Readonly<Record<string, never>>;
+    query: { readonly tool?: string | null; readonly status?: string | null; readonly limit?: number; readonly cursor?: string | null; };
+    body: undefined;
+    responses: { 200: W.ToolRunList };
+  };
+  toolsStartRun: {
+    path: Readonly<Record<string, never>>;
+    query: Readonly<Record<string, never>>;
+    body: W.ToolRunRequest;
+    responses: { 200: W.ToolRunResult; 202: W.ToolRunResult };
   };
 }

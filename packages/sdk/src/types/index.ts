@@ -4,6 +4,7 @@
  * a parameter type only picks, renames or makes optional what the spec says.
  */
 
+import type { OperationMap } from '../generated/operations.js';
 import type * as W from '../generated/wire.js';
 
 export type * from '../generated/wire.js';
@@ -112,6 +113,18 @@ export type LegacyEffort = 'minimal' | 'low' | 'medium' | 'high' | 'xhigh';
 
 /** What `runs.create` takes: the body of `POST /v1/agents/runs`, with an earlier effort name accepted. */
 export type RunCreateParams = Omit<W.RunRequest, 'effort'> & { readonly effort?: W.Effort | LegacyEffort };
+
+/** `tools.groups`: the catalog's groups, narrowed by `category` or words (`q`). */
+export type ToolGroupsParams = OperationMap['toolsGroups']['query'];
+
+/** `tools.list`: the catalog's tools, narrowed by `category`, `group` or words (`q`, best first). */
+export type ToolListParams = OperationMap['toolsList']['query'];
+
+/** `tools.runs.start`: the tool's id (`<area>/<name>`), its `input`, and how long the API waits. */
+export type ToolRunStartParams = W.ToolRunRequest;
+
+/** `tools.runs.list`: the runs this key may read, by `tool` and `status`, a page at a time. */
+export type ToolRunsParams = OperationMap['toolsRuns']['query'];
 
 /** A page of a cursor-paged list. */
 export interface PageParams {

@@ -1206,6 +1206,304 @@
           "ref": "SortOptions"
         }
       }
+    },
+    "tools_cancel_run": {
+      "body": null,
+      "path_params": [
+        {
+          "name": "run_id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolRunResult"
+        }
+      }
+    },
+    "tools_categories": {
+      "body": null,
+      "path_params": [],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolCategoryList"
+        }
+      }
+    },
+    "tools_detail": {
+      "body": null,
+      "path_params": [
+        {
+          "name": "area",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolDetail"
+        }
+      }
+    },
+    "tools_group": {
+      "body": null,
+      "path_params": [
+        {
+          "name": "slug",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolGroupDetail"
+        }
+      }
+    },
+    "tools_groups": {
+      "body": null,
+      "path_params": [],
+      "query": [
+        {
+          "name": "category",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "q",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "ref": "ToolGroupList"
+        }
+      }
+    },
+    "tools_list": {
+      "body": null,
+      "path_params": [],
+      "query": [
+        {
+          "name": "category",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "group",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "q",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "ref": "ToolList"
+        }
+      }
+    },
+    "tools_quote": {
+      "body": {
+        "ref": "ToolQuoteRequest"
+      },
+      "path_params": [
+        {
+          "name": "area",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolQuote"
+        }
+      }
+    },
+    "tools_run": {
+      "body": null,
+      "path_params": [
+        {
+          "name": "run_id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolRunResult"
+        }
+      }
+    },
+    "tools_runs": {
+      "body": null,
+      "path_params": [],
+      "query": [
+        {
+          "name": "tool",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "status",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "default": 20,
+          "name": "limit",
+          "required": false,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "ref": "ToolRunList"
+        }
+      }
+    },
+    "tools_start_run": {
+      "body": {
+        "ref": "ToolRunRequest"
+      },
+      "path_params": [],
+      "query": [],
+      "responses": {
+        "200": {
+          "ref": "ToolRunResult"
+        },
+        "202": {
+          "ref": "ToolRunResult"
+        }
+      }
     }
   },
   "records": {
@@ -23101,6 +23399,1298 @@
       "kind": "object",
       "origin": "api",
       "schema": "TextFilter"
+    },
+    "ToolCategory": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "tool_count",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolCategory"
+    },
+    "ToolCategoryList": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "items",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolCategory"
+            }
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolCategoryList"
+    },
+    "ToolDetail": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "alternatives",
+          "required": true,
+          "type": {
+            "array": {
+              "prim": "string"
+            }
+          }
+        },
+        {
+          "name": "available",
+          "required": true,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "category",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "description",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "example_output",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "map": {
+                  "prim": "any"
+                }
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "group",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "input_schema",
+          "required": true,
+          "type": {
+            "map": {
+              "prim": "any"
+            }
+          }
+        },
+        {
+          "name": "latency",
+          "required": true,
+          "type": {
+            "ref": "ToolLatency"
+          }
+        },
+        {
+          "name": "mode",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "sync"
+              },
+              {
+                "literal": "async"
+              }
+            ]
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "output_schema",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "map": {
+                  "prim": "any"
+                }
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "personal_data",
+          "required": true,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "price",
+          "required": true,
+          "type": {
+            "ref": "ToolPrice"
+          }
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "enabled"
+              },
+              {
+                "literal": "hidden"
+              },
+              {
+                "literal": "retired"
+              },
+              {
+                "literal": "paused"
+              }
+            ]
+          }
+        },
+        {
+          "name": "summary",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "tags",
+          "required": true,
+          "type": {
+            "array": {
+              "prim": "string"
+            }
+          }
+        },
+        {
+          "name": "units",
+          "required": true,
+          "type": {
+            "ref": "ToolUnits"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolDetail"
+    },
+    "ToolGroupDetail": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "category",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "logo",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "min_credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "summary",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "tool_count",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "tools",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolSummary"
+            }
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolGroupDetail"
+    },
+    "ToolGroupList": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "count",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolGroupSummary"
+            }
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolGroupList"
+    },
+    "ToolGroupSummary": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "category",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "logo",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "min_credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "slug",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "summary",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "tool_count",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolGroupSummary"
+    },
+    "ToolLatency": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "max_seconds",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "typical_seconds",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolLatency"
+    },
+    "ToolList": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "count",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolSummary"
+            }
+          }
+        },
+        {
+          "name": "total",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolList"
+    },
+    "ToolPrice": {
+      "additional": false,
+      "description": "What a run of the tool costs, as the API charges it. `per_10_records`: `credits` for each 10 records a run returns (10 records are one block, 11 are two). `per_call`: a tool that answers with one record costs `credits` a call. `max_credits` is a run of the most records the tool can return. A tool with no price (`charged: false`, `credits: 0`) cannot run. New bases may be added.",
+      "direction": "output",
+      "fields": [
+        {
+          "name": "basis",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "charged",
+          "required": true,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "max_credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "record_block",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolPrice"
+    },
+    "ToolQuote": {
+      "additional": false,
+      "description": "What one input would cost, before it runs; free. `max_credits` is what a run of it holds (the records it can return, priced per 10) and the most it can be charged. `available: false`: the tool cannot run.",
+      "direction": "output",
+      "fields": [
+        {
+          "name": "available",
+          "required": true,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "max_credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "price",
+          "required": true,
+          "type": {
+            "ref": "ToolPrice"
+          }
+        },
+        {
+          "name": "tool",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolQuote"
+    },
+    "ToolQuoteRequest": {
+      "additional": false,
+      "direction": "input",
+      "fields": [
+        {
+          "name": "input",
+          "required": false,
+          "type": {
+            "map": {
+              "prim": "any"
+            }
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolQuoteRequest"
+    },
+    "ToolRunCost": {
+      "additional": false,
+      "description": "What the run cost. Until the run is settled (read once it has ended) `credits_charged` is 0 and `price_credits` null; then both are the charge. Only a `succeeded` run is charged.",
+      "direction": "output",
+      "fields": [
+        {
+          "name": "credits_charged",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "price_credits",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "prim": "number"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunCost"
+    },
+    "ToolRunError": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "code",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "message",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunError"
+    },
+    "ToolRunEvent": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "at",
+          "required": true,
+          "type": {
+            "format": "date-time",
+            "prim": "string"
+          }
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "queued"
+              },
+              {
+                "literal": "running"
+              },
+              {
+                "literal": "succeeded"
+              },
+              {
+                "literal": "no_match"
+              },
+              {
+                "literal": "rejected"
+              },
+              {
+                "literal": "failed"
+              },
+              {
+                "literal": "unresolved"
+              },
+              {
+                "literal": "cancelled"
+              },
+              {
+                "literal": "expired"
+              }
+            ]
+          }
+        },
+        {
+          "name": "type",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "queued"
+              },
+              {
+                "literal": "starting"
+              },
+              {
+                "literal": "running"
+              },
+              {
+                "literal": "retry_scheduled"
+              },
+              {
+                "literal": "waiting"
+              },
+              {
+                "literal": "cancel_requested"
+              },
+              {
+                "literal": "finished"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunEvent"
+    },
+    "ToolRunEventList": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "items",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolRunEvent"
+            }
+          }
+        },
+        {
+          "name": "run_id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunEventList"
+    },
+    "ToolRunList": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "items",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolRunResult"
+            }
+          }
+        },
+        {
+          "name": "next_cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunList"
+    },
+    "ToolRunRequest": {
+      "additional": false,
+      "direction": "input",
+      "fields": [
+        {
+          "name": "input",
+          "required": false,
+          "type": {
+            "map": {
+              "prim": "any"
+            }
+          }
+        },
+        {
+          "constraints": {
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": "tool",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "constraints": {
+            "minimum": 0.0
+          },
+          "name": "wait_seconds",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "number"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunRequest"
+    },
+    "ToolRunResult": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "billable_units",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "completed_at",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "format": "date-time",
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cost",
+          "required": true,
+          "type": {
+            "ref": "ToolRunCost"
+          }
+        },
+        {
+          "name": "created_at",
+          "required": true,
+          "type": {
+            "format": "date-time",
+            "prim": "string"
+          }
+        },
+        {
+          "name": "deadline_at",
+          "required": true,
+          "type": {
+            "format": "date-time",
+            "prim": "string"
+          }
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "ToolRunError"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "estimated_start_seconds",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "input",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "map": {
+                  "prim": "any"
+                }
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "latency_ms",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": {
+            "prim": "any"
+          }
+        },
+        {
+          "default": false,
+          "name": "payload_deleted",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "payload_expires_at",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "format": "date-time",
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "queue_position",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "queue_reason",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "literal": "capacity"
+              },
+              {
+                "literal": "paused"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "default": false,
+          "name": "replayed",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "run_id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "queued"
+              },
+              {
+                "literal": "running"
+              },
+              {
+                "literal": "succeeded"
+              },
+              {
+                "literal": "no_match"
+              },
+              {
+                "literal": "rejected"
+              },
+              {
+                "literal": "failed"
+              },
+              {
+                "literal": "unresolved"
+              },
+              {
+                "literal": "cancelled"
+              },
+              {
+                "literal": "expired"
+              }
+            ]
+          }
+        },
+        {
+          "default": false,
+          "name": "synthetic",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "tool",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "units",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "units_bound",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolRunResult"
+    },
+    "ToolSummary": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "available",
+          "required": true,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "category",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "group",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "id",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "latency",
+          "required": true,
+          "type": {
+            "ref": "ToolLatency"
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "personal_data",
+          "required": true,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
+          "name": "price",
+          "required": true,
+          "type": {
+            "ref": "ToolPrice"
+          }
+        },
+        {
+          "name": "summary",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "name": "tags",
+          "required": true,
+          "type": {
+            "array": {
+              "prim": "string"
+            }
+          }
+        },
+        {
+          "name": "units",
+          "required": true,
+          "type": {
+            "ref": "ToolUnits"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolSummary"
+    },
+    "ToolUnits": {
+      "additional": false,
+      "description": "How many billable units one run of this tool can return.",
+      "direction": "output",
+      "fields": [
+        {
+          "name": "arg",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "default",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "max",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolUnits"
+    },
+    "ToolUsage": {
+      "additional": false,
+      "description": "Deprecated: runs and credit figures per tool and UTC day from the Tools service's own records, not what was charged. Tools usage is read at `/v1/usage/*` (`action` `dsp.tools.run`).",
+      "direction": "output",
+      "fields": [
+        {
+          "name": "credits_charged",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "days",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "ToolUsageDay"
+            }
+          }
+        },
+        {
+          "name": "price_credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "runs",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "since",
+          "required": true,
+          "type": {
+            "format": "date-time",
+            "prim": "string"
+          }
+        },
+        {
+          "name": "succeeded",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "until",
+          "required": true,
+          "type": {
+            "format": "date-time",
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolUsage"
+    },
+    "ToolUsageDay": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "name": "credits_charged",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "day",
+          "required": true,
+          "type": {
+            "format": "date",
+            "prim": "string"
+          }
+        },
+        {
+          "name": "price_credits",
+          "required": true,
+          "type": {
+            "prim": "number"
+          }
+        },
+        {
+          "name": "runs",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "succeeded",
+          "required": true,
+          "type": {
+            "prim": "integer"
+          }
+        },
+        {
+          "name": "tool",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "ToolUsageDay"
     },
     "TransactionOut": {
       "additional": false,

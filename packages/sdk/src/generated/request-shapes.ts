@@ -10,6 +10,8 @@ export interface RequestField {
   readonly maxLength?: number;
   readonly minimum?: number;
   readonly maximum?: number;
+  /** What a string must match, as the server checks it. */
+  readonly pattern?: RegExp;
 }
 
 /** A request type: its fields (no others are taken) and the ones it requires. */
@@ -108,6 +110,8 @@ export const REQUEST_SHAPES: Readonly<Record<string, RequestShape>> = {
   TargetInput: { fields: { entity_id: { maxLength: 255 }, entity_type: { maxLength: 32 }, kind: { values: ["result","result_set"] } }, required: ["kind"] },
   TermsFilter: { fields: { exclude: { maxLength: 1000 }, include: { maxLength: 1000 }, include_groups: { maxLength: 1000 }, match_all: {  } }, required: [] },
   TextFilter: { fields: { exact: {  }, exclude: { maxLength: 1000 }, include: { maxLength: 1000 } }, required: [] },
+  ToolQuoteRequest: { fields: { input: {  } }, required: [] },
+  ToolRunRequest: { fields: { input: {  }, tool: { maxLength: 80, pattern: new RegExp("^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$", 'u') }, wait_seconds: { minimum: 0 } }, required: ["tool"] },
   TrendBadges: { fields: { include: { values: ["Annual Growth","Authors","Cities","Companies","Company Age","Company Magnitude","Company Maturity","Company Signal Strength","Countries","Employee Growth","Funding","Funding Rounds","Grants","Industries","Investors","Languages","Magnitude","Manpower","Maturity","News Age","News Coverage","News Magnitude","Patents","Publication Propagation","Revenue","Trend Age","Trend Hype","Trend Signal Strength","Yearly Companies Growth","Yearly Funding Growth","Yearly News Growth","Yearly Publication Propagation Growth"], minLength: 1 }, tier: { values: ["top_5_percent","top_10_percent","top_15_percent"] } }, required: ["include"] },
   TrendFilters: { fields: { badges: { type: "TrendBadges" }, companies: { type: "RangeFilter" }, countries: { type: "TermsFilter" }, employees: { type: "RangeFilter" }, funding_rounds: { type: "RangeFilter" }, funding_total: { type: "RangeFilter" }, growth: { values: ["Declining","Stagnant","Incremental","Strong","Exponential"] }, industries: { type: "TermsFilter" }, keywords: { type: "KeywordQuery" }, magnitude: { values: ["Niche","Emergent","Established","Expansive","Widespread"] }, market_cagr: { type: "RangeFilter" }, market_size: { type: "RangeFilter" }, maturity: { values: ["Inceptive","Developing","Average","Maturing","Mature"] }, patents: { type: "RangeFilter" }, signal_strength: { values: ["Very weak","Weak","Medium","Medium strong","Strong","Very strong"] }, technology_adoption: { values: ["Early","Accelerating","Rapid","Wide","Mainstream"] }, topic: {  }, topic_description: { maxLength: 2000 }, topic_type: { values: ["regular_topic","topic_cluster"] } }, required: [] },
   TrendSearchRequest: { fields: { category: { values: ["trend"] }, cursor: { maxLength: 8192 }, fields: { maxLength: 200, minLength: 1 }, filters: { type: "TrendFilters" }, limit: { maximum: 100, minimum: 1 }, lock_filters: {  }, mode: { values: ["fast","auto"] }, query: { maxLength: 2000, minLength: 1 }, sort: { type: "TrendSort", maxLength: 3, minLength: 1 } }, required: ["category"] },
