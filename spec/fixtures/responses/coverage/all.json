@@ -1,6 +1,6 @@
 {
   "body": {
-    "as_of": "2026-11-26T20:16:21.326122Z",
+    "as_of": "2026-12-01T19:19:41.450399Z",
     "degradation": [
       {
         "detail": "The job-openings corpus could not be counted and is absent from this report. That does not mean it is empty.",
@@ -10,12 +10,12 @@
       }
     ],
     "meta": {
-      "as_of": "2026-11-26T20:16:21.326138Z",
+      "as_of": "2026-12-01T19:19:41.450414Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "71191945d7e84d8ab79f7bfde74cc81b"
+      "request_id": "20dbae0ae87f4ff79d82d59563390c69"
     },
     "not_in_index": [
       "private company financials",
@@ -100,8 +100,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "71191945d7e84d8ab79f7bfde74cc81b"
+    "ratelimit-reset": "19",
+    "x-request-id": "20dbae0ae87f4ff79d82d59563390c69"
   },
   "operation": "coverage",
   "request": {

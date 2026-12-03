@@ -1,14 +1,14 @@
 {
   "body": {
     "entity": "accounts",
-    "job_id": "afb70c73-2a30-45f0-994b-975a7818d3cc",
+    "job_id": "b97412cf-d74a-4773-a01b-3036cd7ab63a",
     "meta": {
-      "as_of": "2026-11-26T20:16:22.585260Z",
+      "as_of": "2026-12-01T19:19:42.471164Z",
       "credential": "api_key",
-      "credits_balance": 963.43,
+      "credits_balance": 961.43,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "a843644d001b4e729b320d77771e4c6e"
+      "request_id": "7bef3a7ae1454155a6e54be44acab61e"
     },
     "reused": false,
     "status": "queued",
@@ -19,8 +19,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1997",
-    "ratelimit-reset": "38",
-    "x-request-id": "a843644d001b4e729b320d77771e4c6e"
+    "ratelimit-reset": "18",
+    "x-request-id": "7bef3a7ae1454155a6e54be44acab61e"
   },
   "operation": "enrichment_create",
   "request": {

@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.252261Z",
+        "as_of": "2026-12-01T19:19:41.386672Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -20,12 +20,12 @@
     ],
     "has_more": false,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.252261Z",
+      "as_of": "2026-12-01T19:19:41.386672Z",
       "credential": "api_key",
       "credits_balance": 997.12,
       "credits_charged": 0.0,
       "environment": "live",
-      "request_id": "8e34f4fc28124841b78dd89f39f4cb09"
+      "request_id": "cbbfaae7a68a44238c198b16c38765d4"
     },
     "next_cursor": null,
     "resolved_search": {
@@ -72,8 +72,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1994",
-    "ratelimit-reset": "39",
-    "x-request-id": "8e34f4fc28124841b78dd89f39f4cb09"
+    "ratelimit-reset": "19",
+    "x-request-id": "cbbfaae7a68a44238c198b16c38765d4"
   },
   "operation": "search",
   "request": {

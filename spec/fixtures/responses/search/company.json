@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.182802Z",
+        "as_of": "2026-12-01T19:19:41.321240Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -13,14 +13,14 @@
     "degradation": [],
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.182802Z",
+      "as_of": "2026-12-01T19:19:41.321240Z",
       "credential": "api_key",
       "credits_balance": 999.405,
       "credits_charged": 0.595,
       "environment": "live",
-      "request_id": "9a3afc8869e24a4ead388e14f46fb4d5"
+      "request_id": "560de55250e840e8b3d19ec14ba93b22"
     },
-    "next_cursor": "cursor-d1e9b65b8c9fa319c6d25ae9",
+    "next_cursor": "cursor-fe36b6a5ddc125588578de48",
     "resolved_search": {
       "anchor_matches": [],
       "category": "company",
@@ -89,6 +89,11 @@
         "linkedin_followers": 48210,
         "linkedin_url": "https://www.linkedin.com/company/example-0",
         "listing_status": "private",
+        "lookup_ref": {
+          "by": "domain",
+          "id": "example-0.de",
+          "route": "/v1/entities/companies"
+        },
         "match_score": 1.0,
         "matched_filters": [
           "industry"
@@ -167,6 +172,11 @@
         "linkedin_followers": 48210,
         "linkedin_url": "https://www.linkedin.com/company/example-1",
         "listing_status": "private",
+        "lookup_ref": {
+          "by": "domain",
+          "id": "example-1.de",
+          "route": "/v1/entities/companies"
+        },
         "match_score": 1.0,
         "matched_filters": [
           "industry"
@@ -211,8 +221,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "9a3afc8869e24a4ead388e14f46fb4d5"
+    "ratelimit-reset": "19",
+    "x-request-id": "560de55250e840e8b3d19ec14ba93b22"
   },
   "operation": "search",
   "request": {

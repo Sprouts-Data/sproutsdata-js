@@ -168,6 +168,13 @@ console.log(taxonomy.taxonomy_version, taxonomy.governance_levels, taxonomy.empl
 for (const department of taxonomy.departments) console.log(department);
 ```
 
+## An unknown company
+
+A domain or page that no company record holds throws `NotFoundError` (404
+`company.not_found`) before any work, and nothing is charged. Check the domain, or
+find the company with a search first. A company the index holds but has no org chart
+data for is a 422 instead.
+
 ## An ambiguous company
 
 A domain or page that names several companies throws

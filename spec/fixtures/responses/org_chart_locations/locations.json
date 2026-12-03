@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.817196Z",
+        "as_of": "2026-12-01T19:19:41.804062Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -43,12 +43,12 @@
     "degradation": [],
     "matched": null,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.817196Z",
+      "as_of": "2026-12-01T19:19:41.804062Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": 1.0,
       "environment": "live",
-      "request_id": "ff2de2fe2afa484aac2fd77c6492ca1a"
+      "request_id": "3e18099d415142bbbf50f1ff563eb23f"
     },
     "total": 10
   },
@@ -56,8 +56,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "ff2de2fe2afa484aac2fd77c6492ca1a"
+    "ratelimit-reset": "19",
+    "x-request-id": "3e18099d415142bbbf50f1ff563eb23f"
   },
   "operation": "org_chart_locations",
   "request": {

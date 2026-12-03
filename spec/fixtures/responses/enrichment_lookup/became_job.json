@@ -2,14 +2,14 @@
   "body": {
     "complete": false,
     "credits_used": 0.0,
-    "job_id": "b77b6d37-8426-4482-91ef-ecd3ffcf2ca1",
+    "job_id": "7113b42b-c36b-42b5-ab4b-5f068e464136",
     "meta": {
-      "as_of": "2026-11-26T20:16:22.670049Z",
+      "as_of": "2026-12-01T19:19:42.522245Z",
       "credential": "api_key",
-      "credits_balance": 963.43,
+      "credits_balance": 961.43,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "8525908154894fd2b1d9112d55048a21"
+      "request_id": "551701d7ea0641d5827e28b315ada609"
     },
     "reason": "deadline",
     "results": [
@@ -44,8 +44,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1998",
-    "ratelimit-reset": "38",
-    "x-request-id": "8525908154894fd2b1d9112d55048a21"
+    "ratelimit-reset": "18",
+    "x-request-id": "551701d7ea0641d5827e28b315ada609"
   },
   "operation": "enrichment_lookup",
   "request": {

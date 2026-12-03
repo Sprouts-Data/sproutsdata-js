@@ -55,7 +55,7 @@ describe.skipIf(STACK === undefined)('how a search is read, live', () => {
 
   it('the search tool tells a model which rows are close matches', async () => {
     const result = await new Toolset(client()).run('sprouts_search', { query: 'payments', filters: IN_LUXEMBOURG, limit: 5 });
-    if (!('total' in result)) throw new Error(`expected a page, got ${JSON.stringify(result)}`);
+    if (!('interpreted_as' in result)) throw new Error(`expected a page, got ${JSON.stringify(result)}`);
     const partial = result.results.filter((row) => 'unmet' in row);
     expect(result.total_exact).toBe(EXACT);
     expect(partial).toHaveLength(result.results.length - EXACT);

@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.848231Z",
+        "as_of": "2026-12-01T19:19:41.817225Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -20,14 +20,14 @@
     "has_more": true,
     "matched": null,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.848231Z",
+      "as_of": "2026-12-01T19:19:41.817225Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": 1.0,
       "environment": "live",
-      "request_id": "dd029daf38814c27938941c427109d91"
+      "request_id": "b1f2d56eb7764362acf28a8eae830e59"
     },
-    "next_cursor": "cursor-04a96947fec8f4adccdd662c",
+    "next_cursor": "cursor-b913790123b011e60f701758",
     "results": [
       {
         "account_name": "acme.com Inc",
@@ -102,8 +102,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1998",
-    "ratelimit-reset": "39",
-    "x-request-id": "dd029daf38814c27938941c427109d91"
+    "ratelimit-reset": "19",
+    "x-request-id": "b1f2d56eb7764362acf28a8eae830e59"
   },
   "operation": "org_chart_people",
   "request": {
@@ -113,7 +113,7 @@
         "seniority": "senior"
       },
       "company_ref": "d1_cxClVTpId3XUN3Qkbk7Dx1jQddd-NYikABazRw",
-      "cursor": "cursor-3101a7c02db069ac874ce224",
+      "cursor": "cursor-3027f05d69f499becb0bea37",
       "limit": 2
     },
     "method": "POST",

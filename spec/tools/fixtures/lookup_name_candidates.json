@@ -1,5 +1,5 @@
 {
-  "description": "A company lookup by name that matched four companies. `ambiguous` is true and three matches are shown, then a marker for the rest.",
+  "description": "A company lookup by name that matched four companies. A name is not a unique key: every candidate is shown, each `contains`, with `total` 4; none is picked.",
   "tool": "sprouts_entity_lookup",
   "options": {},
   "arguments": {
@@ -18,6 +18,8 @@
       "results": [
         {
           "id": "Mercury",
+          "query": "Mercury",
+          "matched_by": "name",
           "category": "company",
           "found": true,
           "matches": [
@@ -27,7 +29,10 @@
               "domain": "mercury.com",
               "industry": "Financial Services",
               "employee_count": 1100,
-              "country": "United States"
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
             },
             {
               "id": "mercuryinsurance.com",
@@ -35,7 +40,10 @@
               "domain": "mercuryinsurance.com",
               "industry": "Insurance",
               "employee_count": 4300,
-              "country": "United States"
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
             },
             {
               "id": "mercurysystems.com",
@@ -43,7 +51,10 @@
               "domain": "mercurysystems.com",
               "industry": "Aerospace & Defense",
               "employee_count": 2400,
-              "country": "United States"
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
             },
             {
               "id": "mercury-marine.com",
@@ -51,9 +62,14 @@
               "domain": "mercury-marine.com",
               "industry": "Manufacturing",
               "employee_count": 6000,
-              "country": "United States"
+              "country": "United States",
+              "query": "Mercury",
+              "matched_by": "name",
+              "match": "contains"
             }
-          ]
+          ],
+          "total": 4,
+          "has_more": false
         }
       ],
       "total": 1,
@@ -95,12 +111,14 @@
   },
   "expected_output": {
     "caveats": [],
+    "has_more": false,
+    "next_cursor": null,
     "request_id": "req_0a9d3c5e81",
     "results": [
       {
-        "ambiguous": true,
         "found": true,
-        "id": "Mercury",
+        "has_more": false,
+        "matched_by": "name",
         "matches": [
           {
             "account_name": "Mercury",
@@ -108,7 +126,8 @@
             "domain": "mercury.com",
             "employee_count": 1100,
             "id": "mercury.com",
-            "industry": "Financial Services"
+            "industry": "Financial Services",
+            "match": "contains"
           },
           {
             "account_name": "Mercury Insurance",
@@ -116,7 +135,8 @@
             "domain": "mercuryinsurance.com",
             "employee_count": 4300,
             "id": "mercuryinsurance.com",
-            "industry": "Insurance"
+            "industry": "Insurance",
+            "match": "contains"
           },
           {
             "account_name": "Mercury Systems",
@@ -124,11 +144,23 @@
             "domain": "mercurysystems.com",
             "employee_count": 2400,
             "id": "mercurysystems.com",
-            "industry": "Aerospace & Defense"
+            "industry": "Aerospace & Defense",
+            "match": "contains"
           },
-          "… +1 more"
-        ]
+          {
+            "account_name": "Mercury Marine",
+            "country": "United States",
+            "domain": "mercury-marine.com",
+            "employee_count": 6000,
+            "id": "mercury-marine.com",
+            "industry": "Manufacturing",
+            "match": "contains"
+          }
+        ],
+        "query": "Mercury",
+        "total": 4
       }
-    ]
+    ],
+    "total": 1
   }
 }

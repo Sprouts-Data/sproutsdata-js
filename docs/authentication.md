@@ -84,20 +84,21 @@ A call that needs a workspace throws `WorkspaceRequiredError`, a subclass of
 
 - The secret is shown once, when the key is created. Store it in a secrets
   manager and inject it as `SPROUTS_API_KEY`. Never commit it.
-- Revoking a key takes up to about five minutes to apply everywhere.
+- A revoked or rotated key stops working everywhere within seconds.
 - Keys can be rotated. Rotating a key issues a new key with the same name,
   scopes, environment and lifetime, and revokes the old one at the same
   moment. There is no overlap period: deploy the new key as soon as you rotate,
-  because the old one stops working within the revocation window.
+  because the old one stops working within seconds.
 - Use one key per integration or service, named for it, so revoking one does
   not stop another, and grant each key only the scopes it needs.
 
 ## Authentication failures
 
-Every key failure is the same answer: a missing, unknown, revoked or expired
-key is a 401, thrown as `AuthenticationError`. The answer does not say which,
-so a caller without a valid key cannot learn anything about the keys that
-exist. Quote `err.requestId` to support for the reason.
+A key that was sent but is not valid (unknown, mistyped, revoked, rotated or
+expired) is a 401 `auth.invalid_key`; a request with no key at all is a 401
+`auth.unauthorized`. Both are thrown as `AuthenticationError`. Neither says why,
+so a caller without a valid key cannot learn anything about the keys that exist.
+Quote `err.requestId` to support for the reason.
 
 ```ts
 import { AuthenticationError, PermissionDeniedError } from 'sproutsdata';

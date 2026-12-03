@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.837469Z",
+        "as_of": "2026-12-01T19:19:41.810913Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -20,14 +20,14 @@
     "has_more": true,
     "matched": null,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.837469Z",
+      "as_of": "2026-12-01T19:19:41.810913Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": 1.0,
       "environment": "live",
-      "request_id": "c05a9e374a0947de9f0e1199ddcec750"
+      "request_id": "d85f86c3a4d44aedb2dbba91956e6448"
     },
-    "next_cursor": "cursor-3101a7c02db069ac874ce224",
+    "next_cursor": "cursor-3027f05d69f499becb0bea37",
     "results": [
       {
         "account_name": "acme.com Inc",
@@ -102,8 +102,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "c05a9e374a0947de9f0e1199ddcec750"
+    "ratelimit-reset": "19",
+    "x-request-id": "d85f86c3a4d44aedb2dbba91956e6448"
   },
   "operation": "org_chart_people",
   "request": {

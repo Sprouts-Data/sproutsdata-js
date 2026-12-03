@@ -1340,6 +1340,19 @@
             "default": "auto",
             "description": "`auto` (the default) classifies each value; `id` for internal record ids, or `domain`, `li_url` or `name`."
           },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 8192,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`next_cursor` from the previous page. Send the same body with it.",
+            "title": "Cursor"
+          },
           "ids": {
             "items": {
               "type": "string"
@@ -2312,6 +2325,16 @@
               }
             ]
           },
+          "funding_rounds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FundingRoundsFilter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "funding_stage": {
             "anyOf": [
               {
@@ -2803,6 +2826,19 @@
           "by": {
             "$ref": "#/components/schemas/DocumentIdBy",
             "default": "auto"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 8192,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`next_cursor` from the previous page. Send the same body with it.",
+            "title": "Cursor"
           },
           "fields": {
             "anyOf": [
@@ -3406,8 +3442,16 @@
             "$ref": "#/components/schemas/ResponseMeta"
           },
           "next_cursor": {
-            "title": "Next Cursor",
-            "type": "null"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Send the same body with this `cursor` for the next page.",
+            "title": "Next Cursor"
           },
           "resolved_search": {
             "title": "Resolved Search",
@@ -3425,6 +3469,7 @@
             "type": "null"
           },
           "total": {
+            "description": "Values in the lookup, on every page.",
             "minimum": 0.0,
             "title": "Total",
             "type": "integer"
@@ -3477,23 +3522,54 @@
             "title": "Found",
             "type": "boolean"
           },
+          "has_more": {
+            "default": false,
+            "description": "More records match than `matches` shows: narrow the value.",
+            "title": "Has More",
+            "type": "boolean"
+          },
           "id": {
             "description": "The value as sent.",
             "title": "Id",
             "type": "string"
           },
+          "matched_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the value was read: `id`, `domain`, `li_url` or `name`.",
+            "title": "Matched By"
+          },
           "matches": {
-            "description": "Each record, with its public `id` (the one search gives it).",
+            "description": "Each record, with its public `id` (the one search gives it), the `query` it came from, `matched_by`, and `match`: `exact`, `contains` or `fuzzy` (a typo match).",
             "items": {
               "additionalProperties": true,
               "type": "object"
             },
             "title": "Matches",
             "type": "array"
+          },
+          "query": {
+            "description": "The value as sent; each record carries it too.",
+            "title": "Query",
+            "type": "string"
+          },
+          "total": {
+            "default": 0,
+            "description": "Records the value matches in all.",
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
           }
         },
         "required": [
           "id",
+          "query",
           "category",
           "found"
         ],
@@ -4398,6 +4474,83 @@
         "title": "FundingFilters",
         "type": "object"
       },
+      "FundingRound": {
+        "additionalProperties": false,
+        "description": "One funding round a company has had at some point; every condition set holds of that round.\n\n`stages` are funding stage names as `funding_stage` takes them (`Seed`, `Series A` ...); none\nmeans any round in which the company raised money (not an acquisition, a buy-out, a secondary\nsale or a joint venture). `gte` / `lte` bound the round's announced date, ISO dates or\nElasticsearch date math, both inclusive.",
+        "properties": {
+          "down_round": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Down Round"
+          },
+          "gte": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gte"
+          },
+          "investors": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "title": "Investors",
+            "type": "array"
+          },
+          "lte": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lte"
+          },
+          "stages": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "title": "Stages",
+            "type": "array"
+          }
+        },
+        "title": "FundingRound",
+        "type": "object"
+      },
+      "FundingRoundsFilter": {
+        "additionalProperties": false,
+        "description": "Rounds the company has had at some point, any one of which matches.\n\n\"Funded in 2025\": one round with `gte` 2025-01-01 and `lte` 2025-12-31. \"Series A in 2026 or\nSeries B in 2020\": two rounds, each with its stage and its year.",
+        "properties": {
+          "rounds": {
+            "items": {
+              "$ref": "#/components/schemas/FundingRound"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Rounds",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rounds"
+        ],
+        "title": "FundingRoundsFilter",
+        "type": "object"
+      },
       "FundingSearchRequest": {
         "additionalProperties": false,
         "examples": [
@@ -4573,6 +4726,21 @@
         "additionalProperties": false,
         "description": "One place, pinned to a level and optionally to an entity side.",
         "properties": {
+          "group": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Places sharing a group are one place stated together (\"Chicago, IL\": every level must hold); groups are alternatives. Left out on every place, included places at different levels are one group and places at one level are alternatives. `resolved_search.filters.geo` reports it where the search needed it, so it can be sent back as it came.",
+            "title": "Group"
+          },
           "level": {
             "$ref": "#/components/schemas/GeoLevel",
             "description": "Required: there is no place-name -> level resolver on the request path, so `berlin` is only a city because you said so."
@@ -6131,6 +6299,33 @@
         "title": "LocationsResponse",
         "type": "object"
       },
+      "LookupRef": {
+        "description": "``POST {route}`` with ``{\"ids\": [id], \"by\": by}`` opens the row again.",
+        "properties": {
+          "by": {
+            "description": "How `id` is read: `id`, `domain` or `li_url`.",
+            "title": "By",
+            "type": "string"
+          },
+          "id": {
+            "description": "The value to look up.",
+            "title": "Id",
+            "type": "string"
+          },
+          "route": {
+            "description": "The lookup route, e.g. `/v1/entities/news`.",
+            "title": "Route",
+            "type": "string"
+          }
+        },
+        "required": [
+          "route",
+          "by",
+          "id"
+        ],
+        "title": "LookupRef",
+        "type": "object"
+      },
       "LookupRequest": {
         "additionalProperties": false,
         "description": "A few rows (at most 20) answered in the call.",
@@ -6686,6 +6881,19 @@
           "by": {
             "$ref": "#/components/schemas/DocumentBy",
             "default": "auto"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 8192,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`next_cursor` from the previous page. Send the same body with it.",
+            "title": "Cursor"
           },
           "fields": {
             "anyOf": [
@@ -8056,9 +8264,30 @@
             "default": "auto",
             "description": "`auto` (the default) classifies each value; `id` for internal record ids, or `li_url` or `name`."
           },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 8192,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`next_cursor` from the previous page. Send the same body with it.",
+            "title": "Cursor"
+          },
           "ids": {
+            "description": "Internal record ids, LinkedIn URLs or names; a name may be `{name, company}` with the person's employer (a domain, LinkedIn company page or name).",
             "items": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/components/schemas/PersonName"
+                }
+              ]
             },
             "maxItems": 1000,
             "minItems": 1,
@@ -8070,6 +8299,36 @@
           "ids"
         ],
         "title": "PersonLookup",
+        "type": "object"
+      },
+      "PersonName": {
+        "additionalProperties": false,
+        "description": "A person looked up by name, with their employer to tell namesakes apart.",
+        "properties": {
+          "company": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The employer: its domain, LinkedIn company page or name.",
+            "title": "Company"
+          },
+          "name": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "PersonName",
         "type": "object"
       },
       "Place": {
@@ -8427,6 +8686,11 @@
             "title": "Id",
             "type": "string"
           },
+          "kind": {
+            "description": "`checkout` (bought on Stripe's page) or `auto` (auto top-up).",
+            "title": "Kind",
+            "type": "string"
+          },
           "paid_at": {
             "anyOf": [
               {
@@ -8451,6 +8715,7 @@
         },
         "required": [
           "id",
+          "kind",
           "status",
           "amount_cents",
           "currency",
@@ -8464,6 +8729,56 @@
           "dispute_status"
         ],
         "title": "Purchase",
+        "type": "object"
+      },
+      "PurchaseDocument": {
+        "properties": {
+          "kind": {
+            "description": "`invoice`: Stripe's invoice (page and PDF). `receipt`: Stripe's receipt.",
+            "enum": [
+              "invoice",
+              "receipt"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The invoice or receipt number, when there is one.",
+            "title": "Number"
+          },
+          "pdf_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The invoice PDF; null for a receipt.",
+            "title": "Pdf Url"
+          },
+          "url": {
+            "description": "Stripe's page for it. Expires: ask again to open it later.",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "number",
+          "url",
+          "pdf_url"
+        ],
+        "title": "PurchaseDocument",
         "type": "object"
       },
       "PurchaseIn": {
@@ -11240,6 +11555,17 @@
             "title": "Id",
             "type": "string"
           },
+          "lookup_ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LookupRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How to look this row up again; null when the row carries no identifier."
+          },
           "match_score": {
             "anyOf": [
               {
@@ -11294,17 +11620,6 @@
             ],
             "description": "On a partial row: each filter it does not meet exactly; it meets every other filter in `resolved_search.filters`. Null on a row meeting them all and on other searches.",
             "title": "Unmet"
-          },
-          "lookup_ref": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/LookupRef"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "How to look this row up again; null when the row carries no identifier."
           }
         },
         "required": [
@@ -12228,9 +12543,45 @@
             "title": "Id",
             "type": "string"
           },
+          "key_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The API key that made the call, when one did.",
+            "title": "Key Id"
+          },
           "kind": {
             "title": "Kind",
             "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `meta.request_id` of the call this charge is for, when it is one.",
+            "title": "Request Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The agent run this charge settles, when it is one.",
+            "title": "Run Id"
           },
           "source": {
             "anyOf": [
@@ -13284,33 +13635,6 @@
         ],
         "title": "Coverage",
         "type": "object"
-      },
-      "LookupRef": {
-        "description": "``POST {route}`` with ``{\"ids\": [id], \"by\": by}`` opens the row again.",
-        "properties": {
-          "by": {
-            "description": "How `id` is read: `id`, `domain` or `li_url`.",
-            "title": "By",
-            "type": "string"
-          },
-          "id": {
-            "description": "The value to look up.",
-            "title": "Id",
-            "type": "string"
-          },
-          "route": {
-            "description": "The lookup route, e.g. `/v1/entities/news`.",
-            "title": "Route",
-            "type": "string"
-          }
-        },
-        "required": [
-          "route",
-          "by",
-          "id"
-        ],
-        "title": "LookupRef",
-        "type": "object"
       }
     }
   },
@@ -13374,7 +13698,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13480,7 +13804,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13572,7 +13896,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13594,7 +13918,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -13671,7 +13995,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13693,7 +14017,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -13789,7 +14113,7 @@
                 }
               }
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13811,7 +14135,7 @@
                 }
               }
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -13917,7 +14241,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -13939,7 +14263,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "410": {
             "description": "The run's rows are no longer kept (`agents.results_expired`)."
@@ -14046,7 +14370,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14122,7 +14446,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14176,7 +14500,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14250,7 +14574,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "The workspace's wallet is frozen (`credits.wallet_frozen`)."
@@ -14275,7 +14599,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`)."
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -14350,7 +14674,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14468,7 +14792,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14558,7 +14882,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "The workspace's wallet is frozen (`credits.wallet_frozen`)."
@@ -14583,7 +14907,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`)."
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -14649,7 +14973,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14671,7 +14995,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -14697,6 +15021,106 @@
           }
         },
         "summary": "One purchase",
+        "tags": [
+          "Credits"
+        ]
+      }
+    },
+    "/v1/credits/purchases/{purchase_id}/document": {
+      "get": {
+        "description": "Stripe's invoice for the purchase, or its receipt when none was issued. Links are\nfresh and expire, so ask when the bill is opened. `409 credits.purchase_not_paid`;\n`404 credits.not_found` for an unknown purchase or one Stripe has no bill for yet.",
+        "operationId": "credits_purchase_document",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "purchase_id",
+            "required": true,
+            "schema": {
+              "pattern": "^ord_[1-9][0-9]{0,18}$",
+              "title": "Purchase Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "The request is invalid (`request.invalid`), or its cursor is (`pagination.*`)."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "A service this request needs is unavailable, or this pod is full. See `Retry-After`."
+          }
+        },
+        "summary": "A paid purchase's invoice or receipt",
         "tags": [
           "Credits"
         ]
@@ -14736,7 +15160,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14821,7 +15245,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -14933,7 +15357,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15049,7 +15473,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "Not enough credits (`credits.insufficient`)."
@@ -15144,7 +15568,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15166,7 +15590,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -15243,7 +15667,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15265,7 +15689,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -15373,7 +15797,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15395,7 +15819,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "410": {
             "description": "The job's rows are no longer kept (`enrichment.results_expired`)."
@@ -15494,7 +15918,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "402": {
             "description": "Not enough credits (`credits.insufficient`)."
@@ -15618,7 +16042,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15630,6 +16054,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -15673,7 +16108,7 @@
     },
     "/v1/entities/companies": {
       "post": {
-        "description": "Companies by internal record id, or `by` domain, LinkedIn URL or name (best match each).",
+        "description": "Companies by internal record id, or `by` domain, LinkedIn URL or name (every candidate, up to 10\na name). 50 records a page: send the same body with `cursor` for the next.",
         "operationId": "entities_companies",
         "parameters": [
           {
@@ -15725,7 +16160,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15737,6 +16172,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -15832,7 +16278,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15844,6 +16290,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -15939,7 +16396,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -15951,6 +16408,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -16046,7 +16514,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16058,6 +16526,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -16153,7 +16632,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16165,6 +16644,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -16260,7 +16750,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16272,6 +16762,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -16315,7 +16816,7 @@
     },
     "/v1/entities/persons": {
       "post": {
-        "description": "People by internal record id, or `by` LinkedIn URL or name (best match each).",
+        "description": "People by internal record id, or `by` LinkedIn URL or name (every candidate, up to 10 a name; a\nname may carry its employer). 50 records a page: send the same body with `cursor`.",
         "operationId": "entities_persons",
         "parameters": [
           {
@@ -16367,7 +16868,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16379,6 +16880,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -16474,7 +16986,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16486,6 +16998,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -16563,7 +17086,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16585,7 +17108,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -16661,7 +17184,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16683,7 +17206,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -16779,7 +17302,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16801,7 +17324,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -16894,7 +17417,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -16916,7 +17439,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -16982,7 +17505,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17049,7 +17572,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17071,7 +17594,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17145,7 +17668,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17167,7 +17690,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17232,7 +17755,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17305,7 +17828,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17327,7 +17850,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`)."
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -17398,7 +17921,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17420,7 +17943,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17505,7 +18028,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17527,7 +18050,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -17538,7 +18061,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`)."
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -17643,7 +18166,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17665,7 +18188,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17753,7 +18276,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17775,7 +18298,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17881,7 +18404,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -17903,7 +18426,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -17990,7 +18513,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18012,7 +18535,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "409": {
             "content": {
@@ -18023,7 +18546,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`)."
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18119,7 +18642,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18131,6 +18654,28 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18226,7 +18771,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18238,6 +18783,28 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18333,7 +18900,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18345,6 +18912,28 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18440,7 +19029,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18452,6 +19041,28 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18537,7 +19148,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18549,6 +19160,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18643,7 +19265,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18655,6 +19277,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18750,7 +19383,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18762,6 +19395,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18857,7 +19501,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18869,6 +19513,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -18964,7 +19619,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -18976,6 +19631,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -19071,7 +19737,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19083,6 +19749,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -19178,7 +19855,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19190,6 +19867,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -19274,7 +19962,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19407,7 +20095,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19566,7 +20254,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19673,7 +20361,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19685,6 +20373,17 @@
               "application/problem+json": {}
             },
             "description": "The credential lacks the scope this route needs (`auth.insufficient_scope`), or the signed-in user has not chosen a workspace (`auth.workspace_required`)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Conflicts with what is there: a list name in use, a size limit reached (`lists.*`), or an `Idempotency-Key` already used today for a different request (`idempotency.conflict`)."
           },
           "422": {
             "content": {
@@ -19760,7 +20459,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19919,7 +20618,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -19941,7 +20640,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -20019,7 +20718,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20041,7 +20740,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {
@@ -20143,7 +20842,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No credential, or one that does not verify (`auth.unauthorized`)."
+            "description": "No credential, or a token that does not verify (`auth.unauthorized`), or an API key that is not valid (`auth.invalid_key`)."
           },
           "403": {
             "content": {
@@ -20165,7 +20864,7 @@
               },
               "application/problem+json": {}
             },
-            "description": "No such resource for this workspace (`*.not_found`), or no such route (`route.not_found`)."
+            "description": "No such resource for this workspace (`*.not_found`), no company for the domain or page named (`company.not_found`), or no such route (`route.not_found`)."
           },
           "422": {
             "content": {

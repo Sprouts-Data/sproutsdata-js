@@ -5,9 +5,9 @@
     "credits_charged": null,
     "environment": "live",
     "error_code": null,
-    "id": "35",
-    "latency_ms": 20,
-    "occurred_at": "2026-11-26T20:16:22.670230Z",
+    "id": "37",
+    "latency_ms": 14,
+    "occurred_at": "2026-12-01T19:19:42.522407Z",
     "query": null,
     "request": {
       "fields": [
@@ -31,14 +31,14 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "37",
-    "x-request-id": "7e485cda1b91458f8bfe40a468d033fb"
+    "ratelimit-reset": "17",
+    "x-request-id": "44c15ce88c1c4e01bb4c3b83a77bd02a"
   },
   "operation": "history_retrieve",
   "request": {
     "body": null,
     "method": "GET",
-    "path": "/v1/usage/history/35",
+    "path": "/v1/usage/history/37",
     "query": {}
   },
   "status": 200

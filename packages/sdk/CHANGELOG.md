@@ -128,6 +128,20 @@ every changed call with its replacement.
 
 The API changed these after the rest of this release was written; the SDK follows it.
 
+- **A key that is not valid answers `auth.invalid_key`** (401, `AuthenticationError`):
+  a mistyped, revoked, rotated or expired key, where it was `auth.unauthorized`, which
+  now means no key at all. A revoked or rotated key stops working within seconds, no
+  longer up to five minutes.
+- **An org chart for a company no record holds answers `company.not_found`** (404,
+  `NotFoundError`, nothing charged), where it was a 422.
+- **`idempotency.conflict`** (409, `ConflictError`, never retried): an
+  `idempotencyKey` used the same day for a different request.
+- **A location filter's places take `group`**: places sharing one are a place stated in
+  full ("Chicago" in "Illinois"), and groups are alternatives.
+- **Ledger rows name their call**: `request_id`, `key_id` and `run_id` on each
+  `credits.transactions` row.
+- **Agent runs are capped per workspace too**: four at once across its keys, beside two
+  per key; `quota.concurrency_exceeded` says which in `extra.scope`.
 - **An agent run start is never repeated, and takes no key**: the API now starts a new run
   on every `POST /v1/agents/runs` and reads no `Idempotency-Key` there, so a repeated start
   would be a second run holding a second tier. `runs.create` is a `billed` operation:
@@ -190,6 +204,24 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
+- **A name lookup shows every candidate.** A company or person looked up by name answers
+  every record it matches, up to 10, each tagged with the value that found it (`query`,
+  `matched_by`) and how it matched (`match`: `exact`, `contains`, or `fuzzy`, a typo
+  match offered only when nothing else matched). Each row says how many match in all
+  (`total`, `has_more`). `entities.persons()` takes a name with its employer,
+  `{ name, company }`, with `by` `name` or `auto` (anything else throws
+  `ClientValidationError` before sending). Every lookup takes `cursor`: 50 records a
+  page, a value never split, the next page being the same call with
+  `cursor: page.next_cursor`. A projection by `fields` keeps `query`, `matched_by` and
+  `match`. Lookups are billed once per value found.
+- **The lookup tool shows every candidate too.** `sprouts_entity_lookup` answers each
+  value as its `query`, with `matched_by`, `total`, `has_more` and up to 10 `matches`,
+  each keeping its `match`; the answer carries `total`, `has_more` and `next_cursor`,
+  and the tool takes `cursor`. A person's employers go in `employers`, one per id
+  (refused unless the lookup is a person's by `name` or `auto`, with one per id).
+  New caveats: `fuzzy_matches` (confirm a typo match before using it) and
+  `more_candidates` (narrow a crowded name: a person's employer, a company's domain).
+  `ambiguous` is gone: several `matches` say it.
 - **`lookupRef()` reads the API's own `lookup_ref`** when a row carries it, so a row whose
   `fields` left out its domain is still lookable (`SearchHit.lookup_ref`, typed
   `SearchHitLookupRef`: `route`, `by`, `id`).

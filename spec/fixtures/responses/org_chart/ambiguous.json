@@ -22,7 +22,7 @@
     },
     "instance": "/v1/org-chart",
     "next_step": "Name the company by its domain instead.",
-    "request_id": "c4af52c9f05b4a878e0dd40f28329116",
+    "request_id": "165ab4748f4946e1b431d24da5758b1a",
     "status": 422,
     "title": "Ambiguous company",
     "type": "https://dashboard.sproutsdata.ai/errors/org-chart-company-ambiguous"
@@ -31,8 +31,8 @@
     "content-type": "application/problem+json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1998",
-    "ratelimit-reset": "39",
-    "x-request-id": "c4af52c9f05b4a878e0dd40f28329116"
+    "ratelimit-reset": "19",
+    "x-request-id": "165ab4748f4946e1b431d24da5758b1a"
   },
   "operation": "org_chart",
   "request": {

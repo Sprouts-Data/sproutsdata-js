@@ -4,12 +4,12 @@
     "filter": "offices",
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.310759Z",
+      "as_of": "2026-12-01T19:19:41.434984Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "ec3e548cb648411c8785d1955f8f1b34"
+      "request_id": "e5b9ac82056647efa7872e92cec0f9b7"
     },
     "page": 1,
     "page_size": 20,
@@ -41,8 +41,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "ec3e548cb648411c8785d1955f8f1b34"
+    "ratelimit-reset": "19",
+    "x-request-id": "e5b9ac82056647efa7872e92cec0f9b7"
   },
   "operation": "document_filter_values",
   "request": {

@@ -3,7 +3,7 @@
  * exhaustive table: a category added to the spec without a method here fails to compile.
  */
 
-import type { CompanyBy, DocumentBy, EntitiesEnvelope, PersonBy, SearchEnvelope, SproutsData } from '../index.js';
+import type { CompanyBy, DocumentBy, EntitiesEnvelope, PersonBy, PersonName, SearchEnvelope, SproutsData } from '../index.js';
 import type { LookupCategory, LookupPlan, PagePlan } from './plan.js';
 
 const COMPANY_BY: readonly CompanyBy[] = ['auto', 'domain', 'li_url', 'name'];
@@ -26,22 +26,40 @@ export async function executePage(client: SproutsData, plan: PagePlan): Promise<
   }
 }
 
-type Lookup = (entities: SproutsData['entities'], ids: readonly string[], by: string | undefined, projection: { readonly fields?: readonly string[] }) => Promise<EntitiesEnvelope>;
+/** What any lookup carries beside its values and `by`: the fields to keep, and the page to read. */
+interface Extra {
+  readonly fields?: readonly string[];
+  readonly cursor?: string;
+}
+
+type Lookup = (entities: SproutsData['entities'], plan: LookupPlan, extra: Extra) => Promise<EntitiesEnvelope>;
 
 /** Each category's `client.entities` method: a `Record` over the category union, so none is missing. */
 const LOOKUPS: Readonly<Record<LookupCategory, Lookup>> = {
-  company: (entities, ids, by, projection) => entities.companies({ ids, ...byOf(by, COMPANY_BY), ...projection }),
-  person: (entities, ids, by, projection) => entities.persons({ ids, ...byOf(by, PERSON_BY), ...projection }),
-  patent: (entities, ids, _by, projection) => entities.patents({ ids, ...projection }),
-  trend: (entities, ids, _by, projection) => entities.trends({ ids, ...projection }),
-  academic_report: (entities, ids, _by, projection) => entities.academicReports({ ids, ...projection }),
-  news_article: (entities, ids, by, projection) => entities.news({ ids, ...byOf(by, DOCUMENT_BY), ...projection }),
-  market_report: (entities, ids, by, projection) => entities.marketReports({ ids, ...byOf(by, DOCUMENT_BY), ...projection }),
-  funding_round: (entities, ids, by, projection) => entities.fundings({ ids, ...byOf(by, DOCUMENT_BY), ...projection }),
-  job_opening: (entities, ids, by, projection) => entities.jobOpenings({ ids, ...byOf(by, DOCUMENT_BY), ...projection }),
+  company: (entities, { ids, by }, extra) => entities.companies({ ids, ...byOf(by, COMPANY_BY), ...extra }),
+  person: (entities, { ids, by, employers }, extra) => entities.persons({ ids: withEmployers(ids, employers), ...byOf(by, PERSON_BY), ...extra }),
+  patent: (entities, { ids }, extra) => entities.patents({ ids, ...extra }),
+  trend: (entities, { ids }, extra) => entities.trends({ ids, ...extra }),
+  academic_report: (entities, { ids }, extra) => entities.academicReports({ ids, ...extra }),
+  news_article: (entities, { ids, by }, extra) => entities.news({ ids, ...byOf(by, DOCUMENT_BY), ...extra }),
+  market_report: (entities, { ids, by }, extra) => entities.marketReports({ ids, ...byOf(by, DOCUMENT_BY), ...extra }),
+  funding_round: (entities, { ids, by }, extra) => entities.fundings({ ids, ...byOf(by, DOCUMENT_BY), ...extra }),
+  job_opening: (entities, { ids, by }, extra) => entities.jobOpenings({ ids, ...byOf(by, DOCUMENT_BY), ...extra }),
 };
+
+/** Each id, as `{ name, company }` where it has an employer (`''` and blanks have none). */
+function withEmployers(ids: readonly string[], employers: readonly string[] | undefined): (string | PersonName)[] {
+  return ids.map((name, index) => {
+    const company = employers?.[index]?.trim() ?? '';
+    return company === '' ? name : { name, company };
+  });
+}
 
 /** The answer to a lookup plan, from the method of its category. */
 export async function executeLookup(client: SproutsData, plan: LookupPlan): Promise<EntitiesEnvelope> {
-  return LOOKUPS[plan.category](client.entities, plan.ids, plan.by, plan.fields === undefined ? {} : { fields: plan.fields });
+  const extra: Extra = {
+    ...(plan.fields === undefined ? {} : { fields: plan.fields }),
+    ...(plan.cursor === undefined ? {} : { cursor: plan.cursor }),
+  };
+  return LOOKUPS[plan.category](client.entities, plan, extra);
 }

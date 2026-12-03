@@ -3012,6 +3012,24 @@
         },
         {
           "constraints": {
+            "maxLength": 8192
+          },
+          "description": "`next_cursor` from the previous page. Send the same body with it.",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "constraints": {
             "maxItems": 1000,
             "minItems": 1
           },
@@ -5004,6 +5022,14 @@
           }
         },
         {
+          "description": "`checkout` (bought on Stripe's page) or `auto` (auto top-up).",
+          "name": "kind",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
           "name": "paid_at",
           "required": true,
           "type": {
@@ -5837,6 +5863,20 @@
           }
         },
         {
+          "name": "funding_rounds",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "FundingRoundsFilter"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "funding_stage",
           "required": false,
           "type": {
@@ -6522,6 +6562,24 @@
           "required": false,
           "type": {
             "ref": "DocumentIdBy"
+          }
+        },
+        {
+          "constraints": {
+            "maxLength": 8192
+          },
+          "description": "`next_cursor` from the previous page. Send the same body with it.",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -8459,10 +8517,18 @@
           }
         },
         {
+          "description": "Send the same body with this `cursor` for the next page.",
           "name": "next_cursor",
           "required": false,
           "type": {
-            "prim": "null"
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -8492,6 +8558,7 @@
           "constraints": {
             "minimum": 0.0
           },
+          "description": "Values in the lookup, on every page.",
           "name": "total",
           "required": true,
           "type": {
@@ -8565,6 +8632,15 @@
           }
         },
         {
+          "default": false,
+          "description": "More records match than `matches` shows: narrow the value.",
+          "name": "has_more",
+          "required": false,
+          "type": {
+            "prim": "boolean"
+          }
+        },
+        {
           "description": "The value as sent.",
           "name": "id",
           "required": true,
@@ -8573,7 +8649,22 @@
           }
         },
         {
-          "description": "Each record, with its public `id` (the one search gives it).",
+          "description": "How the value was read: `id`, `domain`, `li_url` or `name`.",
+          "name": "matched_by",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Each record, with its public `id` (the one search gives it), the `query` it came from, `matched_by`, and `match`: `exact`, `contains` or `fuzzy` (a typo match).",
           "name": "matches",
           "required": false,
           "type": {
@@ -8582,6 +8673,26 @@
                 "prim": "any"
               }
             }
+          }
+        },
+        {
+          "description": "The value as sent; each record carries it too.",
+          "name": "query",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        },
+        {
+          "constraints": {
+            "minimum": 0.0
+          },
+          "default": 0,
+          "description": "Records the value matches in all.",
+          "name": "total",
+          "required": false,
+          "type": {
+            "prim": "integer"
           }
         }
       ],
@@ -10244,6 +10355,105 @@
       "kind": "object",
       "origin": "records"
     },
+    "FundingRoundCondition": {
+      "additional": false,
+      "description": "One funding round a company has had at some point; every condition set holds of that round.\n\n`stages` are funding stage names as `funding_stage` takes them (`Seed`, `Series A` ...); none\nmeans any round in which the company raised money (not an acquisition, a buy-out, a secondary\nsale or a joint venture). `gte` / `lte` bound the round's announced date, ISO dates or\nElasticsearch date math, both inclusive.",
+      "direction": "input",
+      "fields": [
+        {
+          "name": "down_round",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "boolean"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "gte",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "constraints": {
+            "maxItems": 1000
+          },
+          "name": "investors",
+          "required": false,
+          "type": {
+            "array": {
+              "prim": "string"
+            }
+          }
+        },
+        {
+          "name": "lte",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "constraints": {
+            "maxItems": 1000
+          },
+          "name": "stages",
+          "required": false,
+          "type": {
+            "array": {
+              "prim": "string"
+            }
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "FundingRound"
+    },
+    "FundingRoundsFilter": {
+      "additional": false,
+      "description": "Rounds the company has had at some point, any one of which matches.\n\n\"Funded in 2025\": one round with `gte` 2025-01-01 and `lte` 2025-12-31. \"Series A in 2026 or\nSeries B in 2020\": two rounds, each with its stage and its year.",
+      "direction": "input",
+      "fields": [
+        {
+          "constraints": {
+            "maxItems": 20,
+            "minItems": 1
+          },
+          "name": "rounds",
+          "required": true,
+          "type": {
+            "array": {
+              "ref": "FundingRoundCondition"
+            }
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "FundingRoundsFilter"
+    },
     "FundingSearchRequest": {
       "additional": false,
       "direction": "input",
@@ -10455,6 +10665,24 @@
       "description": "One place, pinned to a level and optionally to an entity side.",
       "direction": "input",
       "fields": [
+        {
+          "description": "Places sharing a group are one place stated together (\"Chicago, IL\": every level must hold); groups are alternatives. Left out on every place, included places at different levels are one group and places at one level are alternatives. `resolved_search.filters.geo` reports it where the search needed it, so it can be sent back as it came.",
+          "name": "group",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "integer"
+              },
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
         {
           "description": "Required: there is no place-name -> level resolver on the request path, so `berlin` is only a city because you said so.",
           "name": "level",
@@ -12985,6 +13213,24 @@
           "required": false,
           "type": {
             "ref": "DocumentBy"
+          }
+        },
+        {
+          "constraints": {
+            "maxLength": 8192
+          },
+          "description": "`next_cursor` from the previous page. Send the same body with it.",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {
@@ -16294,14 +16540,40 @@
         },
         {
           "constraints": {
+            "maxLength": 8192
+          },
+          "description": "`next_cursor` from the previous page. Send the same body with it.",
+          "name": "cursor",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "constraints": {
             "maxItems": 1000,
             "minItems": 1
           },
+          "description": "Internal record ids, LinkedIn URLs or names; a name may be `{name, company}` with the person's employer (a domain, LinkedIn company page or name).",
           "name": "ids",
           "required": true,
           "type": {
             "array": {
-              "prim": "string"
+              "union": [
+                {
+                  "prim": "string"
+                },
+                {
+                  "ref": "PersonName"
+                }
+              ]
             }
           }
         }
@@ -16309,6 +16581,45 @@
       "kind": "object",
       "origin": "api",
       "schema": "PersonLookup"
+    },
+    "PersonName": {
+      "additional": false,
+      "description": "A person looked up by name, with their employer to tell namesakes apart.",
+      "direction": "input",
+      "fields": [
+        {
+          "constraints": {
+            "maxLength": 500
+          },
+          "description": "The employer: its domain, LinkedIn company page or name.",
+          "name": "company",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "constraints": {
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "name": "name",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "PersonName"
     },
     "PersonRecord": {
       "additional": true,
@@ -17557,6 +17868,68 @@
       ],
       "kind": "object",
       "origin": "records"
+    },
+    "PurchaseDocument": {
+      "additional": false,
+      "direction": "output",
+      "fields": [
+        {
+          "description": "`invoice`: Stripe's invoice (page and PDF). `receipt`: Stripe's receipt.",
+          "name": "kind",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "literal": "invoice"
+              },
+              {
+                "literal": "receipt"
+              }
+            ]
+          }
+        },
+        {
+          "description": "The invoice or receipt number, when there is one.",
+          "name": "number",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "The invoice PDF; null for a receipt.",
+          "name": "pdf_url",
+          "required": true,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Stripe's page for it. Expires: ask again to open it later.",
+          "name": "url",
+          "required": true,
+          "type": {
+            "prim": "string"
+          }
+        }
+      ],
+      "kind": "object",
+      "origin": "api",
+      "schema": "PurchaseDocument"
     },
     "QuoteIn": {
       "additional": false,
@@ -21365,6 +21738,21 @@
           }
         },
         {
+          "description": "How to look this row up again; null when the row carries no identifier.",
+          "name": "lookup_ref",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "ref": "SearchHitLookupRef"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "constraints": {
             "maximum": 1.0,
             "minimum": 0.0
@@ -21424,21 +21812,6 @@
                 "array": {
                   "ref": "UnmetFilter"
                 }
-              },
-              {
-                "prim": "null"
-              }
-            ]
-          }
-        },
-        {
-          "description": "How to look this row up again; null when the row carries no identifier.",
-          "name": "lookup_ref",
-          "required": false,
-          "type": {
-            "union": [
-              {
-                "ref": "SearchHitLookupRef"
               },
               {
                 "prim": "null"
@@ -22777,10 +23150,55 @@
           }
         },
         {
+          "description": "The API key that made the call, when one did.",
+          "name": "key_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "kind",
           "required": true,
           "type": {
             "prim": "string"
+          }
+        },
+        {
+          "description": "The `meta.request_id` of the call this charge is for, when it is one.",
+          "name": "request_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
+          }
+        },
+        {
+          "description": "The agent run this charge settles, when it is one.",
+          "name": "run_id",
+          "required": false,
+          "type": {
+            "union": [
+              {
+                "prim": "string"
+              },
+              {
+                "prim": "null"
+              }
+            ]
           }
         },
         {

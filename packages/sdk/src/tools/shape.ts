@@ -225,21 +225,52 @@ export function shapePage(page: SearchEnvelope, shaping: PageShaping): SearchToo
   };
 }
 
-/** An entity lookup: every id answered, in the answer's order, misses included. */
+/** What a lookup record says about the value that found it: once per value in the result, `match` per record. */
+const RECORD_TAGS: ReadonlySet<string> = new Set(['query', 'matched_by', 'match']);
+/** The caveat that says how to narrow a value with more candidates than are shown. */
+const NARROWING: Readonly<Record<string, string>> = { person: 'more_candidates_person', company: 'more_candidates_company' };
+
+/** A lookup record, projected and trimmed, keeping how it matched. */
+function lookupRecord(record: Readonly<Record<string, unknown>>, category: string, fields: readonly string[] | undefined): Record<string, unknown> {
+  const shaped = compactRecord(Object.fromEntries(Object.entries(record).filter(([key]) => !RECORD_TAGS.has(key))), category, fields);
+  const how = record['match'];
+  return how === undefined || how === null ? shaped : { ...shaped, match: how };
+}
+
+/** An entity lookup: every value answered, in the answer's order, misses included. */
 export function shapeLookup(answer: EntitiesEnvelope, category: string, fields: readonly string[] | undefined, byWasSet: boolean): LookupToolResult {
   const results = answer.results.map((hit) => ({
-    id: hit.id,
+    query: hit.query,
+    matched_by: hit.matched_by ?? null,
     found: hit.found,
+    total: hit.total,
+    has_more: hit.has_more,
     matches: capList(
-      hit.matches.map((record) => compactRecord(record, category, fields)),
+      hit.matches.map((record) => lookupRecord(record, category, fields)),
       SHAPING.matches_max,
     ).map((item) => (isObject(item) || typeof item === 'string' ? item : String(item))),
-    ambiguous: hit.matches.length > 1,
   }));
+  return {
+    results,
+    total: answer.total,
+    has_more: answer.has_more,
+    next_cursor: answer.next_cursor ?? null,
+    caveats: lookupCaveats(answer, category, byWasSet),
+    request_id: answer.meta.request_id,
+  };
+}
+
+/** What a model must know to read a lookup: misses that look like search ids, records it cannot read, guesses, crowds. */
+function lookupCaveats(answer: EntitiesEnvelope, category: string, byWasSet: boolean): string[] {
   const notes = degradation(answer.degradation);
-  const searchIds = answer.results.filter((hit) => !hit.found && SEARCH_ID.test(hit.id)).map((hit) => hit.id);
+  const hits = answer.results;
+  const searchIds = hits.filter((hit) => !hit.found && SEARCH_ID.test(hit.query)).map((hit) => hit.query);
   if (ADDRESSABLE.has(category) && !byWasSet && searchIds.length > 0) notes.push(text('caveats', 'search_ids_not_found', { ids: join(searchIds) }));
-  const empty = answer.results.filter((hit) => hit.found && hit.matches.length === 0).map((hit) => hit.id);
+  const empty = hits.filter((hit) => hit.found && hit.matches.length === 0).map((hit) => hit.query);
   if (empty.length > 0) notes.push(text('caveats', 'record_unavailable', { ids: join(empty) }));
-  return { results, caveats: notes, request_id: answer.meta.request_id };
+  const fuzzy = hits.filter((hit) => hit.matches.some((record) => record['match'] === 'fuzzy')).map((hit) => hit.query);
+  if (fuzzy.length > 0) notes.push(text('caveats', 'fuzzy_matches', { values: join(fuzzy) }));
+  const crowded = hits.filter((hit) => hit.has_more).map((hit) => hit.query);
+  if (crowded.length > 0) notes.push(text('caveats', NARROWING[category] ?? 'more_candidates', { values: join(crowded) }));
+  return notes;
 }

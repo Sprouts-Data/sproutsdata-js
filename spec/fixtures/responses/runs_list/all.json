@@ -2,14 +2,14 @@
   "body": {
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.689441Z",
+      "as_of": "2026-12-01T19:19:41.725922Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "f87f4ca23fbc4e2b8574615400309b02"
+      "request_id": "b67cb91741654c4f82bde83bd0ffe459"
     },
-    "next_cursor": "cursor-06083d95281f93c05eec45fe",
+    "next_cursor": "cursor-aac4715985f77c7e06e402da",
     "results": [
       {
         "created_at": "2026-11-10T09:00:00Z",
@@ -242,8 +242,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "600",
     "ratelimit-remaining": "599",
-    "ratelimit-reset": "39",
-    "x-request-id": "f87f4ca23fbc4e2b8574615400309b02"
+    "ratelimit-reset": "19",
+    "x-request-id": "b67cb91741654c4f82bde83bd0ffe459"
   },
   "operation": "runs_list",
   "request": {

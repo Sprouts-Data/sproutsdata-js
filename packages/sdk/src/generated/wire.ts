@@ -382,6 +382,10 @@ export interface CompanyLookup {
    * or `domain`, `li_url` or `name`.
    */
   readonly by?: CompanyBy;
+  /**
+   * `next_cursor` from the previous page. Send the same body with it.
+   */
+  readonly cursor?: string | null;
   readonly ids: readonly string[];
 }
 
@@ -676,6 +680,10 @@ export interface CreditPurchase {
   readonly currency: string;
   readonly dispute_status: string | null;
   readonly id: string;
+  /**
+   * `checkout` (bought on Stripe's page) or `auto` (auto top-up).
+   */
+  readonly kind: string;
   readonly paid_at: string | null;
   readonly refunded_cents: number;
   /**
@@ -877,6 +885,7 @@ export interface DiscoverFilters {
   readonly employment_history?: EmploymentHistoryFilter | null;
   readonly employment_type?: TermsFilter | null;
   readonly founded_year?: RangeFilter | null;
+  readonly funding_rounds?: FundingRoundsFilter | null;
   readonly funding_stage?: TermsFilter | null;
   readonly geo?: GeoFilter | null;
   readonly global_presence?: GlobalPresenceFilter | null;
@@ -949,6 +958,10 @@ export type DocumentIdBy =
  */
 export interface DocumentLookup {
   readonly by?: DocumentIdBy;
+  /**
+   * `next_cursor` from the previous page. Send the same body with it.
+   */
+  readonly cursor?: string | null;
   /**
    * Only these fields of each record; omit for the default projection. `*` adds
    * bulk fields (a report's body, a trend's roster), which can be very large.
@@ -1381,10 +1394,16 @@ export interface EntitiesEnvelope {
   readonly degradation: readonly Degradation[];
   readonly has_more: boolean;
   readonly meta: ResponseMeta;
-  readonly next_cursor: null;
+  /**
+   * Send the same body with this `cursor` for the next page.
+   */
+  readonly next_cursor: string | null;
   readonly resolved_search: null;
   readonly results: readonly EntityHit[];
   readonly suggestion: null;
+  /**
+   * Values in the lookup, on every page.
+   */
   readonly total: number;
   readonly total_is_estimate: boolean;
 }
@@ -1405,13 +1424,31 @@ export interface EntityHit {
   readonly category: ResultCategory;
   readonly found: boolean;
   /**
+   * More records match than `matches` shows: narrow the value.
+   */
+  readonly has_more: boolean;
+  /**
    * The value as sent.
    */
   readonly id: string;
   /**
-   * Each record, with its public `id` (the one search gives it).
+   * How the value was read: `id`, `domain`, `li_url` or `name`.
+   */
+  readonly matched_by: string | null;
+  /**
+   * Each record, with its public `id` (the one search gives it), the `query` it
+   * came from, `matched_by`, and `match`: `exact`, `contains` or `fuzzy` (a
+   * typo match).
    */
   readonly matches: readonly Readonly<Record<string, unknown>>[];
+  /**
+   * The value as sent; each record carries it too.
+   */
+  readonly query: string;
+  /**
+   * Records the value matches in all.
+   */
+  readonly total: number;
 }
 
 /**
@@ -1746,6 +1783,31 @@ export interface FundingRound {
   readonly [key: string]: unknown;
 }
 
+/**
+ * One funding round a company has had at some point; every condition set holds
+ * of that round. `stages` are funding stage names as `funding_stage` takes them
+ * (`Seed`, `Series A` ...); none means any round in which the company raised
+ * money (not an acquisition, a buy-out, a secondary sale or a joint venture).
+ * `gte` / `lte` bound the round's announced date, ISO dates or Elasticsearch
+ * date math, both inclusive.
+ */
+export interface FundingRoundCondition {
+  readonly down_round?: boolean | null;
+  readonly gte?: string | null;
+  readonly investors?: readonly string[];
+  readonly lte?: string | null;
+  readonly stages?: readonly string[];
+}
+
+/**
+ * Rounds the company has had at some point, any one of which matches. "Funded
+ * in 2025": one round with `gte` 2025-01-01 and `lte` 2025-12-31. "Series A in
+ * 2026 or Series B in 2020": two rounds, each with its stage and its year.
+ */
+export interface FundingRoundsFilter {
+  readonly rounds: readonly FundingRoundCondition[];
+}
+
 export interface FundingSearchRequest {
   readonly category: "funding_round";
   /**
@@ -1804,6 +1866,14 @@ export type GeoLevel =
  * One place, pinned to a level and optionally to an entity side.
  */
 export interface GeoPlace {
+  /**
+   * Places sharing a group are one place stated together ("Chicago, IL": every
+   * level must hold); groups are alternatives. Left out on every place,
+   * included places at different levels are one group and places at one level
+   * are alternatives. `resolved_search.filters.geo` reports it where the search
+   * needed it, so it can be sent back as it came.
+   */
+  readonly group?: number | string | null;
   /**
    * Required: there is no place-name -> level resolver on the request path, so
    * `berlin` is only a city because you said so.
@@ -2360,6 +2430,10 @@ export interface MetricsResponse {
  */
 export interface NamedDocumentLookup {
   readonly by?: DocumentBy;
+  /**
+   * `next_cursor` from the previous page. Send the same body with it.
+   */
+  readonly cursor?: string | null;
   /**
    * Only these fields of each record; omit for the default projection. `*` adds
    * bulk fields (a report's body, a trend's roster), which can be very large.
@@ -2996,7 +3070,27 @@ export interface PersonLookup {
    * or `li_url` or `name`.
    */
   readonly by?: PersonBy;
-  readonly ids: readonly string[];
+  /**
+   * `next_cursor` from the previous page. Send the same body with it.
+   */
+  readonly cursor?: string | null;
+  /**
+   * Internal record ids, LinkedIn URLs or names; a name may be `{name,
+   * company}` with the person's employer (a domain, LinkedIn company page or
+   * name).
+   */
+  readonly ids: readonly (string | PersonName)[];
+}
+
+/**
+ * A person looked up by name, with their employer to tell namesakes apart.
+ */
+export interface PersonName {
+  /**
+   * The employer: its domain, LinkedIn company page or name.
+   */
+  readonly company?: string | null;
+  readonly name: string;
 }
 
 /**
@@ -3119,6 +3213,25 @@ export interface Product {
   readonly description?: string | null;
   readonly name?: string | null;
   readonly [key: string]: unknown;
+}
+
+export interface PurchaseDocument {
+  /**
+   * `invoice`: Stripe's invoice (page and PDF). `receipt`: Stripe's receipt.
+   */
+  readonly kind: "invoice" | "receipt" | (string & {});
+  /**
+   * The invoice or receipt number, when there is one.
+   */
+  readonly number: string | null;
+  /**
+   * The invoice PDF; null for a receipt.
+   */
+  readonly pdf_url: string | null;
+  /**
+   * Stripe's page for it. Expires: ask again to open it later.
+   */
+  readonly url: string;
 }
 
 export interface QuoteIn {
@@ -3909,6 +4022,10 @@ export interface SearchHit {
   readonly category: ResultCategory;
   readonly id: string;
   /**
+   * How to look this row up again; null when the row carries no identifier.
+   */
+  readonly lookup_ref: SearchHitLookupRef | null;
+  /**
    * A company or person search with `partial_matches`: how much of the search
    * this row meets, 0 to 1. 1 meets every filter; below 1 is a partial row,
    * listed after every row meeting them all. Null on other searches.
@@ -3928,10 +4045,6 @@ export interface SearchHit {
    * and on other searches.
    */
   readonly unmet: readonly UnmetFilter[] | null;
-  /**
-   * How to look this row up again; null when the row carries no identifier.
-   */
-  readonly lookup_ref: SearchHitLookupRef | null;
   readonly [key: string]: unknown;
 }
 
@@ -4280,7 +4393,19 @@ export interface TransactionOut {
    */
   readonly credits: number;
   readonly id: string;
+  /**
+   * The API key that made the call, when one did.
+   */
+  readonly key_id: string | null;
   readonly kind: string;
+  /**
+   * The `meta.request_id` of the call this charge is for, when it is one.
+   */
+  readonly request_id: string | null;
+  /**
+   * The agent run this charge settles, when it is one.
+   */
+  readonly run_id: string | null;
   /**
    * For grants: `signup`, `referral`, ...
    */

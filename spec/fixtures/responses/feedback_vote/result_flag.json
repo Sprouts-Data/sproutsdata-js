@@ -6,18 +6,18 @@
       "entity_id": "example-1.de",
       "level": "result",
       "reason_code": null,
-      "request_id": "9a3afc8869e24a4ead388e14f46fb4d5",
+      "request_id": "560de55250e840e8b3d19ec14ba93b22",
       "text": null,
       "vote": "flag",
-      "vote_id": "96256422-27c0-4f16-a3d3-69a558bb1062"
+      "vote_id": "955a9d15-e51f-44f9-9c65-7dead11f8638"
     }
   },
   "headers": {
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1998",
-    "ratelimit-reset": "37",
-    "x-request-id": "cc6542989c874f6d9b9739dd025706d2"
+    "ratelimit-reset": "17",
+    "x-request-id": "3321e198716b42d18023a1862f44a573"
   },
   "operation": "feedback_vote",
   "request": {
@@ -25,7 +25,7 @@
       "entity_category": "company",
       "entity_id": "example-1.de",
       "level": "result",
-      "request_id": "9a3afc8869e24a4ead388e14f46fb4d5",
+      "request_id": "560de55250e840e8b3d19ec14ba93b22",
       "vote": "flag"
     },
     "method": "PUT",

@@ -5,12 +5,12 @@
     "items": null,
     "level": null,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.302581Z",
+      "as_of": "2026-12-01T19:19:41.427208Z",
       "credential": "api_key",
       "credits_balance": null,
       "credits_charged": null,
       "environment": "live",
-      "request_id": "2f514591c4884f7c960acd1c31cb9ba8"
+      "request_id": "41632e3858d240b2bbed86a575dc634b"
     },
     "page": 1,
     "page_size": 20,
@@ -43,8 +43,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "2f514591c4884f7c960acd1c31cb9ba8"
+    "ratelimit-reset": "19",
+    "x-request-id": "41632e3858d240b2bbed86a575dc634b"
   },
   "operation": "filter_values",
   "request": {

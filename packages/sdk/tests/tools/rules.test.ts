@@ -13,7 +13,7 @@ import { client, companyRow, lookupOk, searchOk, similarOk, toolset } from './su
 
 const caveatsOf = (result: ToolResult): readonly string[] => ('caveats' in result ? result.caveats : []);
 const messageOf = (result: ToolResult): string => ('error' in result ? result.error.message : '');
-const rowsOf = (result: ToolResult): readonly Record<string, unknown>[] => ('total' in result ? result.results : []);
+const rowsOf = (result: ToolResult): readonly Record<string, unknown>[] => ('interpreted_as' in result ? result.results : []);
 
 describe('settings', () => {
   it('merge baseline filters per sub-key, and say when the application overrode the model', async () => {
@@ -134,7 +134,7 @@ describe('tool rules', () => {
   });
 
   it('find a search id whole, not up to a trailing newline', async () => {
-    const misses = ['a3f9c2e17b604d58', 'a3f9c2e17b604d58\n'].map((id) => ({ id, category: 'company', found: false, matches: [] }));
+    const misses = ['a3f9c2e17b604d58', 'a3f9c2e17b604d58\n'].map((id) => ({ id, query: id, category: 'company', found: false, matches: [] }));
     const { tools } = toolset([lookupOk(misses)]);
     const caveats = caveatsOf(await tools.run('sprouts_entity_lookup', { category: 'company', ids: misses.map((m) => m.id) }));
     expect(caveats).toHaveLength(1);
@@ -147,7 +147,28 @@ describe('tool rules', () => {
     const result = await tools.run('sprouts_entity_lookup', { category: 'company', ids: [hit?.id ?? ''], by: 'domain', fields: ['country'] });
     expect(sent[0]?.body).not.toHaveProperty('fields');
     const record = 'results' in result ? result.results[0] : undefined;
-    expect(Object.keys((record as { matches: Record<string, unknown>[] }).matches[0] ?? {}).sort()).toEqual(['country', 'id']);
+    const kept = (record as { matches: Record<string, unknown>[] }).matches[0] ?? {};
+    expect(Object.keys(kept).sort()).toEqual(['country', 'id', 'match']);
+    expect(kept['match']).toBe('exact');
+  });
+
+  it('send an employer with its name, and a blank one with none', async () => {
+    const { tools, sent } = toolset([lookupOk([])]);
+    await tools.run('sprouts_entity_lookup', { category: 'person', ids: ['Jane Doe', 'Ada Example', 'Alex Example'], employers: [' stripe.com ', '', '  '] });
+    expect(sent[0]?.body).toEqual({ ids: [{ name: 'Jane Doe', company: 'stripe.com' }, 'Ada Example', 'Alex Example'], by: 'auto' });
+  });
+
+  it('trim an employer as the Python SDK does', async () => {
+    const { tools, sent } = toolset([lookupOk([])]);
+    await tools.run('sprouts_entity_lookup', { category: 'person', ids: ['Jane Doe', 'Ada Example', 'Alex Example'], employers: ['\ufeffstripe.com\u3000', '\ufeff', '\x85'] });
+    expect(sent[0]?.body).toEqual({ ids: [{ name: 'Jane Doe', company: 'stripe.com' }, 'Ada Example', { name: 'Alex Example', company: '\x85' }], by: 'auto' });
+  });
+
+  it('refuse an employer on a lookup that does not read names', async () => {
+    const { tools, sent } = toolset([]);
+    const result = await tools.run('sprouts_entity_lookup', { category: 'person', ids: ['https://www.linkedin.com/in/x'], by: 'li_url', employers: ['x.com'] });
+    expect(messageOf(result)).toMatch(/^`employers` needs `by` `name` or `auto`/);
+    expect(sent).toHaveLength(0);
   });
 });
 
@@ -195,7 +216,7 @@ describe('shaping', () => {
 
   it('give rows a lookup only when lookup is offered, and count rows with none', async () => {
     expect(rowsOf(await toolset([searchOk([companyRow()])], { include: ['search'] }).tools.run('sprouts_search', { query: 'acme' }))[0]).not.toHaveProperty('lookup');
-    const bare = companyRow({ domain: undefined, linkedin_url: undefined });
+    const bare = companyRow({ domain: undefined, linkedin_url: undefined, lookup_ref: undefined });
     const result = await toolset([searchOk([bare])]).tools.run('sprouts_search', { query: 'acme' });
     expect(rowsOf(result)[0]).not.toHaveProperty('lookup');
     expect(caveatsOf(result).at(-1)).toMatch(/^rows_without_lookup: 1 of 1 rows/);

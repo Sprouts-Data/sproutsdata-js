@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.723926Z",
+        "as_of": "2026-12-01T19:19:41.748732Z",
         "domain": null,
         "quote": null,
         "source_corpus": "affiliations",
@@ -98,14 +98,14 @@
       }
     ],
     "meta": {
-      "as_of": "2026-11-26T20:16:21.723926Z",
+      "as_of": "2026-12-01T19:19:41.748732Z",
       "credential": "api_key",
-      "credits_balance": 974.43,
+      "credits_balance": 972.43,
       "credits_charged": 2.0,
       "environment": "live",
-      "request_id": "7d791eeae5cf417d93aaa7f454eeeb04"
+      "request_id": "6b87954ab5f5472b9814d935168df4ae"
     },
-    "next_cursor": "cursor-29e6a8270440f79593fb0b99",
+    "next_cursor": "cursor-0dcedd374039a8a3a0a96a2c",
     "resolved_search": {
       "anchor_matches": [],
       "category": "person",
@@ -570,8 +570,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "7d791eeae5cf417d93aaa7f454eeeb04"
+    "ratelimit-reset": "19",
+    "x-request-id": "6b87954ab5f5472b9814d935168df4ae"
   },
   "operation": "relationships",
   "request": {

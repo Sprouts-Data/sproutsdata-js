@@ -60,7 +60,7 @@ employment_history, and more) is built from a few value shapes:
 | `DateBound` | `gte` / `lte`, or a `preset` such as `'last_90_days'` (not both) | last_funding_date, hiring_recency, last_job_changed |
 | `EntityFilter` | `include` / `exclude` of `{ value, by? }` | company, investors, owned_by_organization |
 | `TextFilter` | `include`, `exclude`, `exact` | title, hiring_role, person |
-| `GeoFilter` | `places` of `{ value, level, scope?, negate? }`; `level` is `country`, `state`, `city` or `region` | geo |
+| `GeoFilter` | `places` of `{ value, level, scope?, negate?, group? }`; `level` is `country`, `state`, `city` or `region` | geo |
 | `EmploymentHistoryFilter` | `groups` of `{ company?, title?, role_started?, role_ended?, tenure_gte?, tenure_lte? }`, one group per past job | employment_history |
 
 A filter object must say something: a `TermsFilter` needs at least one value in
@@ -184,6 +184,29 @@ const city = cities.values[0];
 if (city !== undefined) {
   await client.search({ category: 'company', filters: { geo: { places: [{ value: city, level: 'city' }] } } });
 }
+```
+
+Without `group`, included places at different levels are one place stated in full
+("Chicago" in "Illinois": every level must hold), and places at one level are
+alternatives. To send several places each stated in full, give each place its `group`:
+places sharing a group are one place, and groups are alternatives.
+`resolved_search.filters.geo` reports the groups where a search needed them, so a filter
+can be sent back as it came.
+
+```ts
+const places = await client.search({
+  category: 'company',
+  filters: {
+    geo: {
+      places: [
+        { value: 'Chicago', level: 'city', group: 1 },
+        { value: 'Illinois', level: 'state', group: 1 },
+        { value: 'Portland', level: 'city', group: 2 },
+        { value: 'Oregon', level: 'state', group: 2 },
+      ],
+    },
+  },
+});
 ```
 
 ### Two-level vocabularies

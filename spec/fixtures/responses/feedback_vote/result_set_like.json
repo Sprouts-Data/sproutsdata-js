@@ -6,25 +6,25 @@
       "entity_id": null,
       "level": "result_set",
       "reason_code": null,
-      "request_id": "9a3afc8869e24a4ead388e14f46fb4d5",
+      "request_id": "560de55250e840e8b3d19ec14ba93b22",
       "text": null,
       "vote": "like",
-      "vote_id": "cac60a04-621c-4fcc-b23a-0c4b3a2b8c50"
+      "vote_id": "e5ff1745-17e1-4df5-b50d-f7c9af4a4873"
     }
   },
   "headers": {
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "37",
-    "x-request-id": "83fb1d53a4c843769e59d7db77eb83cf"
+    "ratelimit-reset": "17",
+    "x-request-id": "986609c88c754c31a07c067cf72a3a8b"
   },
   "operation": "feedback_vote",
   "request": {
     "body": {
       "entity_category": "company",
       "level": "result_set",
-      "request_id": "9a3afc8869e24a4ead388e14f46fb4d5",
+      "request_id": "560de55250e840e8b3d19ec14ba93b22",
       "vote": "like"
     },
     "method": "PUT",

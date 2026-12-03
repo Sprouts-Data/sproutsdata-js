@@ -111,8 +111,10 @@ The toolset's result object; the model receives it as JSON.
 - `caveats`: anything the server could not do, and anything your settings
   changed.
 - `request_id`.
-- A lookup answers every id, with up to three `matches` and `ambiguous: true`
-  when more than one record matched.
+- A lookup answers every id, found ones first, with its `matches`: a name shows
+  every candidate, up to 10, each saying how it matched (`match`: `exact`,
+  `contains`, `fuzzy`), with `total` and `has_more`. A person's employer goes in
+  `employers`, one per id; `next_cursor` and `cursor` page like a search.
 
 ## Errors
 

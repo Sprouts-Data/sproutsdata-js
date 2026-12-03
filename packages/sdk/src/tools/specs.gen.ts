@@ -104,7 +104,9 @@ export interface LookupArguments {
   readonly category: "company" | "person" | "patent" | "news_article" | "trend" | "market_report" | "funding_round" | "academic_report" | "job_opening";
   readonly ids: readonly (string)[];
   readonly by?: "auto" | "domain" | "li_url" | "name" | "id";
+  readonly employers?: readonly (string)[];
   readonly fields?: readonly (string)[];
+  readonly cursor?: string;
 }
 
 /** One entry per tool file in `spec/tools/`, without its strict schema (derived: `strict.ts`). */
@@ -615,11 +617,12 @@ export const TOOL_SPECS: Readonly<Record<ToolName, ToolSpecFile>> = {
   },
   sprouts_entity_lookup: {
     "name": "sprouts_entity_lookup",
-    "description": "Full records for IDENTIFIERS YOU ALREADY HOLD: domains, LinkedIn URLs, names, or record ids. Do not search for something you can look up.\n\nSay what the ids are with `by`: a company by `domain` or `li_url`, a person by `li_url` (a person has no domain), `name` for either, or `auto` (the default for both) to classify each value. A row from a search or look-alike result carries a `lookup` value: pass its value, with its `by` when it has one. A document row's `id` (`d1_...`) is its lookup value; a company row's `id` (a sealed reference, also `d1_...`) and a person row's `id` (a hash) come back not found.\n\nEvery id is answered, in order. `found: false` is a miss: we hold no record under that identifier, which is not proof the entity does not exist. `found: true` with empty `matches` means the record exists but none came back. `ambiguous: true` means several records matched (a name is not a unique key): show them rather than picking the first. At most 3 matches are shown per id. Company and person records are trimmed to a compact default set unless you name `fields`, which picks fields from the records returned.\n\nBatch ceilings: 50 ids for company and person, 100 for document categories (50 by name). Billed per record found; a miss is free.",
+    "description": "Full records for IDENTIFIERS YOU ALREADY HOLD: domains, LinkedIn URLs, names, or record ids. Do not search for something you can look up.\n\nSay what the ids are with `by`: a company by `domain` or `li_url`, a person by `li_url` (a person has no domain), `name` for either, or `auto` (the default for both) to classify each value. A row from a search or look-alike result carries a `lookup` value: pass its value, with its `by` when it has one. A document row's `id` (`d1_...`) is its lookup value; a company row's `id` (a sealed reference, also `d1_...`) and a person row's `id` (a hash) come back not found. A person looked up by name can carry their employer: `employers` holds one per id, in the same order (a domain, a LinkedIn company page or a name; `\"\"` for none). With an employer, a name is almost always one person.\n\nEvery id is answered, found ones first, as its `query`. `found: false` is a miss: we hold no record under that identifier, which is not proof the entity does not exist. `found: true` with empty `matches` means the record exists but none came back. A domain, LinkedIn URL or id finds one record. A name is not a unique key: it shows every candidate, up to 10, with `total` (how many match in all) and `has_more` (more match than are shown). Each record says how it matched in `match`: `exact`, `contains` (the name holds the words) or `fuzzy` (a typo match, given only when nothing else matched). Prefer an `exact` record and never pick the first of several: show them, or narrow the value (a person's employer, a company's domain). A `fuzzy` record is a suggestion: confirm it with the user before using it. Company and person records are trimmed to a compact default set unless you name `fields`, which picks fields from the records returned.\n\nA call answers 50 records a page and never splits a value's records across pages: `has_more` with a `next_cursor` means values remain, read by resending the same request with `cursor`.\n\nBatch ceilings: 50 ids for company and person, 100 for document categories (50 by name). Billed once per value found, however many records it shows; a miss is free.",
     "description_hints": {},
     "refused_arguments": {
       "kind": "This tool takes `category`, not `kind`.",
-      "identifiers": "This tool takes `ids`, not `identifiers`."
+      "identifiers": "This tool takes `ids`, not `identifiers`.",
+      "companies": "This tool takes `employers` (one per id, in order), not `companies`."
     },
     "input_schema": {
       "type": "object",
@@ -659,12 +662,23 @@ export const TOOL_SPECS: Readonly<Record<ToolName, ToolSpecFile>> = {
           ],
           "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default) or name (a headline, the funded company, a job title or a report title; one name can match several documents). `patent`, `trend`, `academic_report`: omit it, their ids already are record ids. Omit it for company and person only when you hold record ids."
         },
+        "employers": {
+          "type": "array",
+          "description": "Person lookups by name or `auto` only: each id's employer, in the order of `ids` (its domain, LinkedIn company page or name; `\"\"` where unknown). One per id.",
+          "items": {
+            "type": "string"
+          }
+        },
         "fields": {
           "type": "array",
           "description": "Return only these record fields. Omit for a compact default set; ask for more by name.",
           "items": {
             "type": "string"
           }
+        },
+        "cursor": {
+          "type": "string",
+          "description": "From a previous result's `next_cursor`. Resend the same request unchanged plus the cursor."
         }
       },
       "required": [
@@ -680,7 +694,7 @@ export const TOOL_SPECS: Readonly<Record<ToolName, ToolSpecFile>> = {
 export const SHAPING: ShapingSpec = {
   "list_max_entries": 15,
   "text_max_chars": 300,
-  "matches_max": 3,
+  "matches_max": 10,
   "ellipsis": "…",
   "more_marker": "… +{count} more",
   "max_results_ceiling": 25,
@@ -856,7 +870,10 @@ export const MESSAGES: MessagesSpec = {
     "by_not_valid": "`by: \"{by}\"` is not valid for `{category}`. Allowed: {allowed}.",
     "person_has_no_domain": "`by: \"domain\"` is not valid for `person`: a person has no domain. Use `li_url` or `name`.",
     "documents_take_no_filters": "`filters` are company and person filters; a `{category}` search takes `query` only here. Put the constraint in the words, or search `company` or `person`.",
-    "partial_matches_entities_only": "`partial_matches` is for company and person searches: a `{category}` matches its query or does not. Leave it out."
+    "partial_matches_entities_only": "`partial_matches` is for company and person searches: a `{category}` matches its query or does not. Leave it out.",
+    "employers_person_only": "`employers` is for person lookups: a `{category}` has no employer. Leave it out.",
+    "employers_need_name": "`employers` needs `by` `name` or `auto`: an employer narrows a name, not a `{by}`.",
+    "employers_misaligned": "`employers` holds one employer per id, in the order of `ids` (got {employers} for {ids} ids). Use \"\" for an id without one."
   },
   "caveats": {
     "degradation": "{reason}: {detail} (impact: {impact})",
@@ -871,7 +888,11 @@ export const MESSAGES: MessagesSpec = {
     "anchors_zero_weight": "anchors_zero_weight: {names} — weight 0, so no influence on the result.",
     "anchors_removed": "anchors_removed: {ids} — returned as a look-alike of itself and removed.",
     "search_ids_not_found": "search_ids_not_found: {ids} — these look like the id a search gives a company row (a sealed reference) or a person row (a hash), which no lookup resolves. Look the row up by its `lookup` value (a company's domain or LinkedIn page, a person's LinkedIn URL); this miss does not mean the record is not held.",
-    "record_unavailable": "record_unavailable: {ids} — resolved, but no record came back. This is not a miss."
+    "record_unavailable": "record_unavailable: {ids} — resolved, but no record came back. This is not a miss.",
+    "fuzzy_matches": "fuzzy_matches: {values} — matched only by a close spelling (`match: \"fuzzy\"`): a suggestion, not an answer. Confirm with the user before using these records.",
+    "more_candidates_person": "more_candidates: {values} — each matches more people than are shown (`total`). Look them up again with each person's employer (`employers`).",
+    "more_candidates_company": "more_candidates: {values} — each matches more companies than are shown (`total`). Look them up by domain or LinkedIn page instead.",
+    "more_candidates": "more_candidates: {values} — each matches more records than are shown (`total`). Use more of the name."
   },
   "errors": {
     "unknown_tool": "No tool named `{name}` is available here. Available: {available}.",

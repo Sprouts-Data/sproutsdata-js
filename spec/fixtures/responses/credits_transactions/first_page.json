@@ -4,35 +4,53 @@
     "results": [
       {
         "action": "dsp.enrichment",
-        "balance_after": 951.43,
-        "created_at": "2026-11-26T20:16:22.636447Z",
+        "balance_after": 949.43,
+        "created_at": "2026-12-01T19:19:42.499116Z",
         "credits": -10.0,
+        "id": "txn_35",
+        "kind": "hold_capture",
+        "source": null
+      },
+      {
+        "action": "dsp.enrichment",
+        "balance_after": 959.43,
+        "created_at": "2026-12-01T19:19:42.476961Z",
+        "credits": -1.0,
+        "id": "txn_34",
+        "kind": "hold_capture",
+        "source": null
+      },
+      {
+        "action": "dsp.enrichment",
+        "balance_after": 960.43,
+        "created_at": "2026-12-01T19:19:42.404556Z",
+        "credits": -1.0,
         "id": "txn_33",
         "kind": "hold_capture",
         "source": null
       },
       {
-        "action": "dsp.enrichment",
+        "action": "dsp.org_chart",
         "balance_after": 961.43,
-        "created_at": "2026-11-26T20:16:22.598651Z",
+        "created_at": "2026-12-01T19:19:41.818330Z",
         "credits": -1.0,
         "id": "txn_32",
-        "kind": "hold_capture",
+        "kind": "charge",
         "source": null
       },
       {
-        "action": "dsp.enrichment",
+        "action": "dsp.org_chart",
         "balance_after": 962.43,
-        "created_at": "2026-11-26T20:16:22.469460Z",
+        "created_at": "2026-12-01T19:19:41.812101Z",
         "credits": -1.0,
         "id": "txn_31",
-        "kind": "hold_capture",
+        "kind": "charge",
         "source": null
       },
       {
         "action": "dsp.org_chart",
         "balance_after": 963.43,
-        "created_at": "2026-11-26T20:16:21.850407Z",
+        "created_at": "2026-12-01T19:19:41.805101Z",
         "credits": -1.0,
         "id": "txn_30",
         "kind": "charge",
@@ -41,7 +59,7 @@
       {
         "action": "dsp.org_chart",
         "balance_after": 964.43,
-        "created_at": "2026-11-26T20:16:21.839628Z",
+        "created_at": "2026-12-01T19:19:41.799208Z",
         "credits": -1.0,
         "id": "txn_29",
         "kind": "charge",
@@ -50,34 +68,34 @@
       {
         "action": "dsp.org_chart",
         "balance_after": 965.43,
-        "created_at": "2026-11-26T20:16:21.819189Z",
+        "created_at": "2026-12-01T19:19:41.793604Z",
         "credits": -1.0,
         "id": "txn_28",
         "kind": "charge",
         "source": null
       },
       {
-        "action": "dsp.org_chart",
+        "action": "dsp.relationships.ask",
         "balance_after": 966.43,
-        "created_at": "2026-11-26T20:16:21.807666Z",
-        "credits": -1.0,
+        "created_at": "2026-12-01T19:19:41.786663Z",
+        "credits": -2.0,
         "id": "txn_27",
         "kind": "charge",
         "source": null
       },
       {
-        "action": "dsp.org_chart",
-        "balance_after": 967.43,
-        "created_at": "2026-11-26T20:16:21.794714Z",
-        "credits": -1.0,
+        "action": "dsp.relationships",
+        "balance_after": 968.43,
+        "created_at": "2026-12-01T19:19:41.770021Z",
+        "credits": -2.0,
         "id": "txn_26",
         "kind": "charge",
         "source": null
       },
       {
-        "action": "dsp.relationships.ask",
-        "balance_after": 968.43,
-        "created_at": "2026-11-26T20:16:21.781875Z",
+        "action": "dsp.relationships",
+        "balance_after": 970.43,
+        "created_at": "2026-12-01T19:19:41.757465Z",
         "credits": -2.0,
         "id": "txn_25",
         "kind": "charge",
@@ -85,44 +103,44 @@
       },
       {
         "action": "dsp.relationships",
-        "balance_after": 970.43,
-        "created_at": "2026-11-26T20:16:21.756545Z",
+        "balance_after": 972.43,
+        "created_at": "2026-12-01T19:19:41.745434Z",
         "credits": -2.0,
         "id": "txn_24",
         "kind": "charge",
         "source": null
       },
       {
-        "action": "dsp.relationships",
-        "balance_after": 972.43,
-        "created_at": "2026-11-26T20:16:21.736500Z",
-        "credits": -2.0,
-        "id": "txn_23",
-        "kind": "charge",
-        "source": null
-      },
-      {
-        "action": "dsp.relationships",
-        "balance_after": 974.43,
-        "created_at": "2026-11-26T20:16:21.719539Z",
-        "credits": -2.0,
-        "id": "txn_22",
-        "kind": "charge",
-        "source": null
-      },
-      {
         "action": "dsp.agent.run.medium",
-        "balance_after": 976.43,
-        "created_at": "2026-11-26T20:16:21.585373Z",
+        "balance_after": 974.43,
+        "created_at": "2026-12-01T19:19:41.670458Z",
         "credits": -8.5,
-        "id": "txn_21",
+        "id": "txn_23",
         "kind": "hold_capture",
         "source": null
       },
       {
         "action": "dsp.entities",
+        "balance_after": 982.93,
+        "created_at": "2026-12-01T19:19:41.633343Z",
+        "credits": -1.0,
+        "id": "txn_22",
+        "kind": "charge",
+        "source": null
+      },
+      {
+        "action": "dsp.entities",
+        "balance_after": 983.93,
+        "created_at": "2026-12-01T19:19:41.616891Z",
+        "credits": -1.0,
+        "id": "txn_21",
+        "kind": "charge",
+        "source": null
+      },
+      {
+        "action": "dsp.entities",
         "balance_after": 984.93,
-        "created_at": "2026-11-26T20:16:21.520798Z",
+        "created_at": "2026-12-01T19:19:41.601441Z",
         "credits": -1.0,
         "id": "txn_20",
         "kind": "charge",
@@ -131,7 +149,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 985.93,
-        "created_at": "2026-11-26T20:16:21.494905Z",
+        "created_at": "2026-12-01T19:19:41.584369Z",
         "credits": -1.0,
         "id": "txn_19",
         "kind": "charge",
@@ -140,7 +158,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 986.93,
-        "created_at": "2026-11-26T20:16:21.470775Z",
+        "created_at": "2026-12-01T19:19:41.570189Z",
         "credits": -1.0,
         "id": "txn_18",
         "kind": "charge",
@@ -149,7 +167,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 987.93,
-        "created_at": "2026-11-26T20:16:21.448656Z",
+        "created_at": "2026-12-01T19:19:41.554877Z",
         "credits": -1.0,
         "id": "txn_17",
         "kind": "charge",
@@ -158,7 +176,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 988.93,
-        "created_at": "2026-11-26T20:16:21.427732Z",
+        "created_at": "2026-12-01T19:19:41.538970Z",
         "credits": -1.0,
         "id": "txn_16",
         "kind": "charge",
@@ -167,7 +185,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 989.93,
-        "created_at": "2026-11-26T20:16:21.408205Z",
+        "created_at": "2026-12-01T19:19:41.523194Z",
         "credits": -1.0,
         "id": "txn_15",
         "kind": "charge",
@@ -176,7 +194,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 990.93,
-        "created_at": "2026-11-26T20:16:21.388667Z",
+        "created_at": "2026-12-01T19:19:41.503227Z",
         "credits": -1.0,
         "id": "txn_14",
         "kind": "charge",
@@ -185,7 +203,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 991.93,
-        "created_at": "2026-11-26T20:16:21.365419Z",
+        "created_at": "2026-12-01T19:19:41.482053Z",
         "credits": -1.0,
         "id": "txn_13",
         "kind": "charge",
@@ -194,7 +212,7 @@
       {
         "action": "dsp.entities",
         "balance_after": 992.93,
-        "created_at": "2026-11-26T20:16:21.342894Z",
+        "created_at": "2026-12-01T19:19:41.463671Z",
         "credits": -1.0,
         "id": "txn_12",
         "kind": "charge",
@@ -203,7 +221,7 @@
       {
         "action": "dsp.similar",
         "balance_after": 993.93,
-        "created_at": "2026-11-26T20:16:21.288092Z",
+        "created_at": "2026-12-01T19:19:41.416612Z",
         "credits": -2.0,
         "id": "txn_11",
         "kind": "charge",
@@ -212,7 +230,7 @@
       {
         "action": "dsp.search.auto",
         "balance_after": 995.93,
-        "created_at": "2026-11-26T20:16:21.272827Z",
+        "created_at": "2026-12-01T19:19:41.406276Z",
         "credits": -0.595,
         "id": "txn_10",
         "kind": "charge",
@@ -221,7 +239,7 @@
       {
         "action": "dsp.search.auto",
         "balance_after": 996.525,
-        "created_at": "2026-11-26T20:16:21.261071Z",
+        "created_at": "2026-12-01T19:19:41.395431Z",
         "credits": -0.595,
         "id": "txn_9",
         "kind": "charge",
@@ -230,7 +248,7 @@
       {
         "action": "dsp.search.fast",
         "balance_after": 997.12,
-        "created_at": "2026-11-26T20:16:21.241407Z",
+        "created_at": "2026-12-01T19:19:41.376486Z",
         "credits": -0.5,
         "id": "txn_8",
         "kind": "charge",
@@ -239,7 +257,7 @@
       {
         "action": "dsp.search.auto",
         "balance_after": 997.62,
-        "created_at": "2026-11-26T20:16:21.228632Z",
+        "created_at": "2026-12-01T19:19:41.365225Z",
         "credits": -0.595,
         "id": "txn_7",
         "kind": "charge",
@@ -248,7 +266,7 @@
       {
         "action": "dsp.search.auto",
         "balance_after": 998.215,
-        "created_at": "2026-11-26T20:16:21.216455Z",
+        "created_at": "2026-12-01T19:19:41.353245Z",
         "credits": -0.595,
         "id": "txn_6",
         "kind": "charge",
@@ -257,7 +275,7 @@
       {
         "action": "dsp.search.auto",
         "balance_after": 998.81,
-        "created_at": "2026-11-26T20:16:21.203775Z",
+        "created_at": "2026-12-01T19:19:41.341778Z",
         "credits": -0.595,
         "id": "txn_5",
         "kind": "charge",
@@ -266,7 +284,7 @@
       {
         "action": "dsp.search.auto",
         "balance_after": 999.405,
-        "created_at": "2026-11-26T20:16:21.186093Z",
+        "created_at": "2026-12-01T19:19:41.323821Z",
         "credits": -0.595,
         "id": "txn_4",
         "kind": "charge",
@@ -275,7 +293,7 @@
       {
         "action": null,
         "balance_after": 1000.0,
-        "created_at": "2026-11-26T20:16:19.268462Z",
+        "created_at": "2026-12-01T19:19:40.064902Z",
         "credits": 1000.0,
         "id": "txn_1",
         "kind": "grant",
@@ -287,8 +305,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "37",
-    "x-request-id": "67578f138fa94535ae9e60fa1a365ddf"
+    "ratelimit-reset": "17",
+    "x-request-id": "5687f04f33ea44d091e7038a23a16d71"
   },
   "operation": "credits_transactions",
   "request": {

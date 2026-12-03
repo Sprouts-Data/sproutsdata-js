@@ -192,7 +192,12 @@
       "name": "entities_academic_reports",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -201,7 +206,12 @@
       "name": "entities_companies",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -210,7 +220,12 @@
       "name": "entities_fundings",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -219,7 +234,12 @@
       "name": "entities_job_openings",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -228,7 +248,12 @@
       "name": "entities_market_reports",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -237,7 +262,12 @@
       "name": "entities_news",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -246,7 +276,12 @@
       "name": "entities_patents",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -255,7 +290,12 @@
       "name": "entities_persons",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "POST",
@@ -264,7 +304,12 @@
       "name": "entities_trends",
       "class": "keyed",
       "response": "json",
-      "idempotency": "optional"
+      "idempotency": "optional",
+      "paging": {
+        "style": "cursor",
+        "cursor_in": "body",
+        "items": "results"
+      }
     },
     {
       "method": "GET",
@@ -638,6 +683,11 @@
       "method": "GET",
       "path": "/v1/credits/purchases/{purchase_id}",
       "reason": "The dashboard's billing page; buying credits and auto top-up are dashboard-only, so an API key gets 403 credits.purchase_not_allowed on the writes."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/credits/purchases/{purchase_id}/document",
+      "reason": "The dashboard's billing page: a paid purchase's invoice or receipt, dashboard-only like the purchases themselves."
     },
     {
       "method": "GET",

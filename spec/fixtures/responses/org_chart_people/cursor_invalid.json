@@ -4,7 +4,7 @@
     "detail": "The request changed between pages. A cursor is only valid for the exact search that produced it.",
     "instance": "/v1/org-chart/people",
     "next_step": "Send `next_cursor` exactly as received, with the same body as the first page.",
-    "request_id": "7a75e13d8173401bb9ef890e17aae708",
+    "request_id": "0b79f94f5c594190a77726a1ed818dab",
     "status": 422,
     "title": "Invalid cursor",
     "type": "https://dashboard.sproutsdata.ai/errors/pagination-cursor-invalid"
@@ -13,8 +13,8 @@
     "content-type": "application/problem+json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1997",
-    "ratelimit-reset": "39",
-    "x-request-id": "7a75e13d8173401bb9ef890e17aae708"
+    "ratelimit-reset": "19",
+    "x-request-id": "0b79f94f5c594190a77726a1ed818dab"
   },
   "operation": "org_chart_people",
   "request": {
@@ -24,7 +24,7 @@
         "seniority": "manager"
       },
       "company_ref": "d1_cxClVTpId3XUN3Qkbk7Dx1jQddd-NYikABazRw",
-      "cursor": "cursor-3101a7c02db069ac874ce224"
+      "cursor": "cursor-3027f05d69f499becb0bea37"
     },
     "method": "POST",
     "path": "/v1/org-chart/people",

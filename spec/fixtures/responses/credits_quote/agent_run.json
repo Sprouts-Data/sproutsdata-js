@@ -1,6 +1,6 @@
 {
   "body": {
-    "available": 950.43,
+    "available": 948.43,
     "basis": "run",
     "covered": true,
     "credits": 42.5,
@@ -11,8 +11,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1996",
-    "ratelimit-reset": "37",
-    "x-request-id": "8aebbe91f930418c86df180e8da27a6f"
+    "ratelimit-reset": "17",
+    "x-request-id": "446568ca81eb49d08b0edc95f6308f20"
   },
   "operation": "credits_quote",
   "request": {

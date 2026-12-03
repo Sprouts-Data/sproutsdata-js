@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.761411Z",
+        "as_of": "2026-12-01T19:19:41.772025Z",
         "domain": null,
         "quote": null,
         "source_corpus": "affiliations",
@@ -14,12 +14,12 @@
     "degradation": [],
     "has_more": false,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.761411Z",
+      "as_of": "2026-12-01T19:19:41.772025Z",
       "credential": "api_key",
-      "credits_balance": 970.43,
+      "credits_balance": 968.43,
       "credits_charged": 2.0,
       "environment": "live",
-      "request_id": "01f1dce3c8a94aee8de3a9fe6da2d0d7"
+      "request_id": "fe2a4b2a8bec438491ed8edc0dbbcc8e"
     },
     "next_cursor": null,
     "resolved_search": {
@@ -135,8 +135,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1999",
-    "ratelimit-reset": "39",
-    "x-request-id": "01f1dce3c8a94aee8de3a9fe6da2d0d7"
+    "ratelimit-reset": "19",
+    "x-request-id": "fe2a4b2a8bec438491ed8edc0dbbcc8e"
   },
   "operation": "relationships_institutions",
   "request": {

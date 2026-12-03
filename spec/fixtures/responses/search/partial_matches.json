@@ -2,7 +2,7 @@
   "body": {
     "attribution": [
       {
-        "as_of": "2026-11-26T20:16:21.239932Z",
+        "as_of": "2026-12-01T19:19:41.375417Z",
         "domain": null,
         "quote": null,
         "source_corpus": "gtm_index",
@@ -13,14 +13,14 @@
     "degradation": [],
     "has_more": true,
     "meta": {
-      "as_of": "2026-11-26T20:16:21.239932Z",
+      "as_of": "2026-12-01T19:19:41.375417Z",
       "credential": "api_key",
       "credits_balance": 997.12,
       "credits_charged": 0.5,
       "environment": "live",
-      "request_id": "9c33cb94c2094967bdff88546cf3e7a8"
+      "request_id": "c72da3f31bfc4a61b84f1273929c9a58"
     },
-    "next_cursor": "cursor-531d273adb46614f6ebeedbb",
+    "next_cursor": "cursor-1344d11f2fcb2f22ca30714f",
     "resolved_search": {
       "anchor_matches": [],
       "category": "company",
@@ -95,6 +95,11 @@
         "linkedin_followers": 48210,
         "linkedin_url": "https://www.linkedin.com/company/example-0",
         "listing_status": "private",
+        "lookup_ref": {
+          "by": "domain",
+          "id": "example-0.de",
+          "route": "/v1/entities/companies"
+        },
         "match_score": 1.0,
         "matched_filters": [
           "employee_count",
@@ -174,6 +179,11 @@
         "linkedin_followers": 48210,
         "linkedin_url": "https://www.linkedin.com/company/example-1",
         "listing_status": "private",
+        "lookup_ref": {
+          "by": "domain",
+          "id": "example-1.de",
+          "route": "/v1/entities/companies"
+        },
         "match_score": 1.0,
         "matched_filters": [
           "employee_count",
@@ -253,6 +263,11 @@
         "linkedin_followers": 48210,
         "linkedin_url": "https://www.linkedin.com/company/example-2",
         "listing_status": "private",
+        "lookup_ref": {
+          "by": "domain",
+          "id": "example-2.de",
+          "route": "/v1/entities/companies"
+        },
         "match_score": 0.9,
         "matched_filters": [
           "employee_count"
@@ -339,6 +354,11 @@
         "linkedin_followers": 48210,
         "linkedin_url": "https://www.linkedin.com/company/example-3",
         "listing_status": "private",
+        "lookup_ref": {
+          "by": "domain",
+          "id": "example-3.de",
+          "route": "/v1/entities/companies"
+        },
         "match_score": 0.89,
         "matched_filters": [
           "employee_count"
@@ -391,8 +411,8 @@
     "content-type": "application/json",
     "ratelimit-limit": "2000",
     "ratelimit-remaining": "1995",
-    "ratelimit-reset": "39",
-    "x-request-id": "9c33cb94c2094967bdff88546cf3e7a8"
+    "ratelimit-reset": "19",
+    "x-request-id": "c72da3f31bfc4a61b84f1273929c9a58"
   },
   "operation": "search",
   "request": {
