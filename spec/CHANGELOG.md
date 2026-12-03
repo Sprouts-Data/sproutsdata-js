@@ -10,6 +10,12 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-03 — one attempt waits 120 seconds for its answer
+
+- **defaults.json** (version 10): `timeout_seconds` 120 (was 60), how long one attempt waits
+  for its answer: well past the API's 25-second budget per request and a Tools run start's
+  20-second wait, so a slow network or proxy is not taken for a lost answer.
+
 ## 2026-12-03 — a wait lasts as long as the work can
 
 - **defaults.json** (version 9): each wait's `deadline_seconds` is now the longest the work

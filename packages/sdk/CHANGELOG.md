@@ -25,6 +25,9 @@ every changed call with its replacement.
 
 ### Changed
 
+- **A call waits 120 seconds for its answer by default** (`timeoutMs` 120,000; was 60,000):
+  well past the API's own 25-second budget per request and a Tools run start's 20-second wait.
+  `timeoutMs` still sets it per client or per call.
 - **`wait` waits as long as the work can take**: `runs.wait` 6,600,000 ms by default (was
   900,000: the longest tier runs 90 minutes, then settles), `enrichment.wait` 23,400,000 (was
   1,800,000: the API stops a job at 6 hours) and `tools.runs.wait` 7,800,000 (a Tools run may

@@ -210,7 +210,7 @@ requests a minute per endpoint.
 |---|---|---|
 | `apiKey` | `SPROUTS_API_KEY` | none: required |
 | `baseUrl` | `SPROUTS_BASE_URL` | `https://api.sproutsdata.ai` |
-| `timeoutMs` | | `60000` |
+| `timeoutMs` | | `120000` |
 | `maxRetries` | | `2` |
 | `defaultHeaders`, `fetch`, `onResponse` | | none |
 

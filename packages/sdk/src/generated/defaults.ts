@@ -49,7 +49,7 @@ export const DEFAULTS: Defaults = {
   exportHeaders: { creditsCharged: "x-credits-charged", fieldTier: "x-export-field-tier", rows: "x-export-row-count", skipped: "x-export-skipped" },
   env: { apiKey: "SPROUTS_API_KEY", baseUrl: "SPROUTS_BASE_URL" },
   deprecatedEnv: { apiKey: "SPROUTSDATA_API_KEY", baseUrl: "SPROUTSDATA_BASE_URL" },
-  timeoutMs: 60000,
+  timeoutMs: 120000,
   maxRetries: 2,
   backoff: { initialMs: 500, capMs: 8000 },
   streamIdleTimeoutMs: 60000,

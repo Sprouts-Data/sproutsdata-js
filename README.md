@@ -119,7 +119,7 @@ Redirects are never followed. See [Errors and retries](docs/errors.md).
 ## Configuration
 
 `apiKey` / `SPROUTS_API_KEY`, `baseUrl` / `SPROUTS_BASE_URL` (default
-`https://api.sproutsdata.ai`, `https://` only), `timeoutMs` (default 60
+`https://api.sproutsdata.ai`, `https://` only), `timeoutMs` (default 120
 seconds), `maxRetries`, `defaultHeaders`, `fetch` and `onResponse`. See
 [Authentication](docs/authentication.md#configuration).
 
