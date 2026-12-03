@@ -58,9 +58,9 @@ console.log(run.status, run.units, 'records', run.cost.credits_charged, 'credits
 
 `start` waits up to `wait_seconds` (the API's default 10, at most 20) for the run to end. A
 run that takes longer answers `queued` or `running`: `wait` follows it, polling every 2 s at
-first and at most every 10 s, and gives up after 15 minutes (`maxWaitMs`; `null` waits as
-long as it takes) with `WaitTimeoutError`, whose `last` is the run as last read. A tool that
-lists records may run up to two hours; the run goes on server-side either way.
+first and at most every 10 s, and gives up after 2 hours 10 minutes, the longest a tool's run
+can take (`maxWaitMs`; `null` waits as long as it takes), with `WaitTimeoutError`, whose `last`
+is the run as last read; the run goes on server-side either way.
 
 A run ends `succeeded`, `no_match` (nothing found), `rejected` (the input was refused),
 `failed`, `cancelled`, `expired` (past its `deadline_at`) or `unresolved` (its outcome is

@@ -53,8 +53,8 @@ export const DEFAULTS: Defaults = {
   maxRetries: 2,
   backoff: { initialMs: 500, capMs: 8000 },
   streamIdleTimeoutMs: 60000,
-  runWait: { deadlineMs: 900000, pollInitialMs: 3000, pollMultiplier: 1.5, pollMaxMs: 15000 },
+  runWait: { deadlineMs: 6600000, pollInitialMs: 3000, pollMultiplier: 1.5, pollMaxMs: 15000 },
   exportWait: { deadlineMs: 900000, pollInitialMs: 2000, pollMultiplier: 1.5, pollMaxMs: 10000 },
-  enrichmentWait: { deadlineMs: 1800000, pollInitialMs: 2000, pollMultiplier: 1.5, pollMaxMs: 30000 },
-  toolsRunWait: { deadlineMs: 900000, pollInitialMs: 2000, pollMultiplier: 1.5, pollMaxMs: 10000 },
+  enrichmentWait: { deadlineMs: 23400000, pollInitialMs: 2000, pollMultiplier: 1.5, pollMaxMs: 30000 },
+  toolsRunWait: { deadlineMs: 7800000, pollInitialMs: 2000, pollMultiplier: 1.5, pollMaxMs: 10000 },
 };

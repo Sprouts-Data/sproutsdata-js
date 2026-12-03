@@ -10,6 +10,35 @@ in `tools/` and the behavioural cases in `conformance/`.
 
 ---
 
+## 2026-12-03 — a wait lasts as long as the work can
+
+- **defaults.json** (version 9): each wait's `deadline_seconds` is now the longest the work
+  can run at the API and settle, so `wait()` never gives up on work that can still finish:
+  `run_wait` 6,600 (was 900: the longest tier runs 90 minutes), `enrichment_wait` 23,400 (was
+  1,800: the API stops a job at 6 hours), `tools_run_wait` 7,800 (was 900: a Tools run may
+  take 2 hours). `export_wait` stays 900 (an export job is stopped at 10 minutes). Polling is
+  unchanged.
+
+## 2026-12-03 — the Tools API
+
+- **tools-api.json** (new): the Tools API at `/tools/v1/*`, a catalog of data tools run by id
+  (`<area>/<name>`), extending openapi.json (its refusals use the same `Problem`). The routes,
+  their ids and path parameters are the API's; parameters, bodies and answers are typed. Prices
+  are the API's: `price.basis` `per_10_records` or `per_call` (an open string), `record_block`,
+  `max_credits`; a quote's `max_credits` is what a run of that input holds. A run's `cost` is 0
+  until the run is settled.
+- **routes.json** (version 6): ten Tools routes; a run start is `keyed`, its key required
+  (the API answers the same run for 24 hours). Deleting a run, its events and the deprecated
+  usage route are not wrapped.
+- **error-codes.json** (version 8): the `tools.*` codes; the codes a finished run carries in
+  its `error` are under `run_codes`, never an HTTP answer.
+- **retry-policy.json** (version 6): `tools.not_priced`, `tools.units_mismatch`,
+  `tools.too_many_runs`, `tools.spend_cap_exceeded` and `tools.tool_disabled` are never
+  retried.
+- **surface-map.json** (version 3): the `tools` group. **defaults.json**: `tools_run_wait`.
+- **fixtures**: every Tools route, recorded. **conformance**: an unpriced tool is never
+  retried; a run start that timed out is repeated with its key.
+
 ## 2026-12-03 — invalid keys, unknown org chart companies and reused keys have their own codes
 
 - **openapi.json**: a location filter's place (`GeoPlace`) takes `group`: places sharing

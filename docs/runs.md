@@ -125,7 +125,8 @@ if (going.progress) console.log(going.progress.stage, going.progress.percent, go
 `wait` polls `retrieve` until the run settles (`completed`, `failed` or
 `cancelled`) and returns it. A failed or cancelled run is returned, not thrown.
 Polling starts at `pollIntervalMs` (default 3 seconds) and waits half again
-longer each time, to at most 15 seconds. After `maxWaitMs` (default 15 minutes;
+longer each time, to at most 15 seconds. After `maxWaitMs` (default 110 minutes: the
+longest tier runs 90 minutes, then settles;
 `null` waits for as long as it takes) it throws `WaitTimeoutError`, whose `last`
 is the last state seen; the run goes on server-side. Your `signal` stops the
 wait at once.

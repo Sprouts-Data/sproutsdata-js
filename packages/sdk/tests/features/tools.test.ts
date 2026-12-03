@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { DEFAULTS } from '../../src/generated/defaults.js';
 import { ClientValidationError, ConcurrencyLimitError, ConflictError, FeatureNotAvailableError, InvalidRequestError, PermissionDeniedError, WaitTimeoutError } from '../../src/core/errors.js';
 import { ToolRuns, Tools } from '../../src/resources/tools.js';
 import type { ToolRunResult } from '../../src/types/index.js';
@@ -151,8 +152,8 @@ describe('tools', () => {
     expect(error).toBeInstanceOf(WaitTimeoutError);
     expect((error as WaitTimeoutError).last).toMatchObject({ status: 'running' });
     expect(r.clock.sleeps.slice(0, 5)).toEqual([2000, 3000, 4500, 6750, 10_000]);
-    expect(waited()).toBeGreaterThan(890_000);
-    expect(waited()).toBeLessThanOrEqual(900_000);
+    expect(waited()).toBeGreaterThan(DEFAULTS.toolsRunWait.deadlineMs - 10_000);
+    expect(waited()).toBeLessThanOrEqual(DEFAULTS.toolsRunWait.deadlineMs);
   });
 
   it('T7: runs are listed by cursor', async () => {

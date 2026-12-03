@@ -25,6 +25,11 @@ every changed call with its replacement.
 
 ### Changed
 
+- **`wait` waits as long as the work can take**: `runs.wait` 6,600,000 ms by default (was
+  900,000: the longest tier runs 90 minutes, then settles), `enrichment.wait` 23,400,000 (was
+  1,800,000: the API stops a job at 6 hours) and `tools.runs.wait` 7,800,000 (a Tools run may
+  take 2 hours). `exports.wait` stays 900,000. `maxWaitMs` still takes a shorter limit, or
+  `null` for none.
 - **The search tool defaults to `auto`** (was `fast`): a model that writes a place, size
   or industry in `query` now gets them applied as filters. Its `mode` text says so, and
   that `fast` applies only the filters sent. A document search's description says the

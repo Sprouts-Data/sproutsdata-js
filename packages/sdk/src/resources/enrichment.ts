@@ -67,7 +67,7 @@ export class Enrichment extends Resource {
   /**
    * Poll `retrieve` until the job ends (`completed`, `failed` or `cancelled`), passing `options`
    * to each poll: 2 s before the second poll, each wait half again longer up to 30 s, for up to
-   * 30 minutes. A failed or cancelled job is returned, not thrown: it is charged for the values
+   * 6.5 hours (the API stops a job at 6 hours). A failed or cancelled job is returned, not thrown: it is charged for the values
    * it found before it stopped.
    *
    * @throws {WaitTimeoutError} The job had not ended in time. It goes on server-side;

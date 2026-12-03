@@ -143,7 +143,8 @@ export interface WaitOptions {
    */
   readonly pollIntervalMs?: number;
   /**
-   * Give up after this long (default 900,000 ms; 1,800,000 for an enrichment job); `null`
+   * Give up after this long: by default as long as the work can take at the API (an agent run
+   * 6,600,000 ms, an enrichment job 23,400,000, a Tools run 7,800,000, an export 900,000); `null`
    * waits for as long as it takes. Zero or more: anything else throws `ClientValidationError`.
    */
   readonly maxWaitMs?: number | null;

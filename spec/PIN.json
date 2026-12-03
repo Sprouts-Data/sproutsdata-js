@@ -1,8 +1,8 @@
 {
   "source": "sproutsdata-py/spec",
-  "source_commit": "68fe738af9111145dcec63427cf6d06e4cad910f",
+  "source_commit": "29aa9d0a42c7382ce7e01708909f4ea69c19e6e6",
   "files": {
-    "CHANGELOG.md": "615adc9abe1472db63ae525a71a1048988ad1bacf98515e38bd7ee72e863a600",
+    "CHANGELOG.md": "900bec93e80b2821c1c511de1fa99984f23490b9cdb00bdfb05995b6ca1eeff6",
     "conformance/README.md": "ea37eb4d56cf38b7c954b1ece34d28d643d1f67e494fe7bd1ddec0ac1811c092",
     "conformance/cases/envelope/api-key-header.json": "fbac53a796f451f6ca5aba3f2ed6fbbae85e1c9e5f2441293a8c1ac2fc524b8f",
     "conformance/cases/envelope/export-202-is-a-job.json": "78c8730857c698285445c8c97321c8e311ffac59e60b535f7cd03a052c24c12d",
@@ -81,7 +81,7 @@
     "conformance/cases/retry/tools-not-priced-is-never-retried.json": "6610fa3cd0d80ea3bb866c6363db2919987a6349b200340672a13e68ec3ff6c0",
     "conformance/cases/retry/tools-run-start-upstream-timeout-answers-the-same-run.json": "54e9a01aec676fa8bae27b17261b233103dae805125393d3223669c0a89e5c0a",
     "conformance/cases/retry/upstream-timeout-is-retried.json": "4a3296aedb4006ef79cfd3f5cc38e8fc0db04e06540e534cd9a0c0042f0d804e",
-    "defaults.json": "43904458b4c8f12b53342a7f66469b9c44ab0f7bd3bd73c97e503b1b6158746c",
+    "defaults.json": "7c359c0ed167463b23f5ca180bb9649ca0ecf3cb15df943fd33983ea4a779678",
     "error-codes.json": "693fbab8191e20683816a9a8cee765c4118540f1e35d289391374486c59a9e29",
     "fixtures/responses/coverage/all.json": "050c9157c0017fd24ea00c950d603ea160dfa1076bf50e2fcc2097d074c11a4c",
     "fixtures/responses/credits_quote/agent_run.json": "0d0c89966f0ab47b0729b12f7c79dd796131b52be70bef11350907f11d91c50e",

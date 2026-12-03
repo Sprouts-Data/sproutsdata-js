@@ -1,6 +1,6 @@
 {
-  "$comment": "Configuration defaults every SDK applies. Durations are in seconds here; the JS SDK takes milliseconds at its API surface and converts. Resolution order for a setting is always: the argument, then the environment variable, then the deprecated environment variable (with a warning naming its replacement), then the default below. The key rules mirror the API's (keys are issued as sk_dsp_live_<secret>, and the retired sk_dsp_test_ keys are refused at exchange; a key has the sk_dsp_ prefix, at most 200 characters, printable ASCII): a key that breaks them is refused locally, before any request, because the server would only answer a bare 401.",
-  "version": 8,
+  "$comment": "Configuration defaults every SDK applies. Durations are in seconds here; the JS SDK takes milliseconds at its API surface and converts. Resolution order for a setting is always: the argument, then the environment variable, then the deprecated environment variable (with a warning naming its replacement), then the default below. The key rules mirror the API's (keys are issued as sk_dsp_live_<secret>, and the retired sk_dsp_test_ keys are refused at exchange; a key has the sk_dsp_ prefix, at most 200 characters, printable ASCII): a key that breaks them is refused locally, before any request, because the server would only answer a bare 401. A wait's `deadline_seconds` is the longest the work can run at the API, and the time it takes to settle, so a wait never gives up on work that can still finish: an agent run 90 minutes at its longest tier, then up to 20 to settle (6,600 s); an enrichment job up to 6 hours, when the API stops it (23,400 s); a Tools run up to 2 hours (7,800 s); an export job up to 10 minutes (900 s).",
+  "version": 9,
   "base_url": "https://api.sproutsdata.ai",
   "base_url_rule": "https:// is required. Plain http:// is accepted only when the host is one of plain_http_hosts.",
   "plain_http_hosts": [
@@ -68,7 +68,7 @@
   "follow_redirects": false,
   "stream_idle_timeout_seconds": 60,
   "run_wait": {
-    "deadline_seconds": 900,
+    "deadline_seconds": 6600,
     "poll_initial_seconds": 3,
     "poll_multiplier": 1.5,
     "poll_max_seconds": 15
@@ -80,13 +80,13 @@
     "poll_max_seconds": 10
   },
   "enrichment_wait": {
-    "deadline_seconds": 1800,
+    "deadline_seconds": 23400,
     "poll_initial_seconds": 2,
     "poll_multiplier": 1.5,
     "poll_max_seconds": 30
   },
   "tools_run_wait": {
-    "deadline_seconds": 900,
+    "deadline_seconds": 7800,
     "poll_initial_seconds": 2,
     "poll_multiplier": 1.5,
     "poll_max_seconds": 10
