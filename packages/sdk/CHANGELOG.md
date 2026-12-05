@@ -264,6 +264,11 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
+- **`exports.downloadFile(jobId)`**: a finished export's file as an `ExportFile`, with
+  what the export headers say about it (`rows`, `skipped`, `fieldTier`,
+  `creditsCharged`), as `searchExport` and `lists.export` answer at once. A header that is
+  missing or unreadable is `undefined`, never an error. `exports.download` still returns
+  the CSV text alone.
 - **The Tools API (`client.tools`).** A catalog of ready-made data tools, each run by its id
   (`<area>/<name>`) with its own input: `categories`, `groups`, `group`, `list`, `retrieve`
   (its `input_schema`, `output_schema` and price) and `quote`, all free; and

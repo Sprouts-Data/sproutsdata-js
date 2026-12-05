@@ -144,6 +144,16 @@ describe('exports', () => {
     expect(text).toBe('entity_category,entity_id\r\ncompany,example-1.de\r\n');
   });
 
+  it('X4: downloadFile reads what the export headers say, and a missing or unreadable one as unknown', async () => {
+    const r = rig([recorded('exports_download', 'file'), { status: 200, raw_body: 'a\r\n', content_type: 'text/csv', headers: { 'x-export-row-count': 'many', 'x-export-skipped': '-1' } }]);
+    const exports = new Exports(r.transport);
+    const file = await exports.downloadFile('j1');
+    expect([file.kind, file.rows, file.skipped, file.fieldTier, file.creditsCharged]).toEqual(['file', 50, 0, 'unlocked', undefined]);
+    expect(file.csv.length).toBeGreaterThan(0);
+    const odd = await exports.downloadFile('j2');
+    expect([odd.csv, odd.rows, odd.skipped, odd.fieldTier, odd.creditsCharged]).toEqual(['a\r\n', undefined, undefined, undefined, undefined]);
+  });
+
   it('X4: wait keeps the spec rhythm by default (spec/defaults.json exportWait)', async () => {
     const slow = rig([respond('exports_retrieve', 200, job('running'))]);
     let now = 0;

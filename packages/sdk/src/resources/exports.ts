@@ -10,7 +10,7 @@ import { waitFor } from '../core/wait.js';
 import { DEFAULTS } from '../generated/defaults.js';
 import type * as W from '../generated/wire.js';
 import { searchExportBody } from '../requests/lists.js';
-import type { ExportResult, SearchExportParams, WaitOptions } from '../types/index.js';
+import type { ExportFile, ExportResult, SearchExportParams, WaitOptions } from '../types/index.js';
 import { Resource } from './resource.js';
 
 const PACE = DEFAULTS.exportWait;
@@ -29,6 +29,19 @@ export class Exports extends Resource {
    */
   async download(jobId: string, options?: RequestOptions): Promise<string> {
     return this.csv('exportsDownload', { path: { job_id: jobId } }, options);
+  }
+
+  /**
+   * A finished job's file, with what the answer says about it: `{ kind: 'file', csv, rows,
+   * skipped, fieldTier, creditsCharged }`, from the export headers (`X-Export-Row-Count`,
+   * `X-Export-Skipped`, `X-Export-Field-Tier`, `X-Credits-Charged`). A header the answer leaves
+   * out or that cannot be read is `undefined`, never an error. The job was charged when its file
+   * was made, so the download itself sends no charge: `creditsCharged` is then `undefined`.
+   *
+   * @throws {NotFoundError} No such job, or its file has expired (`export.not_found`).
+   */
+  async downloadFile(jobId: string, options?: RequestOptions): Promise<ExportFile> {
+    return this.csvFile('exportsDownload', { path: { job_id: jobId } }, options);
   }
 
   /**
