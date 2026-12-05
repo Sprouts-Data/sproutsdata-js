@@ -54,8 +54,9 @@ export interface Settings {
 }
 
 const DOCUMENTS: ReadonlySet<string> = new Set(SHAPING.document_categories);
+/** Categories whose ids are record ids: `by` is checked, then never sent (`auto` is `id` there). */
 const ID_ONLY: ReadonlySet<string> = new Set(
-  Object.entries(SHAPING.lookup_by).flatMap(([category, rule]) => (rule.accepts.length === 0 ? [category] : [])),
+  Object.entries(SHAPING.lookup_by).flatMap(([category, rule]) => (rule.default === null ? [category] : [])),
 );
 /** The `by` a person's employer is read under (the API's `PersonLookup`). */
 const NAMED_WITH_EMPLOYER: ReadonlySet<string> = new Set(['name', 'auto']);
@@ -111,7 +112,7 @@ const hasFilters = (args: SearchArguments): boolean => args.filters !== undefine
 
 /** The first tool rule this search breaks (`messages.json`, `rules`), or `undefined`. */
 function searchRefusal(settings: Settings, args: SearchArguments): string | undefined {
-  return wordsRefusal(args) ?? (args.category === 'auto' ? autoRefusal(settings, args) : categoryRefusal(args));
+  return wordsRefusal(args) ?? (args.category === 'auto' ? autoRefusal(settings, args) : categoryRefusal(settings, args));
 }
 
 /**
@@ -125,13 +126,25 @@ function wordsRefusal(args: SearchArguments): string | undefined {
   return blank ? text('rules', 'query_blank') : undefined;
 }
 
-function categoryRefusal(args: SearchArguments): string | undefined {
+function categoryRefusal(settings: Settings, args: SearchArguments): string | undefined {
   const { category } = args;
   if (hasDomains(args) && !SHAPING.domain_categories.includes(category)) return text('rules', 'domains_need_entity_category', { category });
-  if (hasFilters(args) && DOCUMENTS.has(category)) return text('rules', 'documents_take_no_filters', { category });
-  if (args.partial_matches !== undefined && DOCUMENTS.has(category)) return text('rules', 'partial_matches_entities_only', { category });
+  if (DOCUMENTS.has(category)) {
+    const refusal = documentRefusal(settings, args);
+    if (refusal !== undefined) return refusal;
+  }
   const duplicate = firstDuplicate(args.sort ?? []);
   return duplicate === undefined ? undefined : text('rules', 'sort_duplicate_field', { field: duplicate });
+}
+
+/** What a document category does not take: company and person filters, or partial matches. */
+function documentRefusal(settings: Settings, args: SearchArguments): string | undefined {
+  const { category } = args;
+  if (hasFilters(args)) return text('rules', 'documents_take_no_filters', { category });
+  // The application's filters are company and person filters, which a document search refuses.
+  if (Object.keys(settings.baseline).length > 0) return text('rules', 'documents_conflict_with_application', { category });
+  if (args.partial_matches !== undefined) return text('rules', 'partial_matches_entities_only', { category });
+  return undefined;
 }
 
 function autoRefusal(settings: Settings, args: SearchArguments): string | undefined {
