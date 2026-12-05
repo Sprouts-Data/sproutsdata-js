@@ -112,9 +112,10 @@ describe('exports', () => {
   });
 
   it('X1: an answer that is neither is thrown', async () => {
-    const r = rig([{ status: 204 }, { status: 200, body: { not: 'csv' } }]);
+    const r = rig([{ status: 204 }, { status: 200, body: { not: 'csv' } }, { status: 200, body: { not: 'csv' } }]);
     await expect(new Lists(r.transport).export('l1')).rejects.toBeInstanceOf(APIResponseValidationError);
     await expect(new Exports(r.transport).download('j1')).rejects.toBeInstanceOf(APIResponseValidationError);
+    await expect(new Exports(r.transport).download('j1', { asFile: true })).rejects.toBeInstanceOf(APIResponseValidationError);
   });
 
   it('X2: list export takes offset and limit', async () => {
@@ -144,13 +145,13 @@ describe('exports', () => {
     expect(text).toBe('entity_category,entity_id\r\ncompany,example-1.de\r\n');
   });
 
-  it('X4: downloadFile reads what the export headers say, and a missing or unreadable one as unknown', async () => {
+  it('X4: download asFile reads what the export headers say, and a missing or unreadable one as unknown', async () => {
     const r = rig([recorded('exports_download', 'file'), { status: 200, raw_body: 'a\r\n', content_type: 'text/csv', headers: { 'x-export-row-count': 'many', 'x-export-skipped': '-1' } }]);
     const exports = new Exports(r.transport);
-    const file = await exports.downloadFile('j1');
+    const file = await exports.download('j1', { asFile: true });
     expect([file.kind, file.rows, file.skipped, file.fieldTier, file.creditsCharged]).toEqual(['file', 50, 0, 'unlocked', undefined]);
     expect(file.csv.length).toBeGreaterThan(0);
-    const odd = await exports.downloadFile('j2');
+    const odd = await exports.download('j2', { asFile: true });
     expect([odd.csv, odd.rows, odd.skipped, odd.fieldTier, odd.creditsCharged]).toEqual(['a\r\n', undefined, undefined, undefined, undefined]);
   });
 
