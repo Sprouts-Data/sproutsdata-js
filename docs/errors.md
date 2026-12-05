@@ -142,6 +142,7 @@ try {
 | `ConflictError` | 409 `lists.item_cap_reached` | Over a list size limit; nothing was added | Save fewer records |
 | `ConflictError` | 409 `idempotency.conflict` | The `idempotencyKey` was used today for a different request; nothing was charged | Send the new request under a new key |
 | `RateLimitError` | 429 `quota.burst_exceeded` | Over a per-minute limit. `limit`, `window`, `operation`, `scope` | Wait `retryAfter` seconds (the SDK already did, within the cap) |
+| `RateLimitError` | 429 `credits.free_daily_cap` | A workspace that has never bought credits has spent its daily free credits for this action. Nothing was charged. `err.extra` holds `action`, `daily_cap_credits`, `used_credits` and `resets_at`; `retryAfter` is the seconds to the next UTC midnight. Thrown at once, never retried | Wait for `resets_at`, or buy credits (no daily limit) |
 | `ConcurrencyLimitError` | 429 `quota.concurrency_exceeded` | The key already has as many agent runs going as it may (two), the workspace as many as it may across its keys (four), or the engine is full; `err.extra.scope` says which. A `RateLimitError`, thrown at once | Follow or cancel a run, then start again |
 | `InternalServerError` | 500 `internal` | An unexpected server error, after the work began | Retried where a repeat is free or carries its key; otherwise the message says it may have been charged. Quote `requestId` if it persists |
 | `FeatureNotAvailableError` | 501 `not_implemented` | The server cannot do this yet (today: listing runs) | Not transient |

@@ -178,9 +178,14 @@ export interface EnrichmentResultsParams {
   readonly cursor?: string;
 }
 
-/** A time window: each bound a `Date` or an ISO 8601 string. */
+/**
+ * A time window: each bound a `Date` (sent as its instant) or an ISO 8601 string (sent as is).
+ * A bare date as `to` (`'2026-11-30'`) covers that whole day, as the API reads it; a `Date` is
+ * an instant, so `to: new Date('2026-11-30')` stops at that day's midnight, UTC.
+ */
 export interface TimeWindow {
   readonly from?: Date | string;
+  /** The latest call (exclusive); a bare date (`YYYY-MM-DD`) covers that whole day. */
   readonly to?: Date | string;
 }
 

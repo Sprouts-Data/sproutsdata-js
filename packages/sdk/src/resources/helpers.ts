@@ -85,7 +85,19 @@ export function recordsOf(hit: W.EntityHit): AnyRecord[] {
   return asRecords(hit.category, hit.matches);
 }
 
-/** Whether `credits` can be spent now: compared with `available` (the balance, less what is reserved and any debt). */
-export function canAfford(balance: W.CreditsOut, credits: number): boolean {
-  return balance.available >= credits;
+/**
+ * Whether `credits` can be spent now on `spender`'s work: compared with what the wallets that
+ * work may draw on have `available` (their balance, less what is reserved and any debt). The
+ * platform's calls (search, lookups, look-alikes, enrichment, org charts, relationships, agent
+ * runs) spend free platform credits, then global ones; Tools runs (`'tools'`) free marketplace
+ * credits, then global ones. Neither spends the other's free credits, so the total `available`
+ * can be more than either may spend. A balance without `wallets` is compared with `available`.
+ */
+export function canAfford(balance: W.CreditsOut, credits: number, spender: 'platform' | 'tools' = 'platform'): boolean {
+  // Typed as always there, but an answer from before the wallets has none.
+  const given: unknown = Reflect.get(balance, 'wallets');
+  if (typeof given !== 'object' || given === null) return balance.available >= credits;
+  const { wallets } = balance;
+  const free = spender === 'tools' ? wallets.free_marketplace : wallets.free_platform;
+  return free.available + wallets.global.available >= credits;
 }

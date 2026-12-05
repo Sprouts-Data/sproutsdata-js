@@ -134,6 +134,33 @@ every changed call with its replacement.
 
 ### Changed because the API changed
 
+- **Synced to the shared spec at sproutsdata-py `8448ff5`** (the API at its 2026-12-05
+  release):
+  - `credits.retrieve()` returns `wallets`: `global` (bought credits), `free_platform`
+    and `free_marketplace`, each with `balance`, `reserved` and `available`; the
+    top-level figures are their totals. `canAfford(credits, n)` now compares `n` with
+    what the platform's calls may spend (free platform and global credits), and
+    `canAfford(credits, n, 'tools')` with what a Tools run may (free marketplace and
+    global): free marketplace credits never pay for a search, nor free platform ones
+    for a Tools run.
+  - `credits.free_daily_cap` (429): a workspace that has never bought credits has
+    spent its daily free allowance for an action. A `RateLimitError`, thrown at once
+    and never retried (its `Retry-After` is the next UTC midnight); `extra` carries
+    `action`, `daily_cap_credits`, `used_credits` and `resets_at`.
+  - Usage-history rows carry `error_reason`, one short sentence on why a call failed.
+  - Every Tools catalog entry and quote carries `runnable` and `not_runnable_reason`
+    (`not_priced`, `unavailable` or `null`), and `price.source` (`admin` or `catalog`).
+  - `lists.iterItems` counts the rows under `results`, where the API pages them: a
+    walk with `maxResults` stopped counting before, so it fetched, and on this billed
+    route paid for, rows it never yielded.
+  - A Tools run start's `Idempotency-Key` is optional, as the API treats it (the SDK
+    still always sends one).
+  - Tools: the lookup tool takes `by` `id` or `auto` for patents, trends and academic
+    reports (sent as no `by`) and `auto` for the named document categories (the
+    default stays `id`); a document search under the application's baseline filters
+    is refused before sending (`documents_conflict_with_application`); `sort` takes at
+    least one clause and an anchor's `value` at most 512 characters.
+
 The API changed these after the rest of this release was written; the SDK follows it.
 
 - **A key that is not valid answers `auth.invalid_key`** (401, `AuthenticationError`):
