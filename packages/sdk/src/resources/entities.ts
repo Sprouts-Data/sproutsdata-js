@@ -41,7 +41,7 @@ export class Entities extends Resource {
     return project(answer, params.fields);
   }
 
-  /** Patents by id (up to 100), such as a search row's `d1_...` id; no `by`. `fields` is sent. */
+  /** Patents by id (up to 100), such as a search row's `d1_...` id; `by` (`auto` or `id`) may be left out. `fields` is sent. */
   async patents(params: W.DocumentLookup, options?: RequestOptions): Promise<W.EntitiesEnvelope> {
     return this.json('entitiesPatents', { body: documentBody('entities.patents', params) }, options);
   }

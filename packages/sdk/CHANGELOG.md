@@ -210,6 +210,17 @@ The API changed these after the rest of this release was written; the SDK follow
   LinkedIn profile or Sprouts record. A row sent with only a name and a company is
   looked up, and charged, each time.
 
+### Fixed
+
+- **Local checks no longer refuse what the API accepts.** A person lookup refuses
+  `by` `li_url` or `id` only when a `{ name, company }` value names an employer, as
+  the API does (`{ name }` alone, or an empty `company`, is sent). Lengths are
+  counted in characters, as the API counts them, so an emoji counts once in a
+  `query`, a keyword or any other bounded text. A domain is blank only as the API
+  reads it (U+FEFF is not whitespace there; U+001C to U+001F are).
+- **A `funding_rounds` round that names nothing is refused locally**, with the
+  API's words: each round needs a stage, a date, `down_round` or investors.
+
 ### Added
 
 - **The Tools API (`client.tools`).** A catalog of ready-made data tools, each run by its id

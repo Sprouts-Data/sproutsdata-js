@@ -153,7 +153,7 @@ export interface WaitOptions {
 /** How to fetch a search row again with `client.entities`: pass `ids: [value]`, and `by` when set. */
 export interface LookupRef {
   readonly category: W.ResultCategory;
-  /** `undefined`: the category's lookup takes ids only (patents, trends, academic reports). */
+  /** `undefined`: the category's lookup reads ids by default, so none is needed (patents, trends, academic reports). */
   readonly by: 'domain' | 'li_url' | 'id' | undefined;
   readonly value: string;
 }
