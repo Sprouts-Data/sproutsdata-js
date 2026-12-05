@@ -80,8 +80,9 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
    or `sort` (an empty `sort` too), and cannot run under
    baseline filters; domain lists need a domain category; a document category
    takes no `filters` (they are company and person filters:
-   `documents_take_no_filters`) and no `partial_matches`
-   (`partial_matches_entities_only`); a sort field may appear once; a lookup `by`
+   `documents_take_no_filters`), cannot run under baseline filters, which are
+   company and person filters too (`documents_conflict_with_application`), and
+   takes no `partial_matches` (`partial_matches_entities_only`); a sort field may appear once; a lookup `by`
    must be one the category accepts (`shaping.json` → `lookup_by`); a lookup's
    `employers` is for `person` only (`employers_person_only`), with `by` `name` or
    `auto` once defaulted (`employers_need_name`), and holds one entry per id
@@ -89,16 +90,20 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
 5. **Baseline filters** merge into the model's per sub-key: a filter the model
    did not set is added whole; one it did set keeps its own keys, and takes the
    application's value for every key the application sets. Each key whose value
-   changed adds an `application_filter` caveat. Not applied to `category: "auto"`.
+   changed adds an `application_filter` caveat. Only `company` and `person`
+   searches take them (`auto` and the document categories are refused under them).
 6. **Row cap** — `limit` above the toolset's `max_results` (1–25, default 25) is
    lowered to it, with a `limit_capped` caveat when the model asked explicitly.
 7. **The request.** Search sends `mode`, `category` (`auto` included), `limit`
-   and whatever else was given; `fields` is never sent, because `/v1/search` and
-   `/v1/similar` refuse it. Look-alike sends each anchor with its `by` and
+   and whatever else was given; `fields` is never sent: the API answers every field
+   without it, and the tools project rows themselves (`shaping.json`), the same way
+   for every category. Look-alike sends each anchor with its `by` and
    `weight`, and no `category` (companies are the only one). Lookup sends `ids`,
    and `by` when given or when the category has a default (`auto` for company and
-   person, `id` for the four named document categories, whose server default
-   would read a record id as a name). An id with an employer (its `employers`
+   person, `id` for the four named document categories, whose server default,
+   `auto`, would cap the call at 50 values as a name search does, where ids take
+   100). Patents, trends and academic reports accept `id` or `auto`, which are
+   the same, and are sent no `by`. An id with an employer (its `employers`
    entry, trimmed, not empty) is sent as `{"name": id, "company": employer}`, the
    others as they are. `fields` is sent for document categories and applied to the
    records returned for company and person, whose lookups take none. `cursor` is

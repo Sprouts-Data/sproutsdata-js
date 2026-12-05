@@ -1,6 +1,6 @@
 {
   "$comment": "The numbers and tables every language's tools module shapes results with (contract 02 §12.2). A tool result lands in a model's context window, so rows are projected, long text is cut and long lists are capped — identically in every SDK, which is what lets fixtures/ hold them to byte-identical output. README.md explains each entry.",
-  "version": 7,
+  "version": 8,
   "list_max_entries": 15,
   "text_max_chars": 300,
   "matches_max": 10,
@@ -80,19 +80,29 @@
       "default": "auto"
     },
     "patent": {
-      "accepts": [],
+      "accepts": [
+        "auto",
+        "id"
+      ],
       "default": null
     },
     "trend": {
-      "accepts": [],
+      "accepts": [
+        "auto",
+        "id"
+      ],
       "default": null
     },
     "academic_report": {
-      "accepts": [],
+      "accepts": [
+        "auto",
+        "id"
+      ],
       "default": null
     },
     "news_article": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -100,6 +110,7 @@
     },
     "market_report": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -107,6 +118,7 @@
     },
     "funding_round": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -114,6 +126,7 @@
     },
     "job_opening": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],

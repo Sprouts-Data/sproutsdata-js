@@ -35,15 +35,12 @@ export class Pager {
   readonly paging: Paging;
   /** Rows before this page, across the whole walk. */
   readonly offset: number;
-  /** Whether the API refuses a page past `MAX_PAGINATION_DEPTH` rows on this operation. */
-  readonly depthCapped: boolean;
   readonly #body: Readonly<Record<string, unknown>> | undefined;
   readonly #query: Readonly<Record<string, unknown>> | undefined;
 
-  constructor(paging: Paging, sent: PageInput, offset = 0, depthCapped = true) {
+  constructor(paging: Paging, sent: PageInput, offset = 0) {
     this.paging = paging;
     this.offset = offset;
-    this.depthCapped = depthCapped;
     this.#body = frozen(sent.body);
     this.#query = frozen(sent.query);
   }
@@ -59,9 +56,12 @@ export class Pager {
     return typeof limit === 'number' ? limit : DEFAULT_PAGE_SIZE;
   }
 
-  /** Whether the page after this one (which had `rows` rows) would start at or past the depth cap. */
+  /**
+   * Whether the page after this one (which had `rows` rows) would start at or past the depth cap,
+   * on an operation that has one (`depthCapped`: the search cursor's; the other lists page on).
+   */
   atDepthCap(rows: number): boolean {
-    return this.depthCapped && this.offset + rows >= MAX_PAGINATION_DEPTH;
+    return this.paging.depthCapped === true && this.offset + rows >= MAX_PAGINATION_DEPTH;
   }
 
   /**
@@ -101,14 +101,14 @@ export class Pager {
  * The first page of a walk that wants at most `maxResults` rows. A cursor walk asks page 1
  * for no more rows than are wanted; a page-numbered walk has a fixed page size.
  */
-export function start(paging: Paging, sent: PageInput, maxResults: number | undefined, depthCapped = true): Pager {
-  if (paging.style === 'page_number' || maxResults === undefined) return new Pager(paging, sent, 0, depthCapped);
+export function start(paging: Paging, sent: PageInput, maxResults: number | undefined): Pager {
+  if (paging.style === 'page_number' || maxResults === undefined) return new Pager(paging, sent);
   const inBody = paging.cursorIn !== 'query';
   const into = frozen(inBody ? sent.body : sent.query);
   const limit = firstLimit(typeof into?.['limit'] === 'number' ? into['limit'] : undefined, maxResults);
-  if (limit === undefined) return new Pager(paging, sent, 0, depthCapped);
+  if (limit === undefined) return new Pager(paging, sent);
   const changed = { ...into, limit };
-  return new Pager(paging, inBody ? { body: changed, query: sent.query } : { body: sent.body, query: changed }, 0, depthCapped);
+  return new Pager(paging, inBody ? { body: changed, query: sent.query } : { body: sent.body, query: changed });
 }
 
 /**
@@ -126,11 +126,11 @@ export function follow(pager: Pager, page: unknown, maxResults: number | undefin
   if (maxResults !== undefined && seen >= maxResults) return undefined;
   if (pager.paging.style === 'page_number') {
     const number = page['page'];
-    return page['has_more'] === true && typeof number === 'number' ? new Pager(pager.paging, pager.nextPageNumber(number), seen, pager.depthCapped) : undefined;
+    return page['has_more'] === true && typeof number === 'number' ? new Pager(pager.paging, pager.nextPageNumber(number), seen) : undefined;
   }
   const cursor = nextCursor(pager.paging, page);
   if (cursor === undefined) return undefined;
-  return new Pager(pager.paging, pager.nextInput(cursor, rows, nextLimit(pager.pageSize, seen, maxResults)), seen, pager.depthCapped);
+  return new Pager(pager.paging, pager.nextInput(cursor, rows, nextLimit(pager.pageSize, seen, maxResults)), seen);
 }
 
 /** The cursor a cursor walk reads on with, or `undefined` when it ends here. */

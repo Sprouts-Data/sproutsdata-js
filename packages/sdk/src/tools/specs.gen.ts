@@ -365,6 +365,7 @@ export const TOOL_SPECS: Readonly<Record<ToolName, ToolSpecFile>> = {
         },
         "sort": {
           "type": "array",
+          "minItems": 1,
           "maxItems": 3,
           "description": "Order the results, strongest key first. Omit it for the engine's own ordering, which is right for most searches; use it when the user asked for an extreme (\"the largest\", \"most recently funded\"). Sortable fields differ per category and an unknown one fails the call, so do not guess a field name.",
           "items": {
@@ -456,6 +457,7 @@ export const TOOL_SPECS: Readonly<Record<ToolName, ToolSpecFile>> = {
               "value": {
                 "type": "string",
                 "minLength": 1,
+                "maxLength": 512,
                 "description": "A domain (preferred), LinkedIn company URL or company name."
               },
               "by": {
@@ -660,7 +662,7 @@ export const TOOL_SPECS: Readonly<Record<ToolName, ToolSpecFile>> = {
             "name",
             "id"
           ],
-          "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default) or name (a headline, the funded company, a job title or a report title; one name can match several documents). `patent`, `trend`, `academic_report`: omit it, their ids already are record ids. Omit it for company and person only when you hold record ids."
+          "description": "What the ids are. `company`: auto, domain, li_url or name. `person`: auto, li_url or name. `news_article`, `funding_round`, `job_opening`, `market_report`: id (the default), name (a headline, the funded company, a job title or a report title; one name can match several documents) or auto (ids when every value is a `d1_...` id, names otherwise; up to 50 values). `patent`, `trend`, `academic_report`: id or auto, which are the same; omit it, their ids already are record ids. Omit it for company and person to classify each value (`auto`)."
         },
         "employers": {
           "type": "array",
@@ -771,19 +773,29 @@ export const SHAPING: ShapingSpec = {
       "default": "auto"
     },
     "patent": {
-      "accepts": [],
+      "accepts": [
+        "auto",
+        "id"
+      ],
       "default": null
     },
     "trend": {
-      "accepts": [],
+      "accepts": [
+        "auto",
+        "id"
+      ],
       "default": null
     },
     "academic_report": {
-      "accepts": [],
+      "accepts": [
+        "auto",
+        "id"
+      ],
       "default": null
     },
     "news_article": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -791,6 +803,7 @@ export const SHAPING: ShapingSpec = {
     },
     "market_report": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -798,6 +811,7 @@ export const SHAPING: ShapingSpec = {
     },
     "funding_round": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -805,6 +819,7 @@ export const SHAPING: ShapingSpec = {
     },
     "job_opening": {
       "accepts": [
+        "auto",
         "id",
         "name"
       ],
@@ -870,6 +885,7 @@ export const MESSAGES: MessagesSpec = {
     "by_not_valid": "`by: \"{by}\"` is not valid for `{category}`. Allowed: {allowed}.",
     "person_has_no_domain": "`by: \"domain\"` is not valid for `person`: a person has no domain. Use `li_url` or `name`.",
     "documents_take_no_filters": "`filters` are company and person filters; a `{category}` search takes `query` only here. Put the constraint in the words, or search `company` or `person`.",
+    "documents_conflict_with_application": "A `{category}` search cannot apply the company and person constraints this application sets on every search. Search `company` or `person`.",
     "partial_matches_entities_only": "`partial_matches` is for company and person searches: a `{category}` matches its query or does not. Leave it out.",
     "employers_person_only": "`employers` is for person lookups: a `{category}` has no employer. Leave it out.",
     "employers_need_name": "`employers` needs `by` `name` or `auto`: an employer narrows a name, not a `{by}`.",

@@ -87,6 +87,17 @@ describe('lists', () => {
     expect(all.results).toBeDefined();
     expect(r.sent.slice(2).map((s) => s.method)).toEqual(['DELETE', 'PATCH', 'GET', 'DELETE']);
   });
+
+  it('L4: a walk with maxResults counts the rows under `results`, and asks for no billed page it does not need', async () => {
+    const first = { ...recordedBody<{ results: unknown[] }>('lists_items', 'first_page'), next_cursor: 'c1', has_more: true };
+    const wanted = first.results.length;
+    expect(wanted).toBeGreaterThan(0);
+    const r = rig([respond('lists_items', 200, first), respond('lists_items', 200, first)]);
+    const rows = await collect(new Lists(r.transport).iterItems('l1', { limit: 25, maxResults: wanted + 1 }));
+    expect(rows).toHaveLength(wanted + 1);
+    expect(r.query(0)).toEqual({ limit: '25' });
+    expect(r.query(1)).toEqual({ limit: '1', cursor: 'c1' }); // only the row still wanted
+  });
 });
 
 describe('exports', () => {
