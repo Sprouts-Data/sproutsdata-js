@@ -12,6 +12,7 @@ import { OPERATIONS, type OperationMap, type OperationName, type OperationSpec }
 import type { ExportJobView } from '../generated/wire.js';
 import type { ExportFile, ExportResult } from '../types/index.js';
 import type { Answer, AnswerMeta } from './answer.js';
+import { DEPTH_CAPPED_OPERATIONS } from './constants.js';
 import { APIResponseValidationError, isRecord } from './errors.js';
 import { follow, start, type PageInput } from './pagination.js';
 import type { ServerSentEvent } from './sse.js';
@@ -97,7 +98,7 @@ export async function* callPages<K extends OperationName>(
   const spec: OperationSpec = OPERATIONS[name];
   const paging = spec.paging;
   if (paging === undefined) throw new TypeError(`${name} does not page`);
-  let pager = start(paging, first, maxResults);
+  let pager = start(paging, first, maxResults, DEPTH_CAPPED_OPERATIONS.has(name));
   let call = options;
   for (;;) {
     const { body, query } = pager.sent;

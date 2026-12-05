@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { DEPTH_CAPPED_OPERATIONS } from '../../src/core/constants.js';
 import { PaginationDepthExceededError } from '../../src/core/errors.js';
+import { OPERATIONS, type OperationSpec } from '../../src/generated/operations.js';
 import { degraded, firstLimit, follow, nextLimit, Pager, start, truncated } from '../../src/core/pagination.js';
 
 const body = { style: 'cursor', items: 'results', cursorIn: 'body' } as const;
@@ -31,6 +33,19 @@ describe('paging', () => {
     const pager = new Pager(body, { body: {} }, 9_990);
     expect(pager.atDepthCap(10)).toBe(true);
     expect(() => pager.nextInput('c', 10)).toThrow(PaginationDepthExceededError);
+  });
+
+  it('pages on past 10,000 rows where the API has no cap (a list of up to 50,000 items, the ledger)', () => {
+    const pager = new Pager(query, { query: { limit: 100 } }, 9_990, false);
+    expect(pager.atDepthCap(100)).toBe(false);
+    expect(pager.nextInput('c', 100).query).toEqual({ limit: 100, cursor: 'c' });
+  });
+
+  it('caps exactly the operations whose cursor is the search cursor', () => {
+    const specs: readonly (readonly [string, OperationSpec])[] = Object.entries(OPERATIONS);
+    const capped = specs.filter(([, spec]) => spec.paging?.style === 'cursor').map(([name]) => name);
+    const uncapped = ['creditsTransactions', 'enrichmentList', 'enrichmentResults', 'feedbackList', 'historyList', 'listsItems', 'toolsRuns'];
+    expect([...DEPTH_CAPPED_OPERATIONS].sort()).toEqual(capped.filter((name) => !uncapped.includes(name)).sort());
   });
 
   it('asks a numbered page for the next number', () => {

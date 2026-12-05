@@ -1,6 +1,7 @@
 /** Names and limits every layer shares: headers, the User-Agent product, paging limits. */
 
 import { DEFAULTS } from '../generated/defaults.js';
+import type { OperationName } from '../generated/operations.js';
 
 export const USER_AGENT_PRODUCT = 'sproutsdata-js';
 export const HEADER_API_KEY = 'X-API-Key';
@@ -14,6 +15,32 @@ export const REQUEST_ID_PATTERN: RegExp = /^[A-Za-z0-9_.:-]{1,128}$/;
 
 /** The server pages no further than this many results into one request. */
 export const MAX_PAGINATION_DEPTH = 10_000;
+
+/**
+ * The operations the depth cap applies to: those whose cursor is the search cursor, which
+ * carries an offset the API refuses at `MAX_PAGINATION_DEPTH` (API: `CursorCodec`, used by
+ * search, similar, the entity lookups, agent runs, relationships and the org chart). The other
+ * cursor-paged lists (a list's items, the credit ledger, the usage history, feedback, enrichment
+ * jobs and their rows, Tools runs) page by position and have no cap.
+ */
+export const DEPTH_CAPPED_OPERATIONS: ReadonlySet<string> = new Set<OperationName>([
+  'search',
+  'similar',
+  'entitiesCompanies',
+  'entitiesPersons',
+  'entitiesPatents',
+  'entitiesTrends',
+  'entitiesAcademicReports',
+  'entitiesNews',
+  'entitiesMarketReports',
+  'entitiesFundings',
+  'entitiesJobOpenings',
+  'runsList',
+  'runsResults',
+  'relationships',
+  'relationshipsReach',
+  'orgChartPeople',
+]);
 
 /** The page size the server uses when a request sends no `limit`. */
 export const DEFAULT_PAGE_SIZE = 10;
