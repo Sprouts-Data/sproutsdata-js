@@ -67,7 +67,7 @@ function categoryOf(body: W.SearchBody): [string, string] {
   return [category, type];
 }
 
-/** The look-alike body for `params` (a bare-string anchor is a domain), checked locally. */
+/** The look-alike body for `params` (a bare-string anchor is sent as `{ value }`, which the API classifies), checked locally. */
 export function similarBody(params: SimilarParams): W.SimilarRequest {
   if (typeof params.anchors === 'string') refuse('similar', 'anchors must be a list of anchors');
   const category: unknown = params.category; // a caller without types may send any

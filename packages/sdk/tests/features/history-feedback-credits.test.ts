@@ -49,6 +49,14 @@ describe('history', () => {
     expect(r.sent).toHaveLength(1);
   });
 
+  it('H3: action_type is at most 32 characters; an empty one is no filter, as the API reads it', async () => {
+    const r = rig([recorded('history_list', 'recent')]);
+    const history = new History(r.transport);
+    await expect(history.list({ action_type: 'x'.repeat(33) })).rejects.toThrow('action_type must be at most 32 characters');
+    await history.list({ action_type: '' });
+    expect(r.sent).toHaveLength(1);
+  });
+
   it('H4: snapshot_state, and the resolved search', async () => {
     const detail = { ...recordedBody('history_retrieve', 'one_run'), snapshot_state: 'continuation' };
     const r = rig([respond('history_retrieve', 200, detail), recorded('history_metrics', 'workspace')]);

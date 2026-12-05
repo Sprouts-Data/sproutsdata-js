@@ -220,6 +220,20 @@ The API changed these after the rest of this release was written; the SDK follow
   reads it (U+FEFF is not whitespace there; U+001C to U+001F are).
 - **A `funding_rounds` round that names nothing is refused locally**, with the
   API's words: each round needs a stage, a date, `down_round` or investors.
+- **Walks past 10,000 rows where the API allows it.** The 10,000-row paging limit is
+  the search cursor's, so it now applies only to the operations that use it (search,
+  similar, the entity lookups, agent runs, relationships, the org chart). A list's
+  items (a list holds up to 50,000), the credit ledger, the usage history, feedback,
+  enrichment jobs and Tools runs page on until their last row instead of throwing
+  `PaginationDepthExceededError`.
+- **The Idempotency-Key each route takes.** Enrichment jobs and lookups and
+  `feedback.create` store the key as given, so they take any printable key of 1 to
+  255 characters (a UUID in braces, a key with spaces); the billed reads and Tools
+  runs keep the 1 to 120 letters, digits or `._:-` their billing needs.
+- `history.list` takes an empty `action_type`, which the API reads as no filter.
+- Docs: a lookup that continued as an enrichment job is listed by
+  `enrichment.list`; a usage-history row of a Tools run has its `run_...` id; the
+  document lookups' default `by` is `auto` (ids when every value is a `d1_...` id).
 
 ### Added
 
