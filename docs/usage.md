@@ -131,7 +131,8 @@ if (latest !== undefined) {
 }
 ```
 
-A row's `id` is a digit string, which `retrieve` takes as it is. An unknown id
+A row's `id` is a digit string (a Tools run's row has its `run_...` id), which
+`retrieve` takes as it is. An unknown id
 throws `NotFoundError` (`history.not_found`).
 
 `snapshot_state` is `present` when the answer was kept, `absent` when it was

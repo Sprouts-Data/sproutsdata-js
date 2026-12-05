@@ -133,7 +133,7 @@ try {
 | `OrgChartCompanyAmbiguousError` | 422 `org_chart.company_ambiguous` | The domain or page names several companies; nothing was charged. `candidates` | Call again with a `company_ref`; see [Org charts](org-chart.md#an-ambiguous-company) |
 | `CursorInvalidError` | 422 `pagination.cursor_invalid` | The cursor does not belong to this request | Resend it with the same arguments, or start again |
 | `CursorExpiredError` | 422 `pagination.cursor_expired` | The cursor is over 24 hours old | Start again from page 1 |
-| `PaginationDepthExceededError` | 422 `pagination.depth_exceeded` | Past 10,000 results | Narrow the request |
+| `PaginationDepthExceededError` | 422 `pagination.depth_exceeded` | Past 10,000 results of a search, lookup, agent run, relationship or org-chart walk | Narrow the request |
 | `NotFoundError` | 404 `agents.run_not_found`, `history.not_found`, `feedback.not_found`, `lists.not_found`, `export.not_found` | No such resource for this workspace | Check the id |
 | `NotFoundError` | 404 `feedback.subject_not_found` | The request a report names is not (yet) in the history | Report again shortly; see [Feedback](feedback.md) |
 | `ResultsExpiredError` | 410 `agents.results_expired`, `enrichment.results_expired` | A run's or an enrichment job's rows are no longer kept; a `NotFoundError` | Start the run or the job again |
@@ -256,8 +256,10 @@ Every `keyed` operation sends an `Idempotency-Key`: `enrichment.create`, where
 the server requires one, and `enrichment.lookup`,
 `feedback.create` and the billed calls (search, look-alikes, entity lookups,
 relationships, org charts). The SDK sends the `idempotencyKey` you pass in the
-call's options (1 to 120 letters, digits or `._:-`, as the API takes it; anything
-else throws `ClientValidationError` before sending), or generates `sdk-<32 hex>`, and resends the same
+call's options (1 to 120 letters, digits or `._:-`, as the API takes it; on
+`enrichment.create`, `enrichment.lookup` and `feedback.create`, which store it as
+given, any printable ASCII of 1 to 255 characters; anything else throws
+`ClientValidationError` before sending), or generates `sdk-<32 hex>`, and resends the same
 key on every retry of that call. That is what makes them safe to retry after a
 lost answer. Pass your own key when a retry may come from somewhere the SDK
 cannot see, such as another process or a job queued again after a crash. A page walk
