@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-05
 
 The SDK realigned to the new Sprouts Data Platform API. **Breaking** for
 code written against the published `0.0.1`: [MIGRATION.md](MIGRATION.md) shows
