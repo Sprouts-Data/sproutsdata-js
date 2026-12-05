@@ -54,6 +54,8 @@ export interface Settings {
 }
 
 const DOCUMENTS: ReadonlySet<string> = new Set(SHAPING.document_categories);
+/** Categories a domain list narrows on its own, with no `query` or `filters` (a job opening's, as the API takes it). */
+const DOMAINS_ALONE: ReadonlySet<string> = new Set(SHAPING.domains_alone_categories);
 /** Categories whose ids are record ids: `by` is checked, then never sent (`auto` is `id` there). */
 const ID_ONLY: ReadonlySet<string> = new Set(
   Object.entries(SHAPING.lookup_by).flatMap(([category, rule]) => (rule.default === null ? [category] : [])),
@@ -122,7 +124,8 @@ function searchRefusal(settings: Settings, args: SearchArguments): string | unde
  */
 function wordsRefusal(args: SearchArguments): string | undefined {
   const blank = args.query?.trim() === '';
-  if ((args.query === undefined || blank) && !hasFilters(args)) return text('rules', 'needs_query_or_filters');
+  const byDomains = hasDomains(args) && DOMAINS_ALONE.has(args.category);
+  if ((args.query === undefined || blank) && !hasFilters(args) && !byDomains) return text('rules', 'needs_query_or_filters');
   return blank ? text('rules', 'query_blank') : undefined;
 }
 

@@ -42,6 +42,13 @@ in `tools/` and the behavioural cases in `conformance/`.
   under the application's baseline filters, which are company and person filters the API
   would refuse there; with a parity fixture. The search tool's `sort` takes at least one
   clause, and a look-alike anchor's `value` at most 512 characters, as the API checks.
+- **tools/**, further: `shaping.json` (version 9) `own_message_codes` names the codes a tool
+  answers in its own words: `credits.free_daily_cap` gets `messages.json` (version 10)
+  `errors.free_daily_cap` (the free daily allowance is used up and resets at 00:00 UTC, the
+  next day), `retryable: false` and no `retry_after`, so a model is never told to wait or call
+  again (`fixtures/error_free_daily_cap.json`). `domains_alone_categories` (`job_opening`): a
+  job opening search may name only `include_domains` or `exclude_domains`, as the API takes it
+  (`fixtures/search_job_openings_by_domain.json`).
 - **Fixtures**: the credit balance carries `wallets`, and the Tools catalog and quotes
   `runnable`, `not_runnable_reason` and `price.source`, as the API now answers them.
 

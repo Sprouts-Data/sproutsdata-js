@@ -74,7 +74,9 @@ python -m scripts.gen_tool_schemas --check    # CI: fails while either is stale
 4. **Rules** (`messages.json` → `rules`), the first that applies refusing the
    call: search needs `query` or `filters` (`needs_query_or_filters`), where a
    `filters` that is `{}` once nulls are removed and a `query` that is empty or
-   only whitespace both count as absent; a `query` of only whitespace beside
+   only whitespace both count as absent, except that a category in `shaping.json`
+   → `domains_alone_categories` (`job_opening`, as the API takes it) may name only
+   `include_domains` or `exclude_domains`; a `query` of only whitespace beside
    filters is refused (`query_blank`), not dropped: the API refuses it;
    `category: "auto"` needs a `query`, `mode: "auto"`, and no filters, domains
    or `sort` (an empty `sort` too), and cannot run under
@@ -243,7 +245,13 @@ answer (concept `gateway`: a 408, a 502, or a 504 without the API's code;
 (`connection_error`) after the request was sent. The SDK's own retries resend the
 call's key and are charged once; by the time a tool reports one of these, those
 retries are spent. A code that says a repeat cannot help (`quota.concurrency_exceeded`,
-`credits.refused`) has its own concept and is not retryable. A free tool would need
+`credits.refused`) has its own concept and is not retryable. A code in `shaping.json` →
+`own_message_codes` is answered in the tool's own words instead (the `messages.json`
+→ `errors` entry it names), with `retryable: false`, `retry_after: null` and no
+`field_errors`, keeping its `code` and `request_id`: `credits.free_daily_cap`, a
+workspace that has spent its free daily allowance, which the API answers as a 429
+whose `Retry-After` and next step say to wait until 00:00 UTC. A model is told the
+allowance is used up and resets the next day, never to wait or call again. A free tool would need
 its own list. A request that never left is
 retryable. An unreadable success is `response_invalid`.
 

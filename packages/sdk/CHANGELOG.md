@@ -134,7 +134,7 @@ every changed call with its replacement.
 
 ### Changed because the API changed
 
-- **Synced to the shared spec at sproutsdata-py `8448ff5`** (the API at its 2026-12-05
+- **Synced to the shared spec at sproutsdata-py `1b3cab1`** (the API at its 2026-12-05
   release):
   - `credits.retrieve()` returns `wallets`: `global` (bought credits), `free_platform`
     and `free_marketplace`, each with `balance`, `reserved` and `available`; the
@@ -160,6 +160,11 @@ every changed call with its replacement.
     default stays `id`); a document search under the application's baseline filters
     is refused before sending (`documents_conflict_with_application`); `sort` takes at
     least one clause and an anchor's `value` at most 512 characters.
+  - Tools: `credits.free_daily_cap` is answered in the tool's own words (the free
+    daily allowance is used up and resets at 00:00 UTC, the next day), with
+    `retryable: false` and no `retry_after`, so a model is never told to wait or call
+    again. A `job_opening` search may name only `include_domains` or
+    `exclude_domains`, with no `query` or `filters`, as the API takes it.
 
 The API changed these after the rest of this release was written; the SDK follows it.
 
@@ -264,11 +269,11 @@ The API changed these after the rest of this release was written; the SDK follow
 
 ### Added
 
-- **`exports.downloadFile(jobId)`**: a finished export's file as an `ExportFile`, with
+- **`exports.download(jobId, { asFile: true })`**: a finished export's file as an `ExportFile`, with
   what the export headers say about it (`rows`, `skipped`, `fieldTier`,
   `creditsCharged`), as `searchExport` and `lists.export` answer at once. A header that is
-  missing or unreadable is `undefined`, never an error. `exports.download` still returns
-  the CSV text alone.
+  missing or unreadable is `undefined`, never an error. Without `asFile`, `download` still
+  returns the CSV text alone.
 - **The Tools API (`client.tools`).** A catalog of ready-made data tools, each run by its id
   (`<area>/<name>`) with its own input: `categories`, `groups`, `group`, `list`, `retrieve`
   (its `input_schema`, `output_schema` and price) and `quote`, all free; and
